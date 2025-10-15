@@ -1,0 +1,68 @@
+import Email from "../assets/email.svg?react";
+import Edit from "../assets/edit.svg?react";
+import Chart from "../assets/chart.svg?react";
+import LockBack from "../assets/lock_back.svg?react";
+import Logout from "../assets/logout.svg?react";
+import Trash from "../assets/trash.svg?react";
+import Header from "../components/header";
+
+const SettingsPage = () => {
+  return (
+    <div>
+      <Header title="Settings" />
+      <div className="space-y-[5px]">
+        <div className="flex items-center justify-between h-12">
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6">
+              <Email className="w-full h-full fill-current" />
+            </div>
+            <div className="font-medium text-base">Email</div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="font-semibold text-base text-brand-50">
+              itamiomw@gmail.com
+            </div>
+            <button className="w-5 h-5 flex items-center justify-center">
+              <Edit className="w-full h-full" />
+            </button>
+          </div>
+        </div>
+        <div className="flex items-center justify-between h-12">
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6">
+              <Chart className="w-full h-full" />
+            </div>
+            <div className="font-medium text-base">Daily calorie</div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="font-semibold text-base text-brand-50">2100</div>
+            <button className="w-5 h-5 flex items-center justify-center">
+              <Edit className="w-full h-full" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="w-full h-[1px] bg-gray-300 mt-4"></div>
+      <button className="w-full flex items-center gap-3 h-12">
+        <div className="w-6 h-6">
+          <LockBack className="w-full h-full" />
+        </div>
+        <div className="font-medium text-base">Change password</div>
+      </button>
+      <button className="w-full flex items-center gap-3 h-12 text-red-700">
+        <div className="w-6 h-6">
+          <Logout className="w-full h-full fill-current" />
+        </div>
+        <div className="font-medium text-base">Logout</div>
+      </button>
+      <button className="w-full flex items-center gap-3 h-12 text-red-700">
+        <div className="w-6 h-6">
+          <Trash className="w-full h-full fill-current" />
+        </div>
+        <div className="font-medium text-base">Delete account</div>
+      </button>
+    </div>
+  );
+};
+
+export default SettingsPage;

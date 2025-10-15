@@ -1,9 +1,12 @@
-import RegisterPage from "./pages/register";
+import TabNavigationLayout from "./pages/layout";
+import SettingsPage from "./pages/settings";
 
 function App() {
   return (
-    <div className="w-[90%] max-w-md mx-auto my-5">
-      <RegisterPage />
+    <div className="w-full h-screen">
+      <TabNavigationLayout>
+        <SettingsPage />
+      </TabNavigationLayout>
     </div>
   );
 }
