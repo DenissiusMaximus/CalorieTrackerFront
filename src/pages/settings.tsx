@@ -5,6 +5,7 @@ import LockBack from "../assets/lock_back.svg?react";
 import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
 import Header from "../components/header";
+import { Link } from "react-router";
 
 const SettingsPage = () => {
   return (
@@ -36,9 +37,12 @@ const SettingsPage = () => {
           </div>
           <div className="flex items-center gap-4">
             <div className="font-semibold text-base text-brand-50">2100</div>
-            <button className="w-5 h-5 flex items-center justify-center">
+            <Link
+              className="w-5 h-5 flex items-center justify-center"
+              to="/settings/calorie-intake"
+            >
               <Edit className="w-full h-full" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

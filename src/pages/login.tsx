@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import BreakFastIllustration from "../assets/breakfast_Illustration.svg";
 import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
@@ -5,7 +6,7 @@ import Input from "../components/input";
 
 const LoginPage = () => {
   return (
-    <div className="">
+    <form className="w-[90%] max-w-md mx-auto py-5 h-screen flex flex-col justify-center">
       <img
         src={BreakFastIllustration}
         alt="Breakfast Illustration"
@@ -27,12 +28,12 @@ const LoginPage = () => {
         </button>
         <div className="font-medium text-base space-x-1 text-center">
           <span className=" text-gray-500">Don`t have an account?</span>
-          <a href="#" className="text-brand-50 font-bold">
+          <Link to="/register" className="text-brand-50 font-bold">
             Register
-          </a>
+          </Link>
         </div>
       </div>
-    </div>
+    </form>
   );
 };
 

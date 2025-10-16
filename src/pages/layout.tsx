@@ -1,19 +1,18 @@
-import React from "react";
+import { AnimatePresence } from "framer-motion";
 import TabNavigation from "../components/tab-navigation";
+import { Outlet } from "react-router";
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-const TabNavigationLayout = ({ children }: LayoutProps) => {
+const AppLayout = () => {
   return (
     <>
-      <div className="w-[90%] max-w-md mx-auto pt-5 relative h-screen">
-        {children}
+      <div className="w-[90%] max-w-md mx-auto py-5 relative h-screen">
+        <AnimatePresence mode="wait">
+          <Outlet />
+        </AnimatePresence>
       </div>
       <TabNavigation />
     </>
   );
 };
 
-export default TabNavigationLayout;
+export default AppLayout;

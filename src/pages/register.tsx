@@ -3,10 +3,11 @@ import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
 import Chart from "../assets/chart.svg";
 import Input from "../components/input";
+import { Link } from "react-router";
 
 const RegisterPage = () => {
   return (
-    <div className="">
+    <form className="w-[90%] max-w-md mx-auto py-5 h-screen flex flex-col justify-center">
       <img
         src={DietIllustration}
         alt="Diet Illustration"
@@ -29,12 +30,12 @@ const RegisterPage = () => {
         </button>
         <div className="font-medium text-base space-x-1 text-center">
           <span className=" text-gray-500">Already have an account?</span>
-          <a href="#" className="text-brand-50 font-bold">
+          <Link to="/login" className="text-brand-50 font-bold">
             Login
-          </a>
+          </Link>
         </div>
       </div>
-    </div>
+    </form>
   );
 };
 
