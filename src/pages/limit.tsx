@@ -9,7 +9,7 @@ export const CalorieLimitPage = () => {
 
   return (
     <PageTransition>
-      <div className="w-[90%] max-w-md mx-auto py-5 relative h-screen">
+      <div className="py-5 relative h-screen">
         <div className="flex flex-col h-full">
           <Header
             title="Calorie Intake"

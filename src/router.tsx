@@ -4,11 +4,12 @@ import RegisterPage from "./pages/register";
 import AppLayout from "./pages/layout";
 import SettingsPage from "./pages/settings";
 import { CalorieLimitPage } from "./pages/limit";
+import TabLayout from "./pages/tab-layout";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <AppLayout />,
+    element: <TabLayout />,
     children: [
       {
         path: "settings",
@@ -17,16 +18,21 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/login",
-    element: <LoginPage />,
-  },
-  {
-    path: "/register",
-    element: <RegisterPage />,
-  },
-  {
-    path: "/settings/calorie-intake",
-    element: <CalorieLimitPage />,
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/login",
+        element: <LoginPage />,
+      },
+      {
+        path: "/register",
+        element: <RegisterPage />,
+      },
+      {
+        path: "/settings/calorie-intake",
+        element: <CalorieLimitPage />,
+      },
+    ],
   },
 ]);
 
