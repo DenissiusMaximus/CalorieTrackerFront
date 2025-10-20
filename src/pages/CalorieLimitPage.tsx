@@ -1,15 +1,15 @@
-import Header from "../components/header";
-import Input from "../components/input";
+import Header from "../components/Header";
+import Input from "../components/Input";
 import Chart from "../assets/chart.svg";
 import { useNavigate } from "react-router";
-import PageTransition from "../components/page-transition";
+import PageTransition from "../components/PageTransition";
 
 export const CalorieLimitPage = () => {
   const navigate = useNavigate();
 
   return (
-    <PageTransition>
-      <div className="py-5 relative h-screen">
+    <PageTransition direction="left">
+      <div className="w-[90%] h-full max-w-md mx-auto py-5">
         <div className="flex flex-col h-full">
           <Header
             title="Calorie Intake"

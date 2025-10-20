@@ -1,39 +1,46 @@
 import { createBrowserRouter } from "react-router";
-import LoginPage from "./pages/login";
-import RegisterPage from "./pages/register";
-import AppLayout from "./pages/layout";
-import SettingsPage from "./pages/settings";
-import { CalorieLimitPage } from "./pages/limit";
-import TabLayout from "./pages/tab-layout";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import SettingsPage from "./pages/SettingsPage";
+import { CalorieLimitPage } from "./pages/CalorieLimitPage";
+import TabLayout from "./pages/TabLayout";
+import AnimationLayout from "./pages/AnimationLayout";
+import type { AppRouteObject } from "./types";
 
-const router = createBrowserRouter([
+const routes: AppRouteObject[] = [
   {
     path: "/",
-    element: <TabLayout />,
+    element: <AnimationLayout />,
     children: [
       {
-        path: "settings",
-        element: <SettingsPage />,
+        element: <TabLayout />,
+        children: [
+          {
+            index: true,
+            element: <div>Home Page</div>,
+          },
+          {
+            path: "settings",
+            element: <SettingsPage />,
+          },
+        ],
       },
-    ],
-  },
-  {
-    element: <AppLayout />,
-    children: [
       {
-        path: "/login",
+        path: "login",
         element: <LoginPage />,
       },
       {
-        path: "/register",
+        path: "register",
         element: <RegisterPage />,
       },
       {
-        path: "/settings/calorie-intake",
+        path: "calorie-intake",
         element: <CalorieLimitPage />,
       },
     ],
   },
-]);
+];
+
+const router = createBrowserRouter(routes);
 
 export default router;

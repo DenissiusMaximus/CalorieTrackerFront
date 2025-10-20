@@ -3,7 +3,7 @@ import Analytics from "../assets/analytics.svg?react";
 import Book from "../assets/book.svg?react";
 import Settings from "../assets/settings.svg?react";
 import FoodPlus from "../assets/food_plus.svg?react";
-import TabButton from "./tab-button";
+import TabButton from "./TabButton";
 
 const TabNavigation = () => {
   return (

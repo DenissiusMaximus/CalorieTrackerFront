@@ -4,7 +4,7 @@ import Chart from "../assets/chart.svg?react";
 import LockBack from "../assets/lock_back.svg?react";
 import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
-import Header from "../components/header";
+import Header from "../components/Header";
 import { Link } from "react-router";
 
 const SettingsPage = () => {
@@ -39,7 +39,7 @@ const SettingsPage = () => {
             <div className="font-semibold text-base text-brand-50">2100</div>
             <Link
               className="w-5 h-5 flex items-center justify-center"
-              to="/settings/calorie-intake"
+              to="/calorie-intake"
             >
               <Edit className="w-full h-full" />
             </Link>
