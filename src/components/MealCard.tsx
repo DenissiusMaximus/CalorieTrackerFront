@@ -1,0 +1,45 @@
+import Fire from "../assets/fire.svg";
+import Protein from "../assets/protein.svg";
+import Carbs from "../assets/carbs.svg";
+import Fats from "../assets/fats.svg";
+import {MealInfo} from "./MealInfo.tsx";
+
+interface MealCardProps {
+    icon?: string;
+    name: string;
+    calories: string;
+    protein?: string;
+    carbs?: string;
+    fats?: string;
+}
+
+export const MealCard = ({icon, name, calories, protein, carbs, fats}: MealCardProps) => {
+    return <>
+        <div
+            className="flex flex-row items-start justify-between w-full h-auto rounded-md border border-gray-300 space-x-2 max-h-[100px]">
+
+            {icon && (
+                <img src={icon} alt="" className="w-[100px] h-[100px] rounded-md object-cover"/>
+            )}
+
+            <div className="flex flex-col items-start justify-between w-full gap-3 flex-1 min-w-0 ml-2 py-2">
+                            <span className="font-semibold truncate w-full block">
+                              {name}
+                            </span>
+
+                <MealInfo icon={Fire} count={calories}/>
+
+                <div className="gap-4 flex flex-row">
+                    {protein && <MealInfo icon={Protein} count={protein}/>}
+                    {carbs && <MealInfo icon={Carbs} count={carbs}/>}
+                    {fats && <MealInfo icon={Fats} count={fats}/>}
+
+                </div>
+
+
+            </div>
+
+            <div className="flex flex-col items-start justify-between"></div>
+        </div>
+    </>;
+}

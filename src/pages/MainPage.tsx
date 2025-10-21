@@ -6,9 +6,13 @@ import Plus from "../assets/plus.svg?react";
 import PlusWhite from "../assets/plus_white.svg";
 import Fire from "../assets/fire.svg";
 
+import MealImage from "../assets/MealImage.png";
+
 import {NutritionCard} from "../components/NutritionCard.tsx";
 import {HeaderWithCalendar} from "../components/HeaderWithCalendar.tsx";
 import {DailyCalorieProgressBar} from "../components/DailyCalorieProgressBar.tsx";
+import {MealCard} from "../components/MealCard.tsx";
+import {MealInfo} from "../components/MealInfo.tsx";
 
 export const MainPage = () => {
     return <>
@@ -46,22 +50,11 @@ export const MainPage = () => {
                         </button>
                     </div>
 
-                    <div
-                        className="flex items-center justify-between w-full h-auto rounded-md border border-gray-300 space-x-2 p-3 px-5 space-y-4">
+                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"} carbs={"20g"} fats={"10g"} protein={"10g"}/>
 
-                    </div>
                 </div>
 
             </div>
-        </div>
-    </>;
-}
-
-const MealInfo = ({icon, count}) => {
-    return <>
-        <div className={`flex items-center`}>
-            <img src={icon} alt="" className={`w-[18px] h-[18px]`}/>
-            <span className="text-xs">{count}</span>
         </div>
     </>;
 }
@@ -83,7 +76,7 @@ const DailyMealsHeader = () => {
                 <button
                     className="top-1/2 left-0 w-[38px] h-[38px] flex items-center justify-center rounded-md border-1 border-gray-300"
                 >
-                    //TODO щоб все було так само
+                    {/*TODO щоб все було так само*/}
                     <Plus className="w-[20px] h-[20px] text-[#525252]"/>
                 </button>
             </div>
