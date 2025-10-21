@@ -18,6 +18,7 @@ import {MealInfo} from "../components/MealInfo.tsx";
 
 import {useState} from "react";
 import {type SwipeEventData, useSwipeable} from 'react-swipeable';
+import {AnimatePresence, motion} from "framer-motion";
 
 export const MainPage = () => {
     const [showAdditionalButtons, setShowAdditionalButtons] = useState<boolean>(false);
@@ -33,7 +34,7 @@ export const MainPage = () => {
         ...config,
     });
 
-    function showAdditionalButtonsHandler(eventData:  SwipeEventData){
+    function showAdditionalButtonsHandler(eventData: SwipeEventData) {
         if (eventData.dir === "Left") {
             setShowAdditionalButtons(true);
         } else if (eventData.dir === "Right") {
@@ -74,27 +75,38 @@ export const MainPage = () => {
                         </div>
 
                         <div className={`flex flex-row items-center`}>
-                            <button
-                                className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}>
-                                <img src={PlusWhite} alt="add"/>
-                            </button>
-                            {showAdditionalButtons && <>
-                                <button
-                                    className={`bg-[#ffc53a] w-[36px] h-[36px] flex items-center justify-center rounded-l-md`}>
-                                    <Edit className="text-white w-[20px] h-[20px]"/>
-                                </button>
+                            <AnimatePresence>
+                                <motion.button layout
+                                               transition={{type: "spring", stiffness: 300, damping: 25}}
+                                               className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}>
+                                    <img src={PlusWhite} alt="add"/>
+                                </motion.button>
+                                {showAdditionalButtons && <>
+                                    <motion.button
+                                        initial={{opacity: 1, x: 20}}
+                                        animate={{opacity: 1, x: 0}}
+                                        exit={{opacity: 0, x: 20}}
+                                        transition={{duration: 0.4}}
+                                        className={`bg-[#ffc53a] w-[36px] h-[36px] flex items-center justify-center rounded-l-md`}>
+                                        <Edit className="text-white w-[20px] h-[20px]"/>
+                                    </motion.button>
 
-                                <button
-                                    className={`bg-[#ca2e55] w-[36px] h-[36px] flex items-center justify-center rounded-r-md`}>
-                                    <Trash className="text-white w-[22px] h-[22px]"/>
-                                </button>
-                            </>}
+                                    <motion.button
+                                        initial={{opacity: 1, x: 20}}
+                                        animate={{opacity: 1, x: 0}}
+                                        exit={{opacity: 0, x: 20}}
+                                        transition={{duration: 0.4}}
+                                        className={`bg-[#ca2e55] w-[36px] h-[36px] flex items-center justify-center rounded-r-md`}>
+                                        <Trash className="text-white w-[22px] h-[22px]"/>
+                                    </motion.button>
+                                </>}
+                            </AnimatePresence>
 
 
                         </div>
                     </div>
 
-                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"}
+                    <MealCard image={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"}
                               carbs={"20g"} fats={"10g"} protein={"10g"} time={"10:00"}/>
 
                 </div>

@@ -6,22 +6,23 @@ import {MealInfo} from "./MealInfo.tsx";
 import Trash from "../assets/trash.svg?react";
 
 interface MealCardProps {
-    icon?: string;
+    image?: string;
     name: string;
     calories: string;
     protein?: string;
     carbs?: string;
     fats?: string;
     time: string;
+    ActionButonIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
 }
 
-export const MealCard = ({icon, name, calories, protein, carbs, fats, time}: MealCardProps) => {
+export const MealCard = ({image, name, calories, protein, carbs, fats, time, ActionButonIcon = Trash}: MealCardProps) => {
     return <>
         <div
             className="flex flex-row items-start justify-between w-full rounded-md border border-gray-300 space-x-2 h-[100px]">
 
-            {icon && (
-                <img src={icon} alt="" className="w-[100px] h-[100px] rounded-md object-cover"/>
+            {image && (
+                <img src={image} alt="" className="w-[100px] h-[100px] rounded-l-md object-cover"/>
             )}
 
             <div className="flex flex-col items-start justify-between w-full gap-3 flex-1 min-w-0 ml-2 py-2">
@@ -47,7 +48,7 @@ export const MealCard = ({icon, name, calories, protein, carbs, fats, time}: Mea
                 <button
                     className="w-[28px] h-[28px] flex items-center justify-center rounded-md border-1 border-gray-300"
                 >
-                    <Trash className="w-[30px] h-[30px] text-[#525252]"/>
+                    <ActionButonIcon className="w-[30px] h-[30px] text-[#525252]"/>
                 </button>
             </div>
         </div>
