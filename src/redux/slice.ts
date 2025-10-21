@@ -1,4 +1,4 @@
-import {createSlice} from "@reduxjs/toolkit";
+import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 
 interface MainState {
     modalId: string | null;
@@ -10,8 +10,8 @@ const initialState: MainState = {
 
 const mainSlice = createSlice({
     name: 'main', initialState, reducers: {
-        openModal: (state) => {
-            state.modalId = "add";
+        openModal: (state, action: PayloadAction<string>) => {
+            state.modalId = action.payload;
         },
         closeModal: (state) => {
             state.modalId = null;

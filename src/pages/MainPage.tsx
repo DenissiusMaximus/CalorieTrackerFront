@@ -83,7 +83,7 @@ export const MainPage = () => {
                                                animate={false}
                                                transition={{ type: "spring", stiffness: 300, damping: 25 }}
                                                className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}
-                                onClick={() => dispatch(mainActions.openModal())}>
+                                onClick={() => dispatch(mainActions.openModal("add"))}>
                                     <img src={PlusWhite} alt="add"/>
                                 </motion.button>
                             <AnimatePresence>
