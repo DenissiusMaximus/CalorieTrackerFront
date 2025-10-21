@@ -5,6 +5,7 @@ import Chart from "../assets/chart.svg";
 import Input from "../components/Input";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
+import Button from "../components/Button";
 
 const RegisterPage = () => {
   return (
@@ -37,9 +38,7 @@ const RegisterPage = () => {
                 name="dailyCalorie"
               />
             </div>
-            <button className="w-full px-2.5 py-4 text-lg bg-brand-50 text-white rounded-[10px]">
-              Register
-            </button>
+            <Button>Register</Button>
             <div className="font-medium text-base space-x-1 text-center">
               <span className=" text-gray-500">Already have an account?</span>
               <Link to="/login" className="text-brand-50 font-bold">

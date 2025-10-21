@@ -9,7 +9,7 @@ interface HeaderProps {
 const Header = ({ title, backButton, onBack }: HeaderProps) => {
   return (
     <div className="w-full h-10 relative flex items-center justify-center mb-4">
-      <h1 className="font-semibold text-[22px]">{title}</h1>
+      <h1 className="font-semibold text-[22px] text-main-color">{title}</h1>
       {backButton && (
         <button
           onClick={onBack}

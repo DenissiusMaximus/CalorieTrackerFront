@@ -17,11 +17,11 @@ const SettingsPage = () => {
             <div className="w-6 h-6">
               <Email className="w-full h-full fill-current" />
             </div>
-            <div className="font-medium text-base">Email</div>
+            <div className="font-medium text-base">Login</div>
           </div>
           <div className="flex items-center gap-4">
             <div className="font-semibold text-base text-brand-50">
-              itamiomw@gmail.com
+              login12345
             </div>
             <button className="w-5 h-5 flex items-center justify-center">
               <Edit className="w-full h-full" />

@@ -6,7 +6,7 @@ import { cn } from "../utils";
 interface InputProps {
   name: string;
   type?: "text" | "number" | "password";
-  icon?: React.ReactNode;
+  icon?: React.ReactNode | string;
   placeholder?: string;
   label?: string;
   value?: string | number;
@@ -60,7 +60,12 @@ const Input = ({
         className
       )}
     >
-      {icon && <img src={icon as string} alt="icon" className="w-6 h-6" />}
+      {icon && typeof icon == "string" && (
+        <img src={icon as string} alt="icon" className="w-6 h-6" />
+      )}
+      {icon && typeof icon != "string" && (
+        <div className="w-6 h-6 flex items-center justify-center">{icon}</div>
+      )}
 
       <input
         ref={inputRef}
