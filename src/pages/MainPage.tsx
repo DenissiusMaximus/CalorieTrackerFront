@@ -19,9 +19,12 @@ import {MealInfo} from "../components/MealInfo.tsx";
 import {useState} from "react";
 import {type SwipeEventData, useSwipeable} from 'react-swipeable';
 import {AnimatePresence, motion} from "framer-motion";
+import {useDispatch} from "react-redux";
+import {mainActions} from "../redux/slice.ts";
 
 export const MainPage = () => {
     const [showAdditionalButtons, setShowAdditionalButtons] = useState<boolean>(false);
+    const dispatch = useDispatch();
 
     const config = {
         delta: 10,
@@ -79,7 +82,8 @@ export const MainPage = () => {
                                                initial={false}
                                                animate={false}
                                                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                                               className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}>
+                                               className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}
+                                onClick={() => dispatch(mainActions.openModal())}>
                                     <img src={PlusWhite} alt="add"/>
                                 </motion.button>
                             <AnimatePresence>
