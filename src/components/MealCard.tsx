@@ -3,6 +3,7 @@ import Protein from "../assets/protein.svg";
 import Carbs from "../assets/carbs.svg";
 import Fats from "../assets/fats.svg";
 import {MealInfo} from "./MealInfo.tsx";
+import Trash from "../assets/trash.svg?react";
 
 interface MealCardProps {
     icon?: string;
@@ -11,12 +12,13 @@ interface MealCardProps {
     protein?: string;
     carbs?: string;
     fats?: string;
+    time: string;
 }
 
-export const MealCard = ({icon, name, calories, protein, carbs, fats}: MealCardProps) => {
+export const MealCard = ({icon, name, calories, protein, carbs, fats, time}: MealCardProps) => {
     return <>
         <div
-            className="flex flex-row items-start justify-between w-full h-auto rounded-md border border-gray-300 space-x-2 max-h-[100px]">
+            className="flex flex-row items-start justify-between w-full rounded-md border border-gray-300 space-x-2 h-[100px]">
 
             {icon && (
                 <img src={icon} alt="" className="w-[100px] h-[100px] rounded-md object-cover"/>
@@ -35,11 +37,19 @@ export const MealCard = ({icon, name, calories, protein, carbs, fats}: MealCardP
                     {fats && <MealInfo icon={Fats} count={fats}/>}
 
                 </div>
-
-
             </div>
 
-            <div className="flex flex-col items-start justify-between"></div>
+            <div className="flex flex-col items-end justify-between min-w-0 m-2 self-stretch">
+                <div className="text-sm font-medium text-gray-600">
+                    {time}
+                </div>
+
+                <button
+                    className="w-[28px] h-[28px] flex items-center justify-center rounded-md border-1 border-gray-300"
+                >
+                    <Trash className="w-[30px] h-[30px] text-[#525252]"/>
+                </button>
+            </div>
         </div>
     </>;
 }

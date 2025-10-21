@@ -50,7 +50,7 @@ export const MainPage = () => {
                         </button>
                     </div>
 
-                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"} carbs={"20g"} fats={"10g"} protein={"10g"}/>
+                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"} carbs={"20g"} fats={"10g"} protein={"10g"} time={"10:00"}/>
 
                 </div>
 

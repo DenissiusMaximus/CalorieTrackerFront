@@ -1,5 +1,5 @@
 interface NutritionCardProps {
-    icon: unknown;
+    icon: string;
     name: string;
     count: string;
 }
