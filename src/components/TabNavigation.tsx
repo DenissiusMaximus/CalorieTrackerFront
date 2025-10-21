@@ -4,6 +4,7 @@ import Book from "../assets/book.svg?react";
 import Settings from "../assets/settings.svg?react";
 import FoodPlus from "../assets/food_plus.svg?react";
 import TabButton from "./TabButton";
+import { Link } from "react-router";
 
 const TabNavigation = () => {
   return (
@@ -15,9 +16,12 @@ const TabNavigation = () => {
           <TabButton icon={Book} title="Recipes" to="/recipes" />
           <TabButton icon={Settings} title="Settings" to="/settings" />
         </div>
-        <div className="w-15 h-15 rounded-full bg-brand-50 absolute left-1/2 -top-7.5 transform -translate-x-1/2 flex items-center justify-center text-white">
+        <Link
+          to="/food/search"
+          className="w-15 h-15 rounded-full bg-brand-50 absolute left-1/2 -top-7.5 transform -translate-x-1/2 flex items-center justify-center text-white"
+        >
           <FoodPlus className="w-[30px] h-[30px]" />
-        </div>
+        </Link>
       </div>
     </div>
   );

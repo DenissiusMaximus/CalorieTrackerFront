@@ -4,6 +4,7 @@ import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
 import Input from "../components/Input";
 import PageTransition from "../components/PageTransition";
+import Button from "../components/Button";
 
 const LoginPage = () => {
   return (
@@ -19,7 +20,7 @@ const LoginPage = () => {
             <div className="space-y-1.5 text-center">
               <div className="text-xl font-bold">Welcome back</div>
               <div className="text-gray-600 font-medium">
-                Enter your email and password to login
+                Enter your login and password to login
               </div>
             </div>
             <div className="space-y-6">
@@ -31,9 +32,7 @@ const LoginPage = () => {
                 name="password"
               />
             </div>
-            <button className="w-full px-2.5 py-4 text-lg bg-brand-50 text-white rounded-[10px]">
-              Login
-            </button>
+            <Button>Login</Button>
             <div className="font-medium text-base space-x-1 text-center">
               <span className=" text-gray-500">Don`t have an account?</span>
               <Link to="/register" className="text-brand-50 font-bold">
