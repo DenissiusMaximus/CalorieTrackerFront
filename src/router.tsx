@@ -10,6 +10,7 @@ import {MainPage} from "./pages/MainPage.tsx";
 import RecipesPage from "./pages/RecipesPage.tsx";
 import SearchFoodPage from "./pages/SearchFoodPage.tsx";
 import AddFoodPage from "./pages/AddFoodPage.tsx";
+import AddRecipePage from "./pages/AddRecipePage.tsx";
 
 const routes: AppRouteObject[] = [
     {
@@ -25,7 +26,16 @@ const routes: AppRouteObject[] = [
                     },
                     {
                         path: "recipes",
-                        element: <RecipesPage/>,
+                        children: [
+                            {
+                                index: true,
+                                element: <RecipesPage/>,
+                            },
+                            {
+                                path: "add-recipe",
+                                element: <AddRecipePage/>,
+                            },
+                        ]
                     },
                     {
                         path: "settings",

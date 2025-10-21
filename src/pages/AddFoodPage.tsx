@@ -14,7 +14,7 @@ const AddFoodPage = () => {
     return (
         <PageTransition direction="left">
             <div className="w-[90%] h-full max-w-md mx-auto py-5">
-                <Header title="Create a custom product" backButton onBack={() => navigate("/")}/>
+                <Header title="Create a custom product" backButton onBack={() => navigate("/food/search")}/>
                 <Input icon={<FoodPlus className="text-gray-500"/>} label="Name" name="name" className="mb-5"/>
                 <Input icon={<Fire className="text-gray-500"/>} label="Calories" name="calories" className="mb-5"/>
                 <Input icon={<Protein className="text-gray-500"/>} label="Proteins (optional)" name="protein"

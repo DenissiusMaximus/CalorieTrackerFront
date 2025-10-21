@@ -6,9 +6,11 @@ import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import SushiImage from "../assets/sushi.png";
+import {useNavigate} from "react-router";
 
 const RecipesPage = () => {
-  return (
+    const navigate = useNavigate();
+    return (
     <div className="w-full">
       <Header title="Recipes" />
       <div className="mt-5 space-y-[15px]">
@@ -23,7 +25,7 @@ const RecipesPage = () => {
             <Search className="w-6 h-6 text-white" />
           </button>
         </div>
-        <Button>Add a custom recipe</Button>
+        <Button onClick={() => navigate('add-recipe')}>Add a custom recipe</Button>
       </div>
       <div className="mt-[15px]">
         {/* <NotFound
