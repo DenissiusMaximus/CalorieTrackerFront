@@ -75,18 +75,20 @@ export const MainPage = () => {
                         </div>
 
                         <div className={`flex flex-row items-center`}>
-                            <AnimatePresence>
                                 <motion.button layout
-                                               transition={{type: "spring", stiffness: 300, damping: 25}}
+                                               initial={false}
+                                               animate={false}
+                                               transition={{ type: "spring", stiffness: 300, damping: 25 }}
                                                className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}>
                                     <img src={PlusWhite} alt="add"/>
                                 </motion.button>
+                            <AnimatePresence>
                                 {showAdditionalButtons && <>
                                     <motion.button
                                         initial={{opacity: 1, x: 20}}
                                         animate={{opacity: 1, x: 0}}
-                                        exit={{opacity: 0, x: 20}}
-                                        transition={{duration: 0.4}}
+                                        exit={{opacity: 1, x: 20}}
+                                        transition={{duration: 0.2}}
                                         className={`bg-[#ffc53a] w-[36px] h-[36px] flex items-center justify-center rounded-l-md`}>
                                         <Edit className="text-white w-[20px] h-[20px]"/>
                                     </motion.button>
@@ -94,8 +96,8 @@ export const MainPage = () => {
                                     <motion.button
                                         initial={{opacity: 1, x: 20}}
                                         animate={{opacity: 1, x: 0}}
-                                        exit={{opacity: 0, x: 20}}
-                                        transition={{duration: 0.4}}
+                                        exit={{opacity: 1, x: 20}}
+                                        transition={{duration: 0.2}}
                                         className={`bg-[#ca2e55] w-[36px] h-[36px] flex items-center justify-center rounded-r-md`}>
                                         <Trash className="text-white w-[22px] h-[22px]"/>
                                     </motion.button>
