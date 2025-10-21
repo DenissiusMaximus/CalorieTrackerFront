@@ -1,4 +1,4 @@
-import Header from "../components/Header";
+import Header from "../components/header";
 import Input from "../components/Input";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Search from "../assets/search.svg?react";

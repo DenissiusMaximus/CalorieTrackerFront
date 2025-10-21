@@ -1,12 +1,19 @@
+import React from "react";
+
 interface MealInfoProps {
-    icon: string;
+    icon: React.ReactNode | string;
     count: string;
 }
 
-export const MealInfo = ({icon, count} : MealInfoProps) => {
+export const MealInfo = ({icon, count}: MealInfoProps) => {
     return <>
         <div className={`flex items-center`}>
-            <img src={icon} alt="" className={`select-none w-[18px] h-[18px]`}/>
+            {icon && typeof icon == "string" && (
+                <img src={icon as string} alt="" className={`select-none w-[18px] h-[18px]`}/>
+            )}
+            {icon && typeof icon != "string" && (
+                <div className={`w-4 flex items-center justify-center`}>{icon}</div>
+            )}
             <span className="text-xs select-none">{count}</span>
         </div>
     </>;

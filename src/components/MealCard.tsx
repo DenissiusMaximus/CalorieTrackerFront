@@ -1,7 +1,7 @@
-import Fire from "../assets/fire.svg";
-import Protein from "../assets/protein.svg";
-import Carbs from "../assets/carbs.svg";
-import Fats from "../assets/fats.svg";
+import Fire from "../assets/fire.svg?react";
+import Protein from "../assets/protein.svg?react";
+import Carbs from "../assets/carbs.svg?react";
+import Fats from "../assets/fats.svg?react";
 import {MealInfo} from "./MealInfo.tsx";
 import Trash from "../assets/trash.svg?react";
 
@@ -16,7 +16,16 @@ interface MealCardProps {
     ActionButonIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
 }
 
-export const MealCard = ({image, name, calories, protein, carbs, fats, time, ActionButonIcon = Trash}: MealCardProps) => {
+export const MealCard = ({
+                             image,
+                             name,
+                             calories,
+                             protein,
+                             carbs,
+                             fats,
+                             time,
+                             ActionButonIcon = Trash
+                         }: MealCardProps) => {
     return <>
         <div
             className="flex flex-row items-start justify-between w-full rounded-md border border-gray-300 space-x-2 h-[100px]">
@@ -30,12 +39,11 @@ export const MealCard = ({image, name, calories, protein, carbs, fats, time, Act
                               {name}
                             </span>
 
-                <MealInfo icon={Fire} count={calories}/>
-
+                <MealInfo icon={<Fire className="text-[var(--color-fire)]"/>} count={calories}/>
                 <div className="gap-4 flex flex-row">
-                    {protein && <MealInfo icon={Protein} count={protein}/>}
-                    {carbs && <MealInfo icon={Carbs} count={carbs}/>}
-                    {fats && <MealInfo icon={Fats} count={fats}/>}
+                    {protein && <MealInfo icon={<Protein className="text-[var(--color-protein)]"/>} count={protein}/>}
+                    {carbs && <MealInfo icon={<Carbs className="text-[var(--color-carbs)]"/>} count={carbs}/>}
+                    {fats && <MealInfo icon={<Fats className="text-[var(--color-fats)]"/>} count={fats}/>}
 
                 </div>
             </div>

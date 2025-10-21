@@ -1,55 +1,65 @@
-import { createBrowserRouter } from "react-router";
+import {createBrowserRouter} from "react-router";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import SettingsPage from "./pages/SettingsPage";
-import { CalorieLimitPage } from "./pages/CalorieLimitPage";
+import {CalorieLimitPage} from "./pages/CalorieLimitPage";
 import TabLayout from "./pages/TabLayout";
 import AnimationLayout from "./pages/AnimationLayout";
-import type { AppRouteObject } from "./types";
-import { MainPage } from "./pages/MainPage.tsx";
-import SearchFoodPage from "./pages/SearchFoodPage.tsx";
+import type {AppRouteObject} from "./types";
+import {MainPage} from "./pages/MainPage.tsx";
 import RecipesPage from "./pages/RecipesPage.tsx";
+import SearchFoodPage from "./pages/SearchFoodPage.tsx";
+import AddFoodPage from "./pages/AddFoodPage.tsx";
 
 const routes: AppRouteObject[] = [
-  {
-    path: "/",
-    element: <AnimationLayout />,
-    children: [
-      {
-        element: <TabLayout />,
+    {
+        path: "/",
+        element: <AnimationLayout/>,
         children: [
-          {
-            index: true,
-            element: <MainPage />,
-          },
-          {
-            path: "recipes",
-            element: <RecipesPage />,
-          },
-          {
-            path: "settings",
-            element: <SettingsPage />,
-          },
+            {
+                element: <TabLayout/>,
+                children: [
+                    {
+                        index: true,
+                        element: <MainPage/>,
+                    },
+                    {
+                        path: "recipes",
+                        element: <RecipesPage/>,
+                    },
+                    {
+                        path: "settings",
+                        element: <SettingsPage/>,
+                    },
+                ],
+            },
+            {
+                path: "login",
+                element: <LoginPage/>,
+            },
+            {
+                path: "register",
+                element: <RegisterPage/>,
+            },
+            {
+                path: "calorie-intake",
+                element: <CalorieLimitPage/>,
+            },
+            {
+                path: "food/search",
+                children: [
+                    {
+                        index: true,
+                        element: <SearchFoodPage/>,
+                    },
+                    {
+                        path: "add-food",
+                        element: <AddFoodPage/>,
+                    },
+                ]
+            },
         ],
-      },
-      {
-        path: "login",
-        element: <LoginPage />,
-      },
-      {
-        path: "register",
-        element: <RegisterPage />,
-      },
-      {
-        path: "calorie-intake",
-        element: <CalorieLimitPage />,
-      },
-      {
-        path: "food/search",
-        element: <SearchFoodPage />,
-      },
-    ],
-  },
+    },
 ];
 
 const router = createBrowserRouter(routes);

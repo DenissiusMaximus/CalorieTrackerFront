@@ -1,4 +1,4 @@
-import Header from "../components/Header";
+import Header from "../components/header";
 import Input from "../components/Input";
 import Chart from "../assets/chart.svg";
 import { useNavigate } from "react-router";

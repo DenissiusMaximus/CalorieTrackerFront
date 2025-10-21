@@ -4,7 +4,7 @@ import Chart from "../assets/chart.svg?react";
 import LockBack from "../assets/lock_back.svg?react";
 import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
-import Header from "../components/Header";
+import Header from "../components/header";
 import { Link } from "react-router";
 
 const SettingsPage = () => {

@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router";
-import Header from "../components/Header";
+import {useNavigate } from "react-router";
+import Header from "../components/header";
 import PageTransition from "../components/PageTransition";
 import Input from "../components/Input";
 import FoodPlus from "../assets/food_plus.svg?react";
@@ -27,7 +27,7 @@ const SearchFoodPage = () => {
               <Search className="w-6 h-6 text-white" />
             </button>
           </div>
-          <Button>Add a custom food</Button>
+          <Button onClick={() => navigate('add-food')}>Add a custom food</Button>
         </div>
         <div className="mt-[15px]">
           {/* <NotFound

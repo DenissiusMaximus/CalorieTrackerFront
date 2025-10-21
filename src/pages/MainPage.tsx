@@ -1,12 +1,12 @@
-import Protein from "../assets/protein.svg";
-import Carbs from "../assets/carbs.svg";
-import Fats from "../assets/fats.svg";
+import Protein from "../assets/protein.svg?react";
+import Carbs from "../assets/carbs.svg?react";
+import Fats from "../assets/fats.svg?react";
 import Copy from "../assets/copy.svg";
 import Plus from "../assets/plus.svg?react";
 import Edit from "../assets/edit.svg?react";
 import Trash from "../assets/trash.svg?react";
 import PlusWhite from "../assets/plus_white.svg";
-import Fire from "../assets/fire.svg"
+import Fire from "../assets/fire.svg?react"
 
 import MealImage from "../assets/MealImage.png";
 
@@ -51,9 +51,9 @@ export const MainPage = () => {
                 <DailyCalorieProgressBar caloriesEntered={1200} caloriesTotal={2200}/>
 
                 <div className="flex justify-between items-center w-full gap-4">
-                    <NutritionCard name={"Protein"} icon={Protein} count={"100g"}/>
-                    <NutritionCard name={"Carbs"} icon={Carbs} count={"100g"}/>
-                    <NutritionCard name={"Fats"} icon={Fats} count={"100g"}/>
+                    <NutritionCard name={"Protein"} icon={<Protein className="text-[var(--color-protein)]"/>} count={"100g"}/>
+                    <NutritionCard name={"Carbs"} icon={<Carbs className="text-[var(--color-carbs)]"/>} count={"100g"}/>
+                    <NutritionCard name={"Fats"} icon={<Fats className="text-[#347FC4]"/>} count={"100g"}/>
                 </div>
 
                 <DailyMealsHeader/>
@@ -67,10 +67,10 @@ export const MainPage = () => {
                                 Breakfast
                             </span>
                             <div className={`gap-4 flex flex-row`}>
-                                <MealInfo icon={Fire} count={"100g"}/>
-                                <MealInfo icon={Protein} count={"100g"}/>
-                                <MealInfo icon={Carbs} count={"100g"}/>
-                                <MealInfo icon={Fats} count={"100g"}/>
+                                <MealInfo icon={<Fire className="text-[var(--color-fire)]"/>} count={"100g"}/>
+                                <MealInfo icon={<Protein className="text-[var(--color-protein)]"/>} count={"100g"}/>
+                                <MealInfo icon={<Carbs className="text-[var(--color-carbs)]"/>} count={"100g"}/>
+                                <MealInfo icon={<Fats className="text-[#347FC4]"/>} count={"100g"}/>
                             </div>
                         </div>
 
