@@ -3,8 +3,10 @@ import Carbs from "../assets/carbs.svg";
 import Fats from "../assets/fats.svg";
 import Copy from "../assets/copy.svg";
 import Plus from "../assets/plus.svg?react";
+import Edit from "../assets/edit.svg?react";
+import Trash from "../assets/trash.svg?react";
 import PlusWhite from "../assets/plus_white.svg";
-import Fire from "../assets/fire.svg";
+import Fire from "../assets/fire.svg"
 
 import MealImage from "../assets/MealImage.png";
 
@@ -14,7 +16,32 @@ import {DailyCalorieProgressBar} from "../components/DailyCalorieProgressBar.tsx
 import {MealCard} from "../components/MealCard.tsx";
 import {MealInfo} from "../components/MealInfo.tsx";
 
+import {useState} from "react";
+import {type SwipeEventData, useSwipeable} from 'react-swipeable';
+
 export const MainPage = () => {
+    const [showAdditionalButtons, setShowAdditionalButtons] = useState<boolean>(false);
+
+    const config = {
+        delta: 10,
+        preventDefaultTouchmoveEvent: true,
+        trackMouse: true,
+    };
+
+    const handlers = useSwipeable({
+        onSwiped: (eventData) => showAdditionalButtonsHandler(eventData),
+        ...config,
+    });
+
+    function showAdditionalButtonsHandler(eventData:  SwipeEventData){
+        if (eventData.dir === "Left") {
+            setShowAdditionalButtons(true);
+        } else if (eventData.dir === "Right") {
+            setShowAdditionalButtons(false);
+        }
+
+    }
+
     return <>
         <div className="">
             <div className="mt-3 space-y-[30px]">
@@ -33,9 +60,9 @@ export const MainPage = () => {
                 <div
                     className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 space-x-2 p-3 px-5 space-y-4">
 
-                    <div className="self-start flex flex-row items-center justify-between w-full">
+                    <div {...handlers} className="self-start flex flex-row items-center justify-between w-full">
                         <div>
-                            <span className={`text-[#353439]`}>
+                            <span className={`text-[#353439] select-none`}>
                                 Breakfast
                             </span>
                             <div className={`gap-4 flex flex-row`}>
@@ -45,12 +72,30 @@ export const MainPage = () => {
                                 <MealInfo icon={Fats} count={"100g"}/>
                             </div>
                         </div>
-                        <button className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center`}>
-                            <img src={PlusWhite} alt="add"/>
-                        </button>
+
+                        <div className={`flex flex-row items-center`}>
+                            <button
+                                className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}>
+                                <img src={PlusWhite} alt="add"/>
+                            </button>
+                            {showAdditionalButtons && <>
+                                <button
+                                    className={`bg-[#ffc53a] w-[36px] h-[36px] flex items-center justify-center rounded-l-md`}>
+                                    <Edit className="text-white w-[20px] h-[20px]"/>
+                                </button>
+
+                                <button
+                                    className={`bg-[#ca2e55] w-[36px] h-[36px] flex items-center justify-center rounded-r-md`}>
+                                    <Trash className="text-white w-[22px] h-[22px]"/>
+                                </button>
+                            </>}
+
+
+                        </div>
                     </div>
 
-                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"} carbs={"20g"} fats={"10g"} protein={"10g"} time={"10:00"}/>
+                    <MealCard icon={MealImage} name={"Potato with chicken, carrot and onion"} calories={"100 kcal"}
+                              carbs={"20g"} fats={"10g"} protein={"10g"} time={"10:00"}/>
 
                 </div>
 
