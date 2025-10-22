@@ -2,7 +2,7 @@ import {ModalWindow} from "./ModalWindow.tsx";
 import Input from "./input.tsx";
 import Button from "./Button.tsx";
 
-export const AddMealEntryModalWindow = () => {
+export const AddMealTypeModalWindow = () => {
     return <>
         <ModalWindow title={"Add Food"}>
             <div className="gap-3 w-full flex flex-col">
