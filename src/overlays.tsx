@@ -3,6 +3,8 @@ import {useDispatch, useSelector} from "react-redux";
 import {mainActions} from "./redux/slice.ts";
 import type {RootState} from "./redux/store.ts";
 import {AddMealEntryModalWindow} from "./components/AddMealEntryModalWindow.tsx";
+import AddProductModal from "./components/AddProductModal.tsx";
+import {CalendarModalWindow} from "./components/CalendarModalWindow.tsx";
 
 const mountElement = document.getElementById("overlays");
 
@@ -16,7 +18,7 @@ export const Overlays = () => {
         <>{modalId &&
             <div className="z-50 fixed inset-0 bg-black/10 backdrop-blur-[3px] flex"
                  onClick={() => {
-                    dispatch(mainActions.closeModal())
+                     dispatch(mainActions.closeModal())
                  }}>
                 <div onClick={(e) => e.stopPropagation()}>
                     <OverlayById id={modalId}/>
@@ -26,11 +28,29 @@ export const Overlays = () => {
     );
 }
 
-const OverlayById = ({id}) =>{
-    switch (id){
-        case "add":
-            return <>
-                <AddMealEntryModalWindow/>
-            </>
+const OverlayById = ({id}: { id: string }) => {
+
+
+    switch (id) {
+        case "addMealEntry":
+            return (
+                <>
+                    <AddMealEntryModalWindow/>
+                </>
+            );
+        case "addProduct":
+            return (
+                <>
+                    <AddProductModal/>
+                </>
+            );
+        case "calendar":
+            return (
+                <>
+                    <CalendarModalWindow/>
+                </>
+            );
     }
-}
+};
+
+
