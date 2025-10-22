@@ -41,7 +41,7 @@ const CustomRecipe = ({headerTitle, nutritionData, meals, buttonText}: RecipePro
                 <div className="flex justify-between">
                     <span className={`text-xl text-[#353439]`}>Recipe Ingredients</span>
                     <button
-                        className="top-1/2 left-0 w-[38px] h-[38px] flex items-center justify-center rounded-md border-1 border-gray-300">
+                        className="top-1/2 left-0 w-[38px] h-[38px] flex items-center justify-center mb-2 rounded-md border-1 border-gray-300">
                         <Plus className="w-[20px] h-[20px] text-[#525252]"/>
                     </button>
                 </div>
