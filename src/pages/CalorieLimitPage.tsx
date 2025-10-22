@@ -1,10 +1,11 @@
-import Header from "../components/header";
+import Header from "../components/Header";
 import Input from "../components/Input";
 import Chart from "../assets/chart.svg";
 import { useNavigate } from "react-router";
 import PageTransition from "../components/PageTransition";
+import Button from "../components/Button";
 
-export const CalorieLimitPage = () => {
+const CalorieLimitPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -18,12 +19,12 @@ export const CalorieLimitPage = () => {
           />
           <form action="" className="h-full flex flex-col justify-between">
             <Input icon={Chart} label="Daily calorie" name="dailyCalorie" />
-            <button className="w-full px-2.5 py-4 text-lg bg-brand-50 text-white rounded-[10px]">
-              Save
-            </button>
+            <Button>Save</Button>
           </form>
         </div>
       </div>
     </PageTransition>
   );
 };
+
+export default CalorieLimitPage;

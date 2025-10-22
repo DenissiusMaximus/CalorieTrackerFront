@@ -1,5 +1,5 @@
-import {useNavigate } from "react-router";
-import Header from "../components/header";
+import { useNavigate } from "react-router";
+import Header from "../components/Header";
 import PageTransition from "../components/PageTransition";
 import Input from "../components/Input";
 import FoodPlus from "../assets/food_plus.svg?react";
@@ -7,9 +7,13 @@ import Search from "../assets/search.svg?react";
 import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
+import Plus from "../assets/plus.svg?react";
+import { mainActions } from "../redux/slice";
+import { useDispatch } from "react-redux";
 
 const SearchFoodPage = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   return (
     <PageTransition direction="left">
@@ -27,7 +31,9 @@ const SearchFoodPage = () => {
               <Search className="w-6 h-6 text-white" />
             </button>
           </div>
-          <Button onClick={() => navigate('add-food')}>Add a custom food</Button>
+          <Button onClick={() => navigate("add-food")}>
+            Add a custom food
+          </Button>
         </div>
         <div className="mt-[15px]">
           {/* <NotFound
@@ -45,6 +51,10 @@ const SearchFoodPage = () => {
                 carbs="22g"
                 fats="22g"
                 time="100g"
+                ActionButonIcon={Plus}
+                onActionButtonClick={() =>
+                  dispatch(mainActions.openModal("addProduct"))
+                }
               />
               <MealCard
                 name="Boiled egg"
@@ -53,6 +63,10 @@ const SearchFoodPage = () => {
                 carbs="22g"
                 fats="22g"
                 time="100g"
+                ActionButonIcon={Plus}
+                onActionButtonClick={() => {
+                  dispatch(mainActions.openModal("addProduct"));
+                }}
               />
             </div>
           </div>

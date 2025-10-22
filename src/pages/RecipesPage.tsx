@@ -1,4 +1,4 @@
-import Header from "../components/header";
+import Header from "../components/Header";
 import Input from "../components/Input";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Search from "../assets/search.svg?react";
@@ -6,11 +6,11 @@ import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import SushiImage from "../assets/sushi.png";
-import {useNavigate} from "react-router";
+import { useNavigate } from "react-router";
 
 const RecipesPage = () => {
-    const navigate = useNavigate();
-    return (
+  const navigate = useNavigate();
+  return (
     <div className="w-full">
       <Header title="Recipes" />
       <div className="mt-5 space-y-[15px]">
@@ -25,7 +25,9 @@ const RecipesPage = () => {
             <Search className="w-6 h-6 text-white" />
           </button>
         </div>
-        <Button onClick={() => navigate('add-recipe')}>Add a custom recipe</Button>
+        <Button onClick={() => navigate("add-recipe")}>
+          Add a custom recipe
+        </Button>
       </div>
       <div className="mt-[15px]">
         {/* <NotFound
@@ -37,7 +39,7 @@ const RecipesPage = () => {
           <SearchResults title="Results found" count={3} />
           <div className="w-full flex flex-col gap-3">
             <MealCard
-              icon={SushiImage}
+              image={SushiImage}
               name="Sushi"
               calories="224 cal"
               protein="22g"
@@ -46,7 +48,7 @@ const RecipesPage = () => {
               time="100g"
             />
             <MealCard
-              icon={SushiImage}
+              image={SushiImage}
               name="Sushi"
               calories="224 cal"
               protein="22g"
