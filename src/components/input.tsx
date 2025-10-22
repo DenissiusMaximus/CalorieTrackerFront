@@ -64,7 +64,9 @@ const Input = ({
         <img src={icon as string} alt="icon" className="w-6 h-6" />
       )}
       {icon && typeof icon != "string" && (
-        <div className="w-6 h-6 flex items-center justify-center">{icon}</div>
+        <div className="w-6 h-6 flex items-center justify-center text-gray-500">
+          {icon}
+        </div>
       )}
 
       <input
