@@ -11,6 +11,7 @@ import RecipesPage from "./pages/RecipesPage.tsx";
 import SearchFoodPage from "./pages/SearchFoodPage.tsx";
 import AddFoodPage from "./pages/AddFoodPage.tsx";
 import AddRecipePage from "./pages/AddRecipePage.tsx";
+import EditRecipePage from "./pages/EditRecipePage.tsx";
 
 const routes: AppRouteObject[] = [
   {
