@@ -5,7 +5,7 @@ import Fats from "../assets/fats.svg?react";
 import {MealInfo} from "./MealInfo.tsx";
 import Trash from "../assets/trash.svg?react";
 
-interface MealCardProps {
+export interface MealCardProps {
     image?: string;
     name: string;
     calories: string;
