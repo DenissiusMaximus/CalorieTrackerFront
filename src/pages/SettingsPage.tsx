@@ -24,7 +24,12 @@ const SettingsPage = () => {
               login12345
             </div>
             <button className="w-5 h-5 flex items-center justify-center">
-              <Edit className="w-full h-full" />
+              <Link
+                className="w-5 h-5 flex items-center justify-center"
+                to="/settings/edit-login"
+              >
+                <Edit className="w-full h-full" />
+              </Link>
             </button>
           </div>
         </div>
@@ -39,7 +44,7 @@ const SettingsPage = () => {
             <div className="font-semibold text-base text-brand-50">2100</div>
             <Link
               className="w-5 h-5 flex items-center justify-center"
-              to="/calorie-intake"
+              to="/settings/calorie-intake"
             >
               <Edit className="w-full h-full" />
             </Link>
