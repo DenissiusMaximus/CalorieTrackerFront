@@ -26,7 +26,7 @@ export const Overlays = () => {
                             onClick={() => {
                                 dispatch(modalActions.closeModal())
                             }}>
-                    <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-full max-w-md px-4">
+                    <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-full max-w-md">
                         <motion.div
                             initial={{ y: 100, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
