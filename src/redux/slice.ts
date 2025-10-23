@@ -8,7 +8,7 @@ const initialState: MainState = {
     modalId: null,
 };
 
-const mainSlice = createSlice({
+const modalSlice = createSlice({
     name: 'main', initialState, reducers: {
         openModal: (state, action: PayloadAction<string>) => {
             state.modalId = action.payload;
@@ -19,6 +19,6 @@ const mainSlice = createSlice({
     }
 });
 
-export const mainActions = mainSlice.actions;
+export const modalActions = modalSlice.actions;
 
-export const mainReducer = mainSlice.reducer;
+export const mainReducer = modalSlice.reducer;

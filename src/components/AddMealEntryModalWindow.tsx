@@ -1,5 +1,5 @@
 import {ModalWindow} from "./ModalWindow.tsx";
-import Input from "./input";
+import Input from "./Input";
 import Button from "./Button.tsx";
 
 export const AddMealEntryModalWindow = () => {

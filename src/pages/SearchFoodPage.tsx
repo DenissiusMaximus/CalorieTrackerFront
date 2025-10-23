@@ -8,7 +8,7 @@ import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import Plus from "../assets/plus.svg?react";
-import { mainActions } from "../redux/slice";
+import { modalActions } from "../redux/slice";
 import { useDispatch } from "react-redux";
 
 const SearchFoodPage = () => {
@@ -53,7 +53,7 @@ const SearchFoodPage = () => {
                 time="100g"
                 ActionButonIcon={Plus}
                 onActionButtonClick={() =>
-                  dispatch(mainActions.openModal("addProduct"))
+                  dispatch(modalActions.openModal("addProduct"))
                 }
               />
               <MealCard
@@ -65,7 +65,7 @@ const SearchFoodPage = () => {
                 time="100g"
                 ActionButonIcon={Plus}
                 onActionButtonClick={() => {
-                  dispatch(mainActions.openModal("addProduct"));
+                  dispatch(modalActions.openModal("addProduct"));
                 }}
               />
             </div>

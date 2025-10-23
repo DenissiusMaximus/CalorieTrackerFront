@@ -10,17 +10,17 @@ import Fire from "../assets/fire.svg?react"
 
 import MealImage from "../assets/MealImage.png";
 
-import {NutritionCard} from "../components/NutritionCard.tsx";
-import {HeaderWithCalendar} from "../components/HeaderWithCalendar.tsx";
-import {DailyCalorieProgressBar} from "../components/DailyCalorieProgressBar.tsx";
-import {MealCard} from "../components/MealCard.tsx";
-import {MealInfo} from "../components/MealInfo.tsx";
+import {NutritionCard} from "../components/NutritionCard";
+import {HeaderWithCalendar} from "../components/HeaderWithCalendar";
+import {DailyCalorieProgressBar} from "../components/DailyCalorieProgressBar";
+import {MealCard} from "../components/MealCard";
+import {MealInfo} from "../components/MealInfo";
 
 import {useState} from "react";
 import {type SwipeEventData, useSwipeable} from 'react-swipeable';
 import {AnimatePresence, motion} from "framer-motion";
 import {useDispatch} from "react-redux";
-import {mainActions} from "../redux/slice.ts";
+import {modalActions} from "../redux/slice.ts";
 
 export const MainPage = () => {
     const [showAdditionalButtons, setShowAdditionalButtons] = useState<boolean>(false);
@@ -78,14 +78,10 @@ export const MainPage = () => {
                         </div>
 
                         <div className={`flex flex-row items-center`}>
-                                <motion.button layout
-                                               initial={false}
-                                               animate={false}
-                                               transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                                               className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}
-                                onClick={() => dispatch(mainActions.openModal("addMealEntry"))}>
+                                <button className={`bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2`}
+                                onClick={() => dispatch(modalActions.openModal("addMealEntry"))}>
                                     <img src={PlusWhite} alt="add"/>
-                                </motion.button>
+                                </button>
                             <AnimatePresence>
                                 {showAdditionalButtons && <>
                                     <motion.button
