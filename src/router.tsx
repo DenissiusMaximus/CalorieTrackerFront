@@ -44,7 +44,7 @@ const routes: AppRouteObject[] = [
                 element: <RegisterPage/>,
             },
             {
-                path: "calorie-intake",
+                path: "settings/calorie-intake",
                 element: <CalorieLimitPage/>,
             },
             {
