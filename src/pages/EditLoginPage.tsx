@@ -1,0 +1,30 @@
+import Header from "../components/Header";
+import Input from "../components/Input";
+import Chart from "../assets/chart.svg";
+import { useNavigate } from "react-router";
+import PageTransition from "../components/PageTransition";
+import Button from "../components/Button";
+
+const EditLoginPage = () => {
+  const navigate = useNavigate();
+
+  return (
+    <PageTransition direction="left">
+      <div className="w-[90%] h-full max-w-md mx-auto py-5">
+        <div className="flex flex-col h-full">
+          <Header
+            title="Edit Login"
+            backButton
+            onBack={() => navigate("/settings")}
+          />
+          <form action="" className="h-full flex flex-col justify-between">
+            <Input icon={Chart} label="Login" name="login" />
+            <Button>Save</Button>
+          </form>
+        </div>
+      </div>
+    </PageTransition>
+  );
+};
+
+export default EditLoginPage;

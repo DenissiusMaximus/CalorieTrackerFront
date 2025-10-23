@@ -3,6 +3,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import SettingsPage from "./pages/SettingsPage";
 import CalorieLimitPage from "./pages/CalorieLimitPage";
+import EditLoginPage from "./pages/EditLoginPage.tsx";
 import TabLayout from "./pages/TabLayout";
 import AnimationLayout from "./pages/AnimationLayout";
 import type { AppRouteObject } from "./types";
@@ -53,8 +54,12 @@ const routes: AppRouteObject[] = [
         element: <RegisterPage />,
       },
       {
-        path: "calorie-intake",
+        path: "settings/calorie-intake",
         element: <CalorieLimitPage />,
+      },
+      {
+        path: "settings/edit-login",
+        element: <EditLoginPage />,
       },
       {
         path: "food/search",
