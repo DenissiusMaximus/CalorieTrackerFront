@@ -31,7 +31,7 @@ const SearchFoodPage = () => {
               <Search className="w-6 h-6 text-white" />
             </button>
           </div>
-          <Button onClick={() => navigate("add-food")}>
+          <Button onClick={() => navigate("../add")}>
             Add a custom food
           </Button>
         </div>
