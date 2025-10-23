@@ -4,7 +4,7 @@ import { ModalWindow } from "./ModalWindow";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";
 
-const AddProductModal = () => {
+const AddFoodModal = () => {
   return (
     <ModalWindow title="Boiled egg">
       <div className="w-full space-y-[30px]">
@@ -28,4 +28,4 @@ const AddProductModal = () => {
   );
 };
 
-export default AddProductModal;
+export default AddFoodModal;

@@ -8,12 +8,11 @@ import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import Plus from "../assets/plus.svg?react";
-import { modalActions } from "../redux/slice";
-import { useDispatch } from "react-redux";
+import useModal from "../hooks/model";
 
 const SearchFoodPage = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const { openModal } = useModal();
 
   return (
     <PageTransition direction="left">
@@ -31,9 +30,7 @@ const SearchFoodPage = () => {
               <Search className="w-6 h-6 text-white" />
             </button>
           </div>
-          <Button onClick={() => navigate("../add")}>
-            Add a custom food
-          </Button>
+          <Button onClick={() => navigate("../add")}>Add a custom food</Button>
         </div>
         <div className="mt-[15px]">
           {/* <NotFound
@@ -52,9 +49,7 @@ const SearchFoodPage = () => {
                 fats="22g"
                 time="100g"
                 ActionButonIcon={Plus}
-                onActionButtonClick={() =>
-                  dispatch(modalActions.openModal("addProduct"))
-                }
+                onActionButtonClick={() => openModal("addFood")}
               />
               <MealCard
                 name="Boiled egg"
@@ -64,9 +59,7 @@ const SearchFoodPage = () => {
                 fats="22g"
                 time="100g"
                 ActionButonIcon={Plus}
-                onActionButtonClick={() => {
-                  dispatch(modalActions.openModal("addProduct"));
-                }}
+                onActionButtonClick={() => openModal("addFood")}
               />
             </div>
           </div>

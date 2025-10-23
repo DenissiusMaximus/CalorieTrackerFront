@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 @import "tailwindcss";
 
 * {
@@ -9,19 +10,19 @@
   --color-unselected: #525252;
   --color-main-color: #16151b;
   --color-secondary-color: #676767;
-  --color-protein: #A31621;
-  --color-fire: #F45D01;
-  --color-carbs: #DCBF85;
-  --color-fats: #347FC4;
+  --color-protein: #a31621;
+  --color-fire: #f45d01;
+  --color-carbs: #dcbf85;
+  --color-fats: #347fc4;
   --shadow-brand-50: 0px 2px 4px rgba(0, 0, 0, 0.25);
   --shadow-tab-nav: 0px -10px 10px rgba(0, 0, 0, 0.14);
 }
 
 .scrollbar-hide {
-    -ms-overflow-style: none;  /* IE, Edge */
-    scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-    display: none;             /* Chrome, Safari, Opera */
+  display: none; /* Chrome, Safari, Opera */
 }

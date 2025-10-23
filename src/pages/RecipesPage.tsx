@@ -2,13 +2,16 @@ import Header from "../components/Header";
 import Input from "../components/Input";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Search from "../assets/search.svg?react";
+import Plus from "../assets/plus.svg?react";
 import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import SushiImage from "../assets/sushi.png";
 import { useNavigate } from "react-router";
+import useModal from "../hooks/model";
 
 const RecipesPage = () => {
+  const { openModal } = useModal();
   const navigate = useNavigate();
   return (
     <div className="w-full">
@@ -25,9 +28,7 @@ const RecipesPage = () => {
             <Search className="w-6 h-6 text-white" />
           </button>
         </div>
-        <Button onClick={() => navigate("add")}>
-          Add a custom recipe
-        </Button>
+        <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
       <div className="mt-[15px]">
         {/* <NotFound
@@ -46,6 +47,8 @@ const RecipesPage = () => {
               carbs="22g"
               fats="22g"
               time="100g"
+              ActionButonIcon={Plus}
+              onActionButtonClick={() => openModal("addFood")}
             />
             <MealCard
               image={SushiImage}
@@ -55,6 +58,8 @@ const RecipesPage = () => {
               carbs="22g"
               fats="22g"
               time="100g"
+              ActionButonIcon={Plus}
+              onActionButtonClick={() => openModal("addFood")}
             />
           </div>
         </div>
