@@ -35,7 +35,7 @@ export const MealCard = ({
           <img
             src={image}
             alt=""
-            className="w-[100px] h-[100px] rounded-l-md object-cover"
+            className="w-[100px] h-full rounded-l-md object-cover"
           />
         )}
 

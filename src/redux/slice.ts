@@ -1,26 +1,33 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import type {ModalId} from "../types.ts";
+import dayjs from "dayjs";
 
 interface MainState {
-  modalId: string | null;
+    modalId: ModalId | null;
+    currentDate: dayjs.Dayjs;
 }
 
 const initialState: MainState = {
-  modalId: null,
+    modalId: null,
+    currentDate: dayjs()
 };
 
 const modalSlice = createSlice({
-  name: "main",
-  initialState,
-  reducers: {
-    openModal: (state, action: PayloadAction<string>) => {
-      state.modalId = action.payload;
+    name: "main",
+    initialState,
+    reducers: {
+        openModal: (state, action: PayloadAction<ModalId>) => {
+            state.modalId = action.payload;
+        },
+        closeModal: (state) => {
+            state.modalId = null;
+        },
+        setCurrentDate: (state, action: PayloadAction<dayjs.Dayjs>) => {
+            state.currentDate = action.payload;
+        }
     },
-    closeModal: (state) => {
-      state.modalId = null;
-    },
-  },
 });
 
-export const { openModal, closeModal } = modalSlice.actions;
+export const {openModal, closeModal, setCurrentDate} = modalSlice.actions;
 
 export const mainReducer = modalSlice.reducer;

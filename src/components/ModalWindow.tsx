@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useDispatch } from "react-redux";
-import useModal from "../hooks/model";
+import useModal from "../hooks/modal.tsx";
 
 interface ModalWindowProps {
   children: React.ReactNode;

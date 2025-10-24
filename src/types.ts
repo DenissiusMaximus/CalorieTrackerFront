@@ -6,3 +6,11 @@ export type AppRouteObject = RouteObject & {
   };
   children?: AppRouteObject[];
 };
+
+export enum ModalId {
+    AddMealEntry,
+    AddMealType,
+    EditMealType,
+    AddFood,
+    Calendar
+}

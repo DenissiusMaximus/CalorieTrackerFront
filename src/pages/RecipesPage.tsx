@@ -8,7 +8,8 @@ import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import SushiImage from "../assets/sushi.png";
 import { useNavigate } from "react-router";
-import useModal from "../hooks/model";
+import useModal from "../hooks/modal.tsx";
+import {ModalId} from "../types.ts";
 
 const RecipesPage = () => {
   const { openModal } = useModal();
@@ -48,7 +49,7 @@ const RecipesPage = () => {
               fats="22g"
               time="100g"
               ActionButonIcon={Plus}
-              onActionButtonClick={() => openModal("addFood")}
+              onActionButtonClick={() => openModal(ModalId.AddFood)}
             />
             <MealCard
               image={SushiImage}
@@ -59,7 +60,7 @@ const RecipesPage = () => {
               fats="22g"
               time="100g"
               ActionButonIcon={Plus}
-              onActionButtonClick={() => openModal("addFood")}
+              onActionButtonClick={() => openModal(ModalId.AddFood)}
             />
           </div>
         </div>

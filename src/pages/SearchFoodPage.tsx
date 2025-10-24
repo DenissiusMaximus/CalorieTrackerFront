@@ -8,7 +8,8 @@ import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import Plus from "../assets/plus.svg?react";
-import useModal from "../hooks/model";
+import useModal from "../hooks/modal.tsx";
+import {ModalId} from "../types.ts";
 
 const SearchFoodPage = () => {
   const navigate = useNavigate();
@@ -49,7 +50,7 @@ const SearchFoodPage = () => {
                 fats="22g"
                 time="100g"
                 ActionButonIcon={Plus}
-                onActionButtonClick={() => openModal("addFood")}
+                onActionButtonClick={() => openModal(ModalId.AddFood)}
               />
               <MealCard
                 name="Boiled egg"
@@ -59,7 +60,7 @@ const SearchFoodPage = () => {
                 fats="22g"
                 time="100g"
                 ActionButonIcon={Plus}
-                onActionButtonClick={() => openModal("addFood")}
+                onActionButtonClick={() => openModal(ModalId.AddFood)}
               />
             </div>
           </div>
