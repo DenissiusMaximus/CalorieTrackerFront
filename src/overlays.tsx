@@ -50,9 +50,7 @@ export const Overlays = () => {
 const OverlayById = ({id}: { id: ModalId }) => {
     switch (id) {
         case ModalId.AddMealEntry:
-            return (
-                <AddMealEntryModalWindow/>
-            );
+            return <AddMealEntryModalWindow/>
         case ModalId.AddMealType:
             return <AddMealTypeModal/>;
         case ModalId.EditMealType:
@@ -60,8 +58,6 @@ const OverlayById = ({id}: { id: ModalId }) => {
         case ModalId.AddFood:
             return <AddFoodModal/>;
         case ModalId.Calendar:
-            return (
-                <CalendarModalWindow/>
-            );
+            return <CalendarModalWindow/>
     }
 };

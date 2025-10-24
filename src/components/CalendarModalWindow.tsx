@@ -6,6 +6,52 @@ import dayjs from "dayjs";
 import useDate from "../hooks/date.tsx";
 import {useState} from "react";
 
+const calendarProps = {
+    "& .MuiPickersDay-root": {
+        color: "#343434",
+
+        fontSize: "14px",
+        fontWeight: 400,
+    },
+    "& .MuiPickersDay-root.Mui-selected": {
+        backgroundColor: "#7fb800",
+        color: "#fff",
+    },
+    "& .MuiPickersDay-root.Mui-selected:hover": {
+        backgroundColor: "#7fb800",
+        color: "#fff",
+    },
+    "& .MuiPickersDay-root:hover": {
+        backgroundColor: "rgba(127,184,0,0.2)",
+        color: "#000",
+    },
+    "& .MuiPickersDay-today": {
+        borderColor: "#7fb800",
+        color: "#7fb800",
+    },
+    "& .MuiPickersDay-root.Mui-disabled": {
+        color: "#ccc",
+    },
+    "& .MuiPickersYear-root": {
+        color: "#020000",
+        fontSize: "16px",
+    },
+    "& .MuiPickersYear-root.Mui-selected": {
+        backgroundColor: "#7fb800",
+        color: "#fff",
+    },
+    "& .MuiPickersYear-root:hover": {
+        backgroundColor: "rgba(127,184,0,0.2)",
+        color: "#000",
+    },
+    "& .MuiPickersDay-root.Mui-selected:hover, & .MuiPickersDay-root.Mui-selected:focus": {
+        backgroundColor: "#7fb800",
+        color: "#fff",
+    },
+    "& .MuiPickersDay-root, & .MuiPickersDay-root.Mui-selected, & .MuiPickersDay-root.Mui-selected:hover, & .MuiPickersDay-root.Mui-selected:focus, & .MuiPickersDay-today": {
+        fontWeight: 400,
+    },
+}
 
 export const CalendarModalWindow = () => {
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
@@ -25,52 +71,7 @@ export const CalendarModalWindow = () => {
                     onChange={(newDate) => {
                         setSelectedDate(newDate as Dayjs);
                     }}
-                    sx={{
-                        "& .MuiPickersDay-root": {
-                            color: "#343434",
-
-                            fontSize: "14px",
-                            fontWeight: 400,
-                        },
-                        "& .MuiPickersDay-root.Mui-selected": {
-                            backgroundColor: "#7fb800",
-                            color: "#fff",
-                        },
-                        "& .MuiPickersDay-root.Mui-selected:hover": {
-                            backgroundColor: "#7fb800",
-                            color: "#fff",
-                        },
-                        "& .MuiPickersDay-root:hover": {
-                            backgroundColor: "rgba(127,184,0,0.2)",
-                            color: "#000",
-                        },
-                        "& .MuiPickersDay-today": {
-                            borderColor: "#7fb800",
-                            color: "#7fb800",
-                        },
-                        "& .MuiPickersDay-root.Mui-disabled": {
-                            color: "#ccc",
-                        },
-                        "& .MuiPickersYear-root": {
-                            color: "#020000",
-                            fontSize: "16px",
-                        },
-                        "& .MuiPickersYear-root.Mui-selected": {
-                            backgroundColor: "#7fb800",
-                            color: "#fff",
-                        },
-                        "& .MuiPickersYear-root:hover": {
-                            backgroundColor: "rgba(127,184,0,0.2)",
-                            color: "#000",
-                        },
-                        "& .MuiPickersDay-root.Mui-selected:hover, & .MuiPickersDay-root.Mui-selected:focus": {
-                            backgroundColor: "#7fb800",
-                            color: "#fff",
-                        },
-                        "& .MuiPickersDay-root, & .MuiPickersDay-root.Mui-selected, & .MuiPickersDay-root.Mui-selected:hover, & .MuiPickersDay-root.Mui-selected:focus, & .MuiPickersDay-today": {
-                            fontWeight: 400,
-                        },
-                    }}
+                    sx={calendarProps}
                 />
             </LocalizationProvider>
             <div className={"flex flex-row justify-end w-full mt-4 space-x-4 mr-8"}>

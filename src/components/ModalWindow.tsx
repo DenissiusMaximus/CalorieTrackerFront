@@ -14,7 +14,11 @@ export const ModalWindow = ({ children, title }: ModalWindowProps) => {
       <motion.div
         drag="y"
         dragConstraints={{ top: 0, bottom: 0 }}
-        onDragEnd={() => closeModal()}
+        onDragEnd={(_, info) => {
+            if (Math.abs(info.offset.y) > 100) {
+                closeModal();
+            }
+        }}
         className="absolute bottom-7 left-1/2 -translate-x-1/2 bg-white px-4 py-6 rounded-xl w-[90%] max-w-md z-100 flex flex-col items-center justify-center"
       >
         <div className="flex bg-brand-50 h-[5px] rounded-2xl w-16 self-center"></div>
