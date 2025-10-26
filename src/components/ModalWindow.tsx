@@ -15,7 +15,7 @@ export const ModalWindow = ({ children, title }: ModalWindowProps) => {
         drag="y"
         dragConstraints={{ top: 0, bottom: 0 }}
         onDragEnd={(_, info) => {
-            if (Math.abs(info.offset.y) > 100) {
+            if (Math.abs(info.offset.y) > 100 && info.offset.y > 0) {
                 closeModal();
             }
         }}

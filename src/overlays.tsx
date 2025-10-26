@@ -20,10 +20,10 @@ export const Overlays = () => {
 
     return createPortal(
         <AnimatePresence>
-            {modalId && (
+            {modalId.length !== 0 && (
                 <motion.div
                     initial={{backdropFilter: "blur(0px)", opacity: 0}}
-                    animate={{backdropFilter: "blur(8px)", opacity: 1}}
+                    animate={{backdropFilter: "blur(4px)", opacity: 1}}
                     exit={{backdropFilter: "blur(0px)", opacity: 0}}
                     transition={{duration: 0.15, ease: "easeInOut"}}
                     className="z-50 fixed inset-0 bg-black/10 flex"
@@ -37,7 +37,7 @@ export const Overlays = () => {
                             transition={{duration: 0.3, ease: "easeInOut"}}
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <OverlayById id={modalId}/>
+                            <OverlayById id={modalId.at(-1)}/>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -47,7 +47,7 @@ export const Overlays = () => {
     );
 };
 
-const OverlayById = ({id}: { id: ModalId }) => {
+const OverlayById = ({id}: { id: ModalId | undefined }) => {
     switch (id) {
         case ModalId.AddMealEntry:
             return <AddMealEntryModalWindow/>

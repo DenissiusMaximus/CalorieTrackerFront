@@ -1,5 +1,5 @@
 import {useDispatch} from "react-redux";
-import {closeModal as cModal, openModal as oModal} from "../redux/slice";
+import {closeLastModal as cModal, openModal as oModal} from "../redux/slice";
 import type {ModalId} from "../types.ts";
 
 const useModal = () => {

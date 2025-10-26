@@ -3,31 +3,36 @@ import type {ModalId} from "../types.ts";
 import dayjs from "dayjs";
 
 interface MainState {
-    modalId: ModalId | null;
-    currentDate: dayjs.Dayjs;
+  modalId: ModalId[];
+  currentDate: dayjs.Dayjs;
 }
 
 const initialState: MainState = {
-    modalId: null,
-    currentDate: dayjs()
+  modalId: [],
+  currentDate: dayjs()
 };
 
 const modalSlice = createSlice({
-    name: "main",
-    initialState,
-    reducers: {
-        openModal: (state, action: PayloadAction<ModalId>) => {
-            state.modalId = action.payload;
-        },
-        closeModal: (state) => {
-            state.modalId = null;
-        },
-        setCurrentDate: (state, action: PayloadAction<dayjs.Dayjs>) => {
-            state.currentDate = action.payload;
-        }
+  name: "main",
+  initialState,
+  reducers: {
+    openModal: (state, action: PayloadAction<ModalId>) => {
+      const modalId = action.payload;
+
+      state.modalId.push(modalId);
     },
+    closeLastModal: (state) => {
+      state.modalId.pop();
+    },
+    closeAllModals: (state) => {
+      state.modalId = [];
+    },
+    setCurrentDate: (state, action: PayloadAction<dayjs.Dayjs>) => {
+      state.currentDate = action.payload;
+    }
+  },
 });
 
-export const {openModal, closeModal, setCurrentDate} = modalSlice.actions;
+export const {openModal, closeLastModal, closeAllModals, setCurrentDate} = modalSlice.actions;
 
 export const mainReducer = modalSlice.reducer;
