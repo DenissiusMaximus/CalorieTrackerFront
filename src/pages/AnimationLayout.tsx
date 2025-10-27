@@ -7,7 +7,7 @@ const AnimationLayout = () => {
   const outletElement = useOutlet();
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full h-dvh overflow-hidden">
       <AnimatePresence initial={false}>
         {outletElement &&
           React.cloneElement(outletElement, { key: location.pathname })}

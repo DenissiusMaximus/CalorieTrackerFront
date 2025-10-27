@@ -32,11 +32,7 @@ const RegisterPage = () => {
                 label="Password"
                 name="password"
               />
-              <Input
-                icon={Chart}
-                placeholder="Daily calorie"
-                name="dailyCalorie"
-              />
+              <Input icon={Chart} label="Daily calorie" name="dailyCalorie" />
             </div>
             <Button>Register</Button>
             <div className="font-medium text-base space-x-1 text-center">

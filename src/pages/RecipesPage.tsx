@@ -9,11 +9,12 @@ import SearchResults from "../components/SearchResults";
 import SushiImage from "../assets/sushi.png";
 import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
-import {ModalId} from "../types.ts";
+import { ModalId } from "../types.ts";
 
 const RecipesPage = () => {
   const { openModal } = useModal();
   const navigate = useNavigate();
+
   return (
     <div className="w-full">
       <Header title="Recipes" />
