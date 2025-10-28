@@ -15,6 +15,11 @@ export enum ModalId {
   Calendar,
 }
 
+export interface GraphQLResponse<T> {
+  data: T;
+  errors?: any[];
+}
+
 export interface User {
   id: string;
   login: string;
@@ -26,6 +31,30 @@ export interface AuthResponse {
   login: string;
   accessToken: string;
   refreshToken: string;
+}
+
+export interface LoginGraphQLResponse {
+  user: {
+    login: AuthResponse;
+  };
+}
+
+export interface RefreshTokenGraphQLResponse {
+  user: {
+    refreshToken: string;
+  };
+}
+
+export interface RegisterGraphQLResponse {
+  user: {
+    registration: AuthResponse;
+  };
+}
+
+export interface LoginExistsGraphQLResponse {
+  user: {
+    loginExists: boolean;
+  };
 }
 
 export interface LoginInput {

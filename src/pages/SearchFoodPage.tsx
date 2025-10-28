@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import Header from "../components/Header";
 import PageTransition from "../components/PageTransition";
-import Input from "../components/Input";
+import Input from "../components/Input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Search from "../assets/search.svg?react";
 import Button from "../components/Button";

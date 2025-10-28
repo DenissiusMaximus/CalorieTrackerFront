@@ -9,6 +9,12 @@ import Button from "../components/Button";
 import { useForm } from "react-hook-form";
 import { registerSchema, type RegisterFormData } from "../utils/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useAppDispatch, useAppSelector } from "../hooks/redux";
+import {
+  checkLoginExists,
+  register as registerAction,
+  selectLoginExists,
+} from "../redux/slices/auth";
 
 const RegisterPage = () => {
   const {
@@ -18,9 +24,11 @@ const RegisterPage = () => {
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
+  const dispatch = useAppDispatch();
+  const loginExists = useAppSelector(selectLoginExists);
 
   const onSubmit = (data: RegisterFormData) => {
-    console.log(data);
+    dispatch(registerAction(data));
   };
 
   return (
@@ -44,7 +52,14 @@ const RegisterPage = () => {
                 icon={Email}
                 label="Login"
                 {...register("login")}
-                error={errors.login?.message}
+                error={
+                  errors.login?.message ||
+                  (loginExists ? "Login already used" : undefined)
+                }
+                onChange={(e) => {
+                  register("login").onChange(e);
+                  dispatch(checkLoginExists(e.target.value));
+                }}
               />
               <Input
                 type="password"

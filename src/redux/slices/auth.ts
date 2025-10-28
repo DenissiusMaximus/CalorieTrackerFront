@@ -1,16 +1,26 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { AuthResponse, LoginInput } from "../../utils/types";
+import type {
+  User,
+  AuthResponse,
+  LoginInput,
+  RegisterInput,
+} from "../../utils/types";
+import type { RootState } from "../store";
 
 interface AuthState {
-  auth: AuthResponse | null;
+  user: User | null;
+  accessToken: string | null;
   loading: boolean;
   error: string | null;
+  loginExists: boolean;
 }
 
 const initialState: AuthState = {
-  auth: null,
+  user: null,
+  accessToken: null,
   loading: false,
   error: null,
+  loginExists: false,
 };
 
 const authSlice = createSlice({
@@ -22,7 +32,8 @@ const authSlice = createSlice({
       state.error = null;
     },
     loginFulfilled(state, action: PayloadAction<AuthResponse>) {
-      state.auth = action.payload;
+      state.user = action.payload.user;
+      state.accessToken = action.payload.accessToken;
       state.loading = false;
       state.error = null;
     },
@@ -30,11 +41,84 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+    refreshToken(state) {
+      state.loading = true;
+      state.error = null;
+    },
+    refreshTokenFulfilled(state, action: PayloadAction<string>) {
+      state.accessToken = action.payload;
+      state.loading = false;
+      state.error = null;
+    },
+    refreshTokenRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
+    register(state, _action: PayloadAction<RegisterInput>) {
+      state.loading = true;
+      state.error = null;
+    },
+    registerFulfilled(state, action: PayloadAction<AuthResponse>) {
+      state.user = action.payload.user;
+      state.accessToken = action.payload.accessToken;
+      state.loading = false;
+      state.error = null;
+    },
+    registerRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
+    checkLoginExists(state, _action: PayloadAction<string>) {
+      state.error = null;
+    },
+    checkLoginExistsFulfilled(state, action: PayloadAction<boolean>) {
+      state.loading = false;
+      state.error = null;
+      state.loginExists = action.payload;
+    },
+    checkLoginExistsRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+      state.loginExists = false;
+    },
+    logout(state) {
+      state.loading = false;
+      state.error = null;
+    },
+    logoutFulfilled(state) {
+      state.user = null;
+      state.accessToken = null;
+      state.loading = false;
+      state.error = null;
+    },
   },
 });
 
-export const { login, loginFulfilled, loginRejected } = authSlice.actions;
+export const {
+  login,
+  loginFulfilled,
+  loginRejected,
+  refreshToken,
+  refreshTokenFulfilled,
+  refreshTokenRejected,
+  register,
+  registerFulfilled,
+  registerRejected,
+  checkLoginExists,
+  checkLoginExistsFulfilled,
+  checkLoginExistsRejected,
+  logout,
+  logoutFulfilled,
+} = authSlice.actions;
+
+export const selectUser = (state: RootState) => state.auth.user;
+export const selectIsAuthenticated = (state: RootState) =>
+  Boolean(state.auth.accessToken);
+export const selectAuthLoading = (state: RootState) => state.auth.loading;
+export const selectLoginExists = (state: RootState) => state.auth.loginExists;
+
 export type AuthAction = ReturnType<
   (typeof authSlice.actions)[keyof typeof authSlice.actions]
 >;
+
 export default authSlice.reducer;

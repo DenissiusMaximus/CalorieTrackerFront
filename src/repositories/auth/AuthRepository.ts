@@ -1,23 +1,42 @@
 import { axiosGraph } from "../../utils/axios";
-import { LOGIN_MUTATION, REGISTER_MUTATION } from "../../utils/gql";
+import {
+  LOGIN_MUTATION,
+  REGISTER_MUTATION,
+  REFRESH_TOKEN_MUTATION,
+  LOGIN_EXISTS_QUERY,
+} from "../../utils/gql";
 import type {
-  AuthResponse,
+  LoginGraphQLResponse,
+  RefreshTokenGraphQLResponse,
+  RegisterGraphQLResponse,
   LoginInput,
   RegisterInput,
+  LoginExistsGraphQLResponse,
 } from "../../utils/types";
 import type { IAuthRepository } from "./IAuthRepository";
 
 export class AuthRepository implements IAuthRepository {
-  async login(input: LoginInput): Promise<AuthResponse> {
-    return await axiosGraph<AuthResponse>(LOGIN_MUTATION, input);
+  async login(input: LoginInput): Promise<LoginGraphQLResponse> {
+    return await axiosGraph<LoginGraphQLResponse>(LOGIN_MUTATION, input);
   }
 
-  async register(input: RegisterInput): Promise<AuthResponse> {
-    return await axiosGraph<AuthResponse>(REGISTER_MUTATION, input);
+  async register(input: RegisterInput): Promise<RegisterGraphQLResponse> {
+    return await axiosGraph<RegisterGraphQLResponse>(REGISTER_MUTATION, input);
   }
 
-  async logout(): Promise<void> {
-    await axiosGraph("", {});
+  async refreshToken(
+    refreshToken: string
+  ): Promise<RefreshTokenGraphQLResponse> {
+    return await axiosGraph<RefreshTokenGraphQLResponse>(
+      REFRESH_TOKEN_MUTATION,
+      { refreshToken }
+    );
+  }
+
+  async checkLoginExists(login: string): Promise<LoginExistsGraphQLResponse> {
+    return await axiosGraph<LoginExistsGraphQLResponse>(LOGIN_EXISTS_QUERY, {
+      login,
+    });
   }
 }
 
