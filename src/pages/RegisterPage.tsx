@@ -1,4 +1,4 @@
-import DietIllustration from "../assets/diet_Illustration.svg";
+import DietIllustration from "../assets/diet_Illustration.svg?react";
 import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
 import Chart from "../assets/chart.svg";
@@ -6,17 +6,31 @@ import Input from "../components/Input";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 import Button from "../components/Button";
+import { useForm } from "react-hook-form";
+import { registerSchema, type RegisterFormData } from "../utils/validations";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 const RegisterPage = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema),
+  });
+
+  const onSubmit = (data: RegisterFormData) => {
+    console.log(data);
+  };
+
   return (
     <PageTransition direction="left">
       <div className="w-[90%] h-full max-w-md mx-auto py-5">
-        <form className="h-full flex flex-col justify-center">
-          <img
-            src={DietIllustration}
-            alt="Diet Illustration"
-            className="w-full h-auto"
-          />
+        <form
+          className="h-full flex flex-col justify-center"
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          <DietIllustration className="w-full h-auto" />
           <div className="mt-3 space-y-[30px]">
             <div className="space-y-1.5 text-center">
               <div className="text-xl font-bold">Create an account</div>
@@ -25,14 +39,27 @@ const RegisterPage = () => {
               </div>
             </div>
             <div className="space-y-6">
-              <Input icon={Email} label="Login" name="login" />
+              <Input
+                type="text"
+                icon={Email}
+                label="Login"
+                {...register("login")}
+                error={errors.login?.message}
+              />
               <Input
                 type="password"
                 icon={Lock}
                 label="Password"
-                name="password"
+                {...register("password")}
+                error={errors.password?.message}
               />
-              <Input icon={Chart} label="Daily calorie" name="dailyCalorie" />
+              <Input
+                type="number"
+                icon={Chart}
+                label="Daily calorie"
+                {...register("dailyCalorie", { valueAsNumber: true })}
+                error={errors.dailyCalorie?.message}
+              />
             </div>
             <Button>Register</Button>
             <div className="font-medium text-base space-x-1 text-center">

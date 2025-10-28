@@ -6,7 +6,7 @@ import CalorieLimitPage from "./pages/CalorieLimitPage";
 import EditLoginPage from "./pages/EditLoginPage.tsx";
 import TabLayout from "./pages/TabLayout";
 import AnimationLayout from "./pages/AnimationLayout";
-import type { AppRouteObject } from "./types";
+import type { AppRouteObject } from "./utils/types.ts";
 import { MainPage } from "./pages/MainPage.tsx";
 import RecipesPage from "./pages/RecipesPage.tsx";
 import SearchFoodPage from "./pages/SearchFoodPage.tsx";

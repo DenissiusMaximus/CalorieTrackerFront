@@ -1,19 +1,22 @@
-import {useDispatch} from "react-redux";
-import {closeLastModal as cModal, openModal as oModal} from "../redux/slice";
-import type {ModalId} from "../types.ts";
+import {
+  closeLastModal as closeLastModalAction,
+  openModal as openModalAction,
+} from "../redux/slices/modal.ts";
+import type { ModalId } from "../utils/types.ts";
+import { useAppDispatch } from "./redux.tsx";
 
 const useModal = () => {
-    const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-    const openModal = (modalId: ModalId) => {
-        dispatch(oModal(modalId));
-    };
+  const openModal = (modalId: ModalId) => {
+    dispatch(openModalAction(modalId));
+  };
 
-    const closeModal = () => {
-        dispatch(cModal());
-    };
+  const closeModal = () => {
+    dispatch(closeLastModalAction());
+  };
 
-    return {openModal, closeModal};
+  return { openModal, closeModal };
 };
 
 export default useModal;

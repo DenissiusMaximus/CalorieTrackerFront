@@ -1,15 +1,15 @@
-import {useDispatch} from "react-redux";
-import type {Dayjs} from "dayjs";
-import {setCurrentDate as sCurrDate} from "../redux/slice.ts";
+import type { Dayjs } from "dayjs";
+import { setCurrentDate as setCurrentDateAction } from "../redux/slices/modal.ts";
+import { useAppDispatch } from "./redux.tsx";
 
 const useDate = () => {
-    const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-    const setCurrentDate = (date: Dayjs) => {
-        dispatch(sCurrDate(date));
-    }
+  const setCurrentDate = (date: Dayjs) => {
+    dispatch(setCurrentDateAction(date.toISOString()));
+  };
 
-    return {setCurrentDate};
-}
+  return { setCurrentDate };
+};
 
 export default useDate;
