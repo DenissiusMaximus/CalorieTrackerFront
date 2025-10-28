@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router";
-import { cn } from "../utils";
+import { cn } from "../utils/func";
 
 interface TabButtonProps {
   icon: React.ElementType;

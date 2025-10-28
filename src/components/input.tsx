@@ -1,7 +1,7 @@
 import React, { useRef, useState, forwardRef } from "react";
 import Eye from "../assets/eye.svg?react";
 import EyeSlash from "../assets/eye_slash.svg?react";
-import { cn } from "../utils";
+import { cn } from "../utils/func";
 
 interface InputProps {
   name: string;

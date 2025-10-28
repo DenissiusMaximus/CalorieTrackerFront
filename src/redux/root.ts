@@ -1,6 +1,10 @@
-import {combineReducers} from "redux";
-import {mainReducer} from "./slice.ts";
+import { combineReducers } from "redux";
+import modalReducer from "./slices/modal.ts";
+import authReducer, { type AuthAction } from "./slices/auth.ts";
 
-export const rootReducer= combineReducers({
-    reducer: mainReducer
-})
+export default combineReducers({
+  modal: modalReducer,
+  auth: authReducer,
+});
+
+export type RootAction = AuthAction;

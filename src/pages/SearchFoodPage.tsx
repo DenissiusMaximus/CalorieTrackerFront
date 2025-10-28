@@ -9,7 +9,7 @@ import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import Plus from "../assets/plus.svg?react";
 import useModal from "../hooks/modal.tsx";
-import { ModalId } from "../types.ts";
+import { ModalId } from "../utils/types.ts";
 
 const SearchFoodPage = () => {
   const navigate = useNavigate();

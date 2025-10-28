@@ -1,63 +1,63 @@
-import {createPortal} from "react-dom";
-import {useSelector} from "react-redux";
-import type {RootState} from "./redux/store.ts";
-import {AddMealEntryModalWindow} from "./components/AddMealEntryModalWindow.tsx";
+import { createPortal } from "react-dom";
+import { AddMealEntryModalWindow } from "./components/AddMealEntryModalWindow.tsx";
 import AddFoodModal from "./components/AddFoodModal.tsx";
-import {CalendarModalWindow} from "./components/CalendarModalWindow.tsx";
-import {AnimatePresence, motion} from "framer-motion";
+import { CalendarModalWindow } from "./components/CalendarModalWindow.tsx";
+import { AnimatePresence, motion } from "framer-motion";
 import AddMealTypeModal from "./components/AddMealTypeModal.tsx";
 import useModal from "./hooks/modal.tsx";
 import EditMealTypeModal from "./components/EditMealTypeModal.tsx";
-import {ModalId} from "./types.ts";
+import { ModalId } from "./utils/types.ts";
+import { useAppSelector } from "./hooks/redux.tsx";
+import { selectModalId } from "./redux/slices/modal.ts";
 
 const mountElement = document.getElementById("overlays");
 
 export const Overlays = () => {
-    const {closeModal} = useModal();
-    const modalId = useSelector((state: RootState) => state.modalId);
+  const { closeModal } = useModal();
+  const modalId = useAppSelector(selectModalId);
 
-    if (!mountElement) return null;
+  if (!mountElement) return null;
 
-    return createPortal(
-        <AnimatePresence>
-            {modalId.length !== 0 && (
-                <motion.div
-                    initial={{backdropFilter: "blur(0px)", opacity: 0}}
-                    animate={{backdropFilter: "blur(4px)", opacity: 1}}
-                    exit={{backdropFilter: "blur(0px)", opacity: 0}}
-                    transition={{duration: 0.15, ease: "easeInOut"}}
-                    className="z-50 fixed inset-0 bg-black/10 flex"
-                    onClick={() => closeModal()}
-                >
-                    <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-full max-w-md">
-                        <motion.div
-                            initial={{y: 100, opacity: 0}}
-                            animate={{y: 0, opacity: 1}}
-                            exit={{y: 150, opacity: 0}}
-                            transition={{duration: 0.3, ease: "easeInOut"}}
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <OverlayById id={modalId.at(-1)}/>
-                        </motion.div>
-                    </div>
-                </motion.div>
-            )}
-        </AnimatePresence>,
-        mountElement
-    );
+  return createPortal(
+    <AnimatePresence>
+      {modalId.length !== 0 && (
+        <motion.div
+          initial={{ backdropFilter: "blur(0px)", opacity: 0 }}
+          animate={{ backdropFilter: "blur(4px)", opacity: 1 }}
+          exit={{ backdropFilter: "blur(0px)", opacity: 0 }}
+          transition={{ duration: 0.15, ease: "easeInOut" }}
+          className="z-50 fixed inset-0 bg-black/10 flex"
+          onClick={() => closeModal()}
+        >
+          <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-full max-w-md">
+            <motion.div
+              initial={{ y: 100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 150, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <OverlayById id={modalId.at(-1)} />
+            </motion.div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    mountElement
+  );
 };
 
-const OverlayById = ({id}: { id: ModalId | undefined }) => {
-    switch (id) {
-        case ModalId.AddMealEntry:
-            return <AddMealEntryModalWindow/>
-        case ModalId.AddMealType:
-            return <AddMealTypeModal/>;
-        case ModalId.EditMealType:
-            return <EditMealTypeModal/>;
-        case ModalId.AddFood:
-            return <AddFoodModal/>;
-        case ModalId.Calendar:
-            return <CalendarModalWindow/>
-    }
+const OverlayById = ({ id }: { id: ModalId | undefined }) => {
+  switch (id) {
+    case ModalId.AddMealEntry:
+      return <AddMealEntryModalWindow />;
+    case ModalId.AddMealType:
+      return <AddMealTypeModal />;
+    case ModalId.EditMealType:
+      return <EditMealTypeModal />;
+    case ModalId.AddFood:
+      return <AddFoodModal />;
+    case ModalId.Calendar:
+      return <CalendarModalWindow />;
+  }
 };
