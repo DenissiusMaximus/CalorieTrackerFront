@@ -49,7 +49,7 @@ const RecipesPage = () => {
               carbs="22g"
               fats="22g"
               time="100g"
-              ActionButonIcon={Plus}
+              ActionButtonIcon={Plus}
               onActionButtonClick={() => openModal(ModalId.AddFood)}
             />
             <MealCard
@@ -60,7 +60,7 @@ const RecipesPage = () => {
               carbs="22g"
               fats="22g"
               time="100g"
-              ActionButonIcon={Plus}
+              ActionButtonIcon={Plus}
               onActionButtonClick={() => openModal(ModalId.AddFood)}
             />
           </div>

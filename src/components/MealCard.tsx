@@ -13,7 +13,7 @@ export interface MealCardProps {
   carbs?: string;
   fats?: string;
   time: string;
-  ActionButonIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
+  ActionButtonIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
   onActionButtonClick?: () => void;
 }
 
@@ -25,7 +25,7 @@ export const MealCard = ({
   carbs,
   fats,
   time,
-  ActionButonIcon = Trash,
+  ActionButtonIcon = Trash,
   onActionButtonClick,
 }: MealCardProps) => {
   return (
@@ -75,7 +75,7 @@ export const MealCard = ({
             className="w-[28px] h-[28px] flex items-center justify-center rounded-md border-1 border-gray-300"
             onClick={onActionButtonClick}
           >
-            <ActionButonIcon className="w-5 h-5 text-[#525252]" />
+            <ActionButtonIcon className="w-5 h-5 text-[#525252]" />
           </button>
         </div>
       </div>
