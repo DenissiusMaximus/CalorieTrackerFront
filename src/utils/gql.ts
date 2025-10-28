@@ -27,3 +27,19 @@ export const REGISTER_MUTATION = `
         }
     }
 `;
+
+export const REFRESH_TOKEN_MUTATION = `
+    mutation RefreshToken($refreshToken: String!) {
+        user {
+            refreshToken (refreshToken: $refreshToken)
+        }
+    }
+`;
+
+export const LOGIN_EXISTS_QUERY = `
+    query CheckLoginExists($login: String!) {
+        user {
+            loginExists(login: $login)
+        }
+    }
+`;

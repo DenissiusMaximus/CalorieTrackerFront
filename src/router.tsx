@@ -13,6 +13,7 @@ import SearchFoodPage from "./pages/SearchFoodPage.tsx";
 import AddFoodPage from "./pages/AddFoodPage.tsx";
 import AddRecipePage from "./pages/AddRecipePage.tsx";
 import EditRecipePage from "./pages/EditRecipePage.tsx";
+import ProtectedLayout from "./components/ProtectedLayout.tsx";
 
 const routes: AppRouteObject[] = [
   {
@@ -20,62 +21,72 @@ const routes: AppRouteObject[] = [
     element: <AnimationLayout />,
     children: [
       {
-        element: <TabLayout />,
+        element: <ProtectedLayout />,
         children: [
           {
-            index: true,
-            element: <MainPage />,
+            element: <TabLayout />,
+            children: [
+              {
+                index: true,
+                element: <MainPage />,
+              },
+              {
+                path: "recipes",
+                element: <RecipesPage />,
+              },
+              {
+                path: "settings",
+                element: <SettingsPage />,
+              },
+            ],
+          },
+          {
+            path: "settings/calorie-intake",
+            element: <CalorieLimitPage />,
+          },
+          {
+            path: "settings/edit-login",
+            element: <EditLoginPage />,
+          },
+          {
+            path: "food",
+            children: [
+              {
+                path: "search",
+                element: <SearchFoodPage />,
+              },
+              {
+                path: "add",
+                element: <AddFoodPage />,
+              },
+            ],
           },
           {
             path: "recipes",
-            element: <RecipesPage />,
+            children: [],
           },
           {
-            path: "settings",
-            element: <SettingsPage />,
+            path: "recipes/add",
+            element: <AddRecipePage />,
+          },
+          {
+            path: "recipes/edit",
+            element: <EditRecipePage />,
           },
         ],
       },
       {
-        path: "login",
-        element: <LoginPage />,
-      },
-      {
-        path: "register",
-        element: <RegisterPage />,
-      },
-      {
-        path: "settings/calorie-intake",
-        element: <CalorieLimitPage />,
-      },
-      {
-        path: "settings/edit-login",
-        element: <EditLoginPage />,
-      },
-      {
-        path: "food",
+        element: <ProtectedLayout needAuth={false} />,
         children: [
           {
-            path: "search",
-            element: <SearchFoodPage />,
+            path: "login",
+            element: <LoginPage />,
           },
           {
-            path: "add",
-            element: <AddFoodPage />,
+            path: "register",
+            element: <RegisterPage />,
           },
         ],
-      },
-      {
-        path: "recipes",
-        children: [],
-      },
-      {
-        path: "recipes/add",
-        element: <AddRecipePage />,
-      },
-      {
-        path: "recipes/edit",
-        element: <EditRecipePage />,
       },
     ],
   },

@@ -6,8 +6,12 @@ import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
 import Header from "../components/Header";
 import { Link } from "react-router";
+import { useAppDispatch } from "../hooks/redux";
+import { logout } from "../redux/slices/auth";
 
 const SettingsPage = () => {
+  const dispatch = useAppDispatch();
+
   return (
     <div>
       <Header title="Settings" />
@@ -58,7 +62,10 @@ const SettingsPage = () => {
         </div>
         <div className="font-medium text-base">Change password</div>
       </button>
-      <button className="w-full flex items-center gap-3 h-12 text-red-700">
+      <button
+        className="w-full flex items-center gap-3 h-12 text-red-700"
+        onClick={() => dispatch(logout())}
+      >
         <div className="w-6 h-6">
           <Logout className="w-full h-full fill-current" />
         </div>
