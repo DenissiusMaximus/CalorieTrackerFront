@@ -9,6 +9,7 @@ import EditMealTypeModal from "./components/EditMealTypeModal.tsx";
 import { ModalId } from "./utils/types.ts";
 import { useAppSelector } from "./hooks/redux.tsx";
 import { selectModalId } from "./redux/slices/modal.ts";
+import DeleteAccountAction from "./components/DeleteAccountAction.tsx";
 
 const mountElement = document.getElementById("overlays");
 
@@ -23,10 +24,10 @@ export const Overlays = () => {
       {modalId.length !== 0 && (
         <motion.div
           initial={{ backdropFilter: "blur(0px)", opacity: 0 }}
-          animate={{ backdropFilter: "blur(4px)", opacity: 1 }}
+          animate={{ backdropFilter: "blur(3px)", opacity: 1 }}
           exit={{ backdropFilter: "blur(0px)", opacity: 0 }}
           transition={{ duration: 0.15, ease: "easeInOut" }}
-          className="z-50 fixed inset-0 bg-black/10 flex"
+          className="z-50 fixed inset-0 bg-black/25 flex"
           onClick={() => closeModal()}
         >
           <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-full max-w-md">
@@ -59,5 +60,7 @@ const OverlayById = ({ id }: { id: ModalId | undefined }) => {
       return <AddFoodModal />;
     case ModalId.Calendar:
       return <CalendarModalWindow />;
+    case ModalId.DeleteAccount:
+      return <DeleteAccountAction />;
   }
 };

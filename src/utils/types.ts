@@ -13,6 +13,7 @@ export enum ModalId {
   EditMealType,
   AddFood,
   Calendar,
+  DeleteAccount,
 }
 
 export interface GraphQLResponse<T> {

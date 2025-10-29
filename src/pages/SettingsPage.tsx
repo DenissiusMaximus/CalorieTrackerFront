@@ -8,9 +8,12 @@ import Header from "../components/Header";
 import { Link } from "react-router";
 import { useAppDispatch } from "../hooks/redux";
 import { logout } from "../redux/slices/auth";
+import useModal from "../hooks/modal";
+import { ModalId } from "../utils/types";
 
 const SettingsPage = () => {
   const dispatch = useAppDispatch();
+  const { openModal } = useModal();
 
   return (
     <div>
@@ -71,7 +74,10 @@ const SettingsPage = () => {
         </div>
         <div className="font-medium text-base">Logout</div>
       </button>
-      <button className="w-full flex items-center gap-3 h-12 text-red-700">
+      <button
+        className="w-full flex items-center gap-3 h-12 text-red-700"
+        onClick={() => openModal(ModalId.DeleteAccount)}
+      >
         <div className="w-6 h-6">
           <Trash className="w-full h-full fill-current" />
         </div>
