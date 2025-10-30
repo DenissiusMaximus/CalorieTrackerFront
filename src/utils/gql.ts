@@ -43,3 +43,25 @@ export const LOGIN_EXISTS_QUERY = `
         }
     }
 `;
+
+export const CREATE_FOOD_MUTATION = `
+    mutation{
+      foodItemFull($name: String!, $calorieAmount: Float, $fat: Float, $protein: Float, $carbohydrates: Float){
+        createFoodItemFull(foodItemFull: {name: $name, calorieAmount: $calorieAmount, fat: $fat, 
+            protein: $protein, carbohydrates: $carbohydrates}){
+            foodItem{
+                id,
+                name
+            }
+            calorie{
+                calorieAmount
+            }            
+            nutrient{
+                fat,
+                protein,
+                carbohydrates
+            }
+        }
+      }
+    }
+`;

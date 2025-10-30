@@ -26,3 +26,11 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+.pointer-hover:hover{
+    cursor: pointer;
+}
+
+.radio-shadow{
+    box-shadow: inset 2px 0px white, inset 0px 2px white, inset 0px -2px white, inset -2px 0px white
+}

@@ -1,0 +1,43 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type {FoodFormData} from "../../utils/foodTypes.ts";
+
+interface FoodState {
+    loading: boolean;
+    error: string | null;
+    success: boolean;
+    foods: FoodFormData[]
+}
+
+const initialState: FoodState = {
+    loading: false,
+    error: null,
+    success: false,
+    foods: []
+};
+
+const foodSlice = createSlice({
+    name: "food",
+    initialState,
+    reducers: {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        createFoodRequest: (state, _action: PayloadAction<FoodFormData>) => {
+            state.loading = true;
+            state.error = null;
+        },
+        createFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
+            state.loading = false;
+            state.success = true;
+            state.foods.push(action.payload);
+        },
+        createFoodFailure: (state, action: PayloadAction<string>) => {
+            state.loading = false;
+            state.error = action.payload;
+        },
+    },
+});
+
+export const { createFoodRequest, createFoodSuccess, createFoodFailure } = foodSlice.actions;
+export type FoodAction = ReturnType<
+    (typeof foodSlice.actions)[keyof typeof foodSlice.actions]
+>;
+export default foodSlice.reducer;
