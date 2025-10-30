@@ -2,8 +2,8 @@ import Fire from "../assets/fire.svg?react";
 import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
-import { MealInfo } from "./MealInfo.tsx";
 import Trash from "../assets/trash.svg?react";
+import MealInfo from "./MealInfo";
 
 export interface MealCardProps {
   image?: string;

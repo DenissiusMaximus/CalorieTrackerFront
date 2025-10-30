@@ -1,6 +1,6 @@
-import { type Epic, ofType } from "redux-observable";
+import { combineEpics, ofType } from "redux-observable";
 import { switchMap, from, map, of, catchError, debounceTime } from "rxjs";
-import type { RootState } from "../redux/store";
+import type { AppEpic } from "../redux/store";
 import {
   login,
   loginFulfilled,
@@ -16,12 +16,11 @@ import {
   checkLoginExistsRejected,
   logout,
   logoutFulfilled,
-  type AuthAction,
 } from "../redux/slices/auth";
 import AuthRepository from "../repositories/auth/AuthRepository";
 import secureLocalStorage from "react-secure-storage";
 
-export const loginEpic: Epic<AuthAction, AuthAction, RootState> = (action$) =>
+export const loginEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(login.type),
     switchMap((action) =>
@@ -36,9 +35,7 @@ export const loginEpic: Epic<AuthAction, AuthAction, RootState> = (action$) =>
     )
   );
 
-export const refreshTokenEpic: Epic<AuthAction, AuthAction, RootState> = (
-  action$
-) =>
+export const refreshTokenEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(refreshToken.type),
     switchMap(() => {
@@ -50,6 +47,7 @@ export const refreshTokenEpic: Epic<AuthAction, AuthAction, RootState> = (
 
       return from(AuthRepository.refreshToken(refreshToken)).pipe(
         map((data) => {
+          localStorage.setItem("_at", data.user.refreshToken);
           return refreshTokenFulfilled(data.user.refreshToken);
         }),
         catchError((err) => {
@@ -60,9 +58,7 @@ export const refreshTokenEpic: Epic<AuthAction, AuthAction, RootState> = (
     })
   );
 
-export const registerEpic: Epic<AuthAction, AuthAction, RootState> = (
-  action$
-) =>
+export const registerEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(register.type),
     switchMap((action) =>
@@ -79,7 +75,7 @@ export const registerEpic: Epic<AuthAction, AuthAction, RootState> = (
     )
   );
 
-export const logoutEpic: Epic<AuthAction, AuthAction, RootState> = (action$) =>
+export const logoutEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(logout.type),
     switchMap(() => {
@@ -88,9 +84,7 @@ export const logoutEpic: Epic<AuthAction, AuthAction, RootState> = (action$) =>
     })
   );
 
-export const checkLoginExistsEpic: Epic<AuthAction, AuthAction, RootState> = (
-  action$
-) =>
+export const checkLoginExistsEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(checkLoginExists.type),
     debounceTime(500),
@@ -101,3 +95,11 @@ export const checkLoginExistsEpic: Epic<AuthAction, AuthAction, RootState> = (
       )
     )
   );
+
+export default combineEpics(
+  loginEpic,
+  refreshTokenEpic,
+  registerEpic,
+  checkLoginExistsEpic,
+  logoutEpic
+);

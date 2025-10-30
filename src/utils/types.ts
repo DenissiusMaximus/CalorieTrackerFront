@@ -11,6 +11,7 @@ export enum ModalId {
   AddMealEntry,
   AddMealType,
   EditMealType,
+  DeleteMealType,
   AddFood,
   Calendar,
   DeleteAccount,
@@ -65,4 +66,38 @@ export interface LoginInput {
 
 export interface RegisterInput extends LoginInput {
   dailyCalorie: number;
+}
+
+export interface MealType {
+  id: number;
+  name: string;
+}
+
+export interface MealTypeInput {
+  id?: number;
+  name: string;
+}
+
+export interface AddMealTypeGraphQLResponse {
+  mealType: {
+    addMealType: MealType;
+  };
+}
+
+export interface UpdateMealTypeGraphQLResponse {
+  mealType: {
+    updateMealType: MealType;
+  };
+}
+
+export interface DeleteMealTypeGraphQLResponse {
+  mealType: {
+    deleteMealType: MealType;
+  };
+}
+
+export interface GetMealTypesGraphQLResponse {
+  mealType: {
+    mealTypes: MealType[];
+  };
 }
