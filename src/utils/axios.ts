@@ -17,7 +17,7 @@ axiosInstance.interceptors.request.use((config) => {
 
 export const axiosGraph = async <T>(
   query: string,
-  variables: Record<string, any>
+  variables?: Record<string, any>
 ): Promise<T> => {
   const response = await axiosInstance.post<GraphQLResponse<T>>("", {
     query,
