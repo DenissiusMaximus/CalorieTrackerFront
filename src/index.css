@@ -2,35 +2,44 @@
 @import "tailwindcss";
 
 * {
-  font-family: "Nunito", sans-serif;
+    font-family: "Nunito", sans-serif;
 }
 
 @theme {
-  --color-brand-50: #7fb800;
-  --color-unselected: #525252;
-  --color-main-color: #16151b;
-  --color-secondary-color: #676767;
-  --color-protein: #a31621;
-  --color-fire: #f45d01;
-  --color-carbs: #dcbf85;
-  --color-fats: #347fc4;
-  --shadow-brand-50: 0px 2px 4px rgba(0, 0, 0, 0.25);
-  --shadow-tab-nav: 0px -10px 10px rgba(0, 0, 0, 0.14);
+    --color-brand-50: #7fb800;
+    --color-unselected: #525252;
+    --color-main-color: #16151b;
+    --color-secondary-color: #676767;
+    --color-protein: #a31621;
+    --color-fire: #f45d01;
+    --color-carbs: #dcbf85;
+    --color-fats: #347fc4;
+    --shadow-brand-50: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    --shadow-tab-nav: 0px -10px 10px rgba(0, 0, 0, 0.14);
 }
 
 .scrollbar-hide {
-  -ms-overflow-style: none; /* IE, Edge */
-  scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE, Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+    display: none; /* Chrome, Safari, Opera */
 }
 
-.pointer-hover:hover{
+
+.pointer-hover:hover {
     cursor: pointer;
 }
 
-.radio-shadow{
+.radio-shadow {
     box-shadow: inset 2px 0px white, inset 0px 2px white, inset 0px -2px white, inset -2px 0px white
+}
+
+.recharts-wrapper, .recharts-surface, .recharts-bar-rectangle {
+    outline: none;
+}
+
+.recharts-wrapper:focus, .recharts-surface:focus, .recharts-bar-rectangle:focus {
+    outline: none;
 }

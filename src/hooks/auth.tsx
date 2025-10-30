@@ -17,7 +17,7 @@ const useAuth = () => {
     if (!isAuthenticated) {
       dispatch(refreshToken());
     }
-  }, []);
+  }, [dispatch]);
 
   return { isAuthenticated, user, isLoading };
 };

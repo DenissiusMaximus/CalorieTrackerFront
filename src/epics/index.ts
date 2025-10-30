@@ -1,22 +1,8 @@
-import {combineEpics, type Epic} from "redux-observable";
-import {
-    loginEpic,
-    refreshTokenEpic,
-    registerEpic,
-    checkLoginExistsEpic,
-    logoutEpic,
-} from "./auth";
-import type {RootAction} from "../redux/root";
-import type {RootState} from "../redux/store";
+import authEpics from "./auth";
+import mealTypeEpics from "./meal-type";
+import {combineEpics} from "redux-observable";
 import {createFoodEpic} from "./food.ts";
 
-const rootEpic: Epic<RootAction, RootAction, RootState> = combineEpics(
-    loginEpic,
-    refreshTokenEpic,
-    registerEpic,
-    checkLoginExistsEpic,
-    logoutEpic,
-    createFoodEpic
-);
+const rootEpic = combineEpics(authEpics, mealTypeEpics, createFoodEpic);
 
 export default rootEpic;

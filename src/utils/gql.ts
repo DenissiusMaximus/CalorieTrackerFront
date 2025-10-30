@@ -63,5 +63,48 @@ export const CREATE_FOOD_MUTATION = `
             }
         }
       }
+`;
+
+export const ADD_MEAL_TYPE_MUTATION = `
+    mutation AddMealType($name: String!) {
+        mealType {
+            addMealType(name: $name) {
+                id
+                name,
+            }
+        }
+    }
+`;
+
+export const UPDATE_MEAL_TYPE_MUTATION = `
+    mutation UpdateMealType($mealType: UpdateMealTypeInput!) {
+        mealType {
+            updateMealType(mealType: $mealType) {
+                id
+                name,
+            }
+        }
+    }
+`;
+
+export const DELETE_MEAL_TYPE_MUTATION = `
+    mutation DeleteMealType($id: Int!) {
+        mealType {
+            deleteMealType(id: $id) {
+                id
+                name,
+            }
+        }
+    }
+`;
+
+export const GET_MEAL_TYPES_QUERY = `
+    query GetMealTypes {
+        mealType {
+            mealTypes {
+                id,
+                name
+            }
+        }
     }
 `;

@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { mealTypeSchema, type MealTypeFormData } from "../utils/validations";
 import FoodPlus from "../assets/food_plus.svg?react";
+import { useAppDispatch } from "../hooks/redux";
+import { addMealType } from "../redux/slices/meal-type";
 
 const AddMealTypeModal = () => {
   const {
@@ -14,9 +16,10 @@ const AddMealTypeModal = () => {
   } = useForm<MealTypeFormData>({
     resolver: zodResolver(mealTypeSchema),
   });
+  const dispatch = useAppDispatch();
 
   const onSubmit = (data: MealTypeFormData) => {
-    console.log(data);
+    dispatch(addMealType(data));
   };
 
   return (
