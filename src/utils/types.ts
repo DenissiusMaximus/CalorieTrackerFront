@@ -16,6 +16,14 @@ export enum ModalId {
   DeleteAccount,
 }
 
+export enum DateRanges {
+  Day = "Day",
+  Week = "Week",
+  Month = "Month",
+  Year = "Year",
+  All = "All",
+}
+
 export interface GraphQLResponse<T> {
   data: T;
   errors?: any[];

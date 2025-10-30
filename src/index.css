@@ -26,3 +26,10 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+.recharts-wrapper, .recharts-surface, .recharts-bar-rectangle {
+    outline: none;
+}
+.recharts-wrapper:focus, .recharts-surface:focus, .recharts-bar-rectangle:focus {
+    outline: none;
+}
