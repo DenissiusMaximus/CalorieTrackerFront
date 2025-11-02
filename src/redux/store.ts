@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import rootReducer, { type RootAction } from "./root";
-import { createEpicMiddleware } from "redux-observable";
+import { createEpicMiddleware, type Epic } from "redux-observable";
 import rootEpic from "../epics";
 
 export type RootState = ReturnType<typeof rootReducer>;
+export type AppEpic = Epic<RootAction, RootAction, RootState>;
 
 const epicMiddleware = createEpicMiddleware<
   RootAction,

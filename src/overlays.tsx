@@ -8,20 +8,21 @@ import useModal from "./hooks/modal.tsx";
 import EditMealTypeModal from "./components/EditMealTypeModal.tsx";
 import { ModalId } from "./utils/types.ts";
 import { useAppSelector } from "./hooks/redux.tsx";
-import { selectModalId } from "./redux/slices/modal.ts";
+import { selectModals } from "./redux/slices/modal.ts";
 import DeleteAccountAction from "./components/DeleteAccountAction.tsx";
+import DeleteMealTypeAction from "./components/DeleteMealTypeAction.tsx";
 
 const mountElement = document.getElementById("overlays");
 
 export const Overlays = () => {
   const { closeModal } = useModal();
-  const modalId = useAppSelector(selectModalId);
+  const modals = useAppSelector(selectModals);
 
   if (!mountElement) return null;
 
   return createPortal(
     <AnimatePresence>
-      {modalId.length !== 0 && (
+      {modals.length !== 0 && (
         <motion.div
           initial={{ backdropFilter: "blur(0px)", opacity: 0 }}
           animate={{ backdropFilter: "blur(3px)", opacity: 1 }}
@@ -38,7 +39,7 @@ export const Overlays = () => {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               onClick={(e) => e.stopPropagation()}
             >
-              <OverlayById id={modalId.at(-1)} />
+              <OverlayById id={modals.at(-1)?.modalId} />
             </motion.div>
           </div>
         </motion.div>
@@ -56,6 +57,8 @@ const OverlayById = ({ id }: { id: ModalId | undefined }) => {
       return <AddMealTypeModal />;
     case ModalId.EditMealType:
       return <EditMealTypeModal />;
+    case ModalId.DeleteMealType:
+      return <DeleteMealTypeAction />;
     case ModalId.AddFood:
       return <AddFoodModal />;
     case ModalId.Calendar:

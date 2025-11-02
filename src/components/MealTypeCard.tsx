@@ -1,0 +1,137 @@
+import { useState } from "react";
+import { type SwipeEventData, useSwipeable } from "react-swipeable";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router";
+import useModal from "../hooks/modal";
+import MealInfo from "./MealInfo";
+import Edit from "../assets/edit.svg?react";
+import Trash from "../assets/trash.svg?react";
+import Fire from "../assets/fire.svg?react";
+import Protein from "../assets/protein.svg?react";
+import Carbs from "../assets/carbs.svg?react";
+import Fats from "../assets/fats.svg?react";
+import Plus from "../assets/plus.svg?react";
+import { ModalId, type MealType } from "../utils/types";
+import { MealCard } from "./MealCard";
+import MealImage from "../assets/MealImage.png";
+
+interface MealTypeCardProps {
+  mealType: MealType;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+  foodItems: number[];
+}
+
+const MealTypeCard = ({
+  mealType,
+  calories,
+  protein,
+  carbs,
+  fats,
+  foodItems,
+}: MealTypeCardProps) => {
+  const navigate = useNavigate();
+  const { openModal } = useModal();
+
+  const [offsetX, setOffsetX] = useState(0);
+  const maxOffset = 90;
+
+  const config = {
+    delta: 10,
+    preventDefaultTouchmoveEvent: true,
+    trackMouse: true,
+  };
+
+  const handlers = useSwipeable({
+    onSwiping: (e: SwipeEventData) => {
+      setOffsetX(Math.min(Math.max(-e.deltaX, 0), maxOffset));
+    },
+    onSwiped: (e: SwipeEventData) => {
+      if (e.dir === "Left" && e.absX > maxOffset / 2) setOffsetX(maxOffset);
+      else setOffsetX(0);
+    },
+    ...config,
+  });
+
+  return (
+    <div className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 space-x-2 p-3 px-5 space-y-4">
+      <div
+        className="relative overflow-hidden w-full select-none"
+        {...handlers}
+      >
+        <div className="absolute inset-0 flex flex-row justify-end items-center pr-2">
+          <button
+            className="bg-[#ffc53a] w-[40px] h-[40px] rounded-l-md flex items-center justify-center"
+            onClick={() => {
+              openModal(ModalId.EditMealType, { ...mealType });
+              setOffsetX(0);
+            }}
+          >
+            <Edit className="text-white w-[20px] h-[20px]" />
+          </button>
+          <button
+            className="bg-[#ca2e55] w-[40px] h-[40px] rounded-r-md flex items-center justify-center"
+            onClick={() => {
+              openModal(ModalId.DeleteMealType, { ...mealType });
+              setOffsetX(0);
+            }}
+          >
+            <Trash className="text-white w-[22px] h-[22px]" />
+          </button>
+        </div>
+
+        <motion.div
+          className="relative z-10 bg-white flex flex-row items-center justify-between w-full py-2 px-3"
+          animate={{ x: -offsetX }}
+          transition={{ type: "tween", duration: 0.25 }}
+        >
+          <div>
+            <span className="text-[#353439]">{mealType.name}</span>
+            <div className="flex flex-row gap-4 mt-1">
+              <MealInfo
+                icon={<Fire className="text-[var(--color-fire)]" />}
+                count={`${calories}`}
+              />
+              <MealInfo
+                icon={<Protein className="text-[var(--color-protein)]" />}
+                count={`${protein}g`}
+              />
+              <MealInfo
+                icon={<Carbs className="text-[var(--color-carbs)]" />}
+                count={`${carbs}g`}
+              />
+              <MealInfo
+                icon={<Fats className="text-[#347FC4]" />}
+                count={`${fats}g`}
+              />
+            </div>
+          </div>
+
+          <button
+            className="bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2"
+            onClick={() => navigate("/food/search")}
+          >
+            <Plus className="w-[30px] h-[30px] text-white" />
+          </button>
+        </motion.div>
+      </div>
+
+      {foodItems.map((_, index) => (
+        <MealCard
+          key={index}
+          image={MealImage}
+          name={"Potato with chicken, carrot and onion"}
+          calories={"100 kcal"}
+          carbs={"20g"}
+          fats={"10g"}
+          protein={"10g"}
+          time={"10:00"}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default MealTypeCard;
