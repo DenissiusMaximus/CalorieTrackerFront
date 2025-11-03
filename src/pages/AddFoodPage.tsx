@@ -57,75 +57,75 @@ const AddFoodPage = () => {
             name: "fat",
         },
     ];
-
+    /**/
     return (
         <PageTransition direction="left">
-            <div className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col">
+            <form className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col"
+                  onSubmit={handleSubmit((data: FoodFormData) => dispatch(createFoodRequest(data)))}>
                 <Header
                     title="Create a custom product"
                     backButton
                     onBack={() => navigate("/food/search")}
                 />
                 <div className="h-full">
-                    <form onSubmit={handleSubmit((data) => dispatch(createFoodRequest(data)))}>
-                        <Input icon={<FoodPlus className="text-gray-500"/>} label="Name"
-                               className="mb-5" {...register("name")} error={errors.name?.message}/>
+                    <Input icon={<FoodPlus className="text-gray-500"/>} label="Name"
+                           className="mb-5" {...register("name")} error={errors.name?.message}/>
+                    <div>
+                        <div
+                            className="flex flex-col text-gray-600 font-medium shadow-brand-50 border border-gray-50 rounded-[5px] p-[10px] mb-5">
+                            <label className="pointer-hover">
+                                <input
+                                    type="radio"
+                                    value="calorie"
+                                    className="mr-2 w-4 h-4 radio-shadow appearance-none rounded-full border-[1px] border-gray-600
+                                        bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
+                                        focus:ring-transparent p-[2px]"
+                                    {...register("nutritionType")}
+                                    /*checked={selectedType === "calorie"}*/
+                                />
+                                Calories
+                            </label>
+                            <label className="pointer-hover">
+                                <input
+                                    type="radio"
+                                    value="nutrient"
+                                    className="mr-2 w-4 h-4 radio-shadow appearance-none rounded-full border-[1px] border-gray-600
+                                        bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
+                                        focus:ring-transparent p-[2px]"
+                                    {...register("nutritionType")}
+                                   /* checked={selectedType === "nutrient"}*/
+                                />
+                                Proteins, Carbs, Fats
+                            </label>
+                        </div>
                         <div>
-                            <div
-                                className="flex flex-col text-gray-600 font-medium shadow-brand-50 border border-gray-50 rounded-[5px] p-[10px] mb-5">
-                                <label className="pointer-hover">
-                                    <input
-                                        type="radio"
-                                        value="calorie"
-                                        className="mr-2 w-4 h-4 radio-shadow appearance-none rounded-full border-[1px] border-gray-600
-                                        bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
-                                        focus:ring-transparent p-[2px]"
-                                        {...register("nutritionType")}
-                                        checked={selectedType === "calorie"}
-                                    />
-                                    Calories
-                                </label>
-                                <label className="pointer-hover">
-                                    <input
-                                        type="radio"
-                                        value="nutrient"
-                                        className="mr-2 w-4 h-4 radio-shadow appearance-none rounded-full border-[1px] border-gray-600
-                                        bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
-                                        focus:ring-transparent p-[2px]"
-                                        {...register("nutritionType")}
-                                        checked={selectedType === "nutrient"}
-                                    />
-                                    Proteins, Carbs, Fats
-                                </label>
-                            </div>
-                            <div>
-                                <div className="mb-5">
-                                    <div>
-                                        {[...calories, ...nutrients].map((input, index) => {
-                                            const isVisible =
-                                                (selectedType === "calorie" && input.name === "calorie") ||
-                                                (selectedType === "nutrient" && input.name !== "calorie");
-                                            return (
-                                                <div key={index} className={isVisible ? "block" : "hidden"}>
-                                                    <Input
-                                                        type="number"
-                                                        icon={input.icon}
-                                                        label={input.label}
-                                                        className="mb-5"
-                                                        {...register(input.name as keyof FoodFormData, {valueAsNumber: true})}
-                                                        error={errors[input.name as keyof FoodFormData]?.message}
-                                                    />
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
+                            <div className="mb-5">
+                                <div>
+                                    {[...calories, ...nutrients].map((input, index) => {
+                                        const isVisible =
+                                            (selectedType === "calorie" && input.name === "calorie") ||
+                                            (selectedType === "nutrient" && input.name !== "calorie");
+                                        return (
+                                            <div key={index} className={isVisible ? "block" : "hidden"}>
+                                                <Input
+                                                    type="number"
+                                                    icon={input.icon}
+                                                    key={index}
+                                                    label={input.label}
+                                                    className="mb-5"
+                                                    {...register(input.name as keyof FoodFormData, {valueAsNumber: true})}
+                                                    error={errors[input.name as keyof FoodFormData]?.message}
+                                                />
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
                 <Button type="submit">Create</Button>
-            </div>
+            </form>
         </PageTransition>
     );
 };

@@ -3,7 +3,7 @@ import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
 import Edit from "../assets/edit.svg?react";
-import {MealInfo} from "./MealInfo.tsx";
+import MealInfo from "./MealInfo.tsx";
 import Trash from "../assets/trash.svg?react";
 import {type SwipeEventData, useSwipeable} from "react-swipeable";
 import {useState} from "react";

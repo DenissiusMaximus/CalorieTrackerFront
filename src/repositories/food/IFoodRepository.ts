@@ -1,5 +1,5 @@
-import type {/*CreateFoodGraphQLResponse, */FoodFormData} from "../../utils/foodTypes.ts";
+import type {CreateFoodGraphQLResponse, FoodFormDataInput} from "../../utils/foodTypes.ts";
 
 export interface IFoodRepository {
-    createFood(input: FoodFormData): Promise<FoodFormData>;
+    createFood(foodFormData : FoodFormDataInput): Promise<CreateFoodGraphQLResponse>;
 }

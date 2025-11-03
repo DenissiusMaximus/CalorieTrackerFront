@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type {FoodFormData} from "../../utils/foodTypes.ts";
+import type {FoodFormData, FoodFormDataInput} from "../../utils/foodTypes.ts";
 
 interface FoodState {
     loading: boolean;
@@ -20,7 +20,7 @@ const foodSlice = createSlice({
     initialState,
     reducers: {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        createFoodRequest: (state, _action: PayloadAction<FoodFormData>) => {
+        createFoodRequest: (state, _action: PayloadAction<FoodFormDataInput>) => {
             state.loading = true;
             state.error = null;
         },
