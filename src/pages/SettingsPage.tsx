@@ -1,19 +1,23 @@
 import Email from "../assets/email.svg?react";
 import Edit from "../assets/edit.svg?react";
 import Chart from "../assets/chart.svg?react";
-import LockBack from "../assets/lock_back.svg?react";
 import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
-import Header from "../components/Header";
+import Header from "../components/header.tsx";
 import {Link} from "react-router";
-import {useAppDispatch} from "../hooks/redux";
-import {logout} from "../redux/slices/auth";
+import {useAppDispatch, useAppSelector} from "../hooks/redux";
+import {logout, selectUser} from "../redux/slices/auth";
 import useModal from "../hooks/modal";
 import {ModalId} from "../utils/types";
 
 const SettingsPage = () => {
   const dispatch = useAppDispatch();
   const {openModal} = useModal();
+
+  const user = useAppSelector(selectUser);
+
+  const userCalorie = user?.dailyCalorie?.calorie;
+  const userLogin = user?.login;
 
   return (
       <div>
@@ -28,7 +32,7 @@ const SettingsPage = () => {
             </div>
             <div className="flex items-center gap-4">
               <div className="font-semibold text-base text-brand-50">
-                login12345
+                {userLogin}
               </div>
               <button className="w-5 h-5 flex items-center justify-center">
                 <Link
@@ -48,7 +52,7 @@ const SettingsPage = () => {
               <div className="font-medium text-base">Daily calorie</div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="font-semibold text-base text-brand-50">2100</div>
+              <div className="font-semibold text-base text-brand-50">{userCalorie}</div>
               <Link
                   className="w-5 h-5 flex items-center justify-center"
                   to="/settings/calorie-intake"
@@ -59,18 +63,6 @@ const SettingsPage = () => {
           </div>
         </div>
         <div className="w-full h-[1px] bg-gray-300 mt-4"></div>
-        <button className="w-full flex items-center gap-3 h-12">
-          <Link
-              className="flex items-center gap-4"
-              to="/settings/edit-password"
-          >
-            <div className="w-6 h-6">
-              <LockBack className="w-full h-full"/>
-            </div>
-            <div className="font-medium text-base">Change password</div>
-          </Link>
-
-        </button>
         <button
             className="w-full flex items-center gap-3 h-12 text-red-700"
             onClick={() => dispatch(logout())}

@@ -1,5 +1,5 @@
 import { ModalWindow } from "./ModalWindow";
-import Input from "./Input";
+import Input from "./input.tsx";
 import Button from "./Button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

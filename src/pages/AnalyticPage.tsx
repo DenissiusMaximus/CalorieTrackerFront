@@ -1,4 +1,4 @@
-import Header from "../components/Header";
+import Header from "../components/header.tsx";
 import {cn} from "../utils/func.ts";
 import {useEffect, useState} from "react";
 import {DateRanges} from "../utils/types.ts";
@@ -7,12 +7,8 @@ import {useDelay} from "../hooks/delay.tsx";
 import {
   Bar,
   BarChart,
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart, ReferenceLine,
+  ReferenceLine,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis
 } from "recharts";
@@ -30,14 +26,12 @@ export const AnalyticPage = () => {
 const ChartBlock = ({title}) => {
   const [selectedRange, setSelectedRange] = useState<DateRanges>(() => {
     const saved = sessionStorage.getItem("selectedRange");
-    return saved != undefined ? (saved as DateRanges) : DateRanges.Week;
+    return saved != undefined ? (saved as DateRanges) : DateRanges.ThisWeek;
   });
 
   useEffect(() => {
     sessionStorage.setItem("selectedRange", selectedRange);
   }, [selectedRange]);
-
-  if (!useDelay()) return null
 
   const data = [
     {x: '6:00', calories: 400},
@@ -45,26 +39,37 @@ const ChartBlock = ({title}) => {
     {x: '8:00', calories: 2500},
   ]
 
+  const calendarRanges = [
+    DateRanges.Today,
+    DateRanges.Yesterday,
+    DateRanges.ThisWeek,
+    DateRanges.LastWeek,
+    DateRanges.ThisMonth,
+  ]
+
+
+  if (!useDelay()) return null
+
   return (
       <div>
         <h2 className="font-semibold text-[20px] text-main-color items-center justify-center flex">{title}</h2>
-        <div className="bg-[#f8f8ff] h-[44px] rounded-md flex flex-row mx-2 items-center justify-between px-6">
+        <div
+            className="bg-[#f8f8ff] h-[44px] rounded-md flex flex-row items-center justify-between px-2 gap-2 overflow-x-auto scrollbar-hide whitespace-nowrap scroll-smooth touch-pan-x"
+            id="scroll-container">
           <AnimatePresence initial={false}>
-            <PeriodSelectorButton title={DateRanges.Day} selectedRange={selectedRange}
-                                  setSelectedRange={setSelectedRange}/>
-            <PeriodSelectorButton title={DateRanges.Week} selectedRange={selectedRange}
-                                  setSelectedRange={setSelectedRange}/>
-            <PeriodSelectorButton title={DateRanges.Month} selectedRange={selectedRange}
-                                  setSelectedRange={setSelectedRange}/>
-            <PeriodSelectorButton title={DateRanges.Year} selectedRange={selectedRange}
-                                  setSelectedRange={setSelectedRange}/>
-            <PeriodSelectorButton title={DateRanges.All} selectedRange={selectedRange}
-                                  setSelectedRange={setSelectedRange}/>
+            {calendarRanges.map((value, index) => {
+              return (<PeriodSelectorButton key={index}
+                                            title={value}
+                                            selectedRange={selectedRange}
+                                            setSelectedRange={setSelectedRange}
+              />);
+            })}
           </AnimatePresence>
         </div>
         <Charts data={data} showLimit={false}/>
       </div>
-  );
+  )
+      ;
 };
 
 const PeriodSelectorButton = ({title, selectedRange, setSelectedRange}) => {
@@ -83,7 +88,7 @@ const PeriodSelectorButton = ({title, selectedRange, setSelectedRange}) => {
 
         <button
             className={cn(
-                "relative z-10 font-semibold text-[18px] flex items-center justify-center cursor-pointer rounded-md py-1 px-2 w-[70px]",
+                "relative z-10 font-semibold text-[18px] flex items-center justify-center cursor-pointer rounded-md py-1 px-2 w-auto",
                 selected ? "text-white" : "text-main-color"
             )}
             onClick={() => setSelectedRange(title)}

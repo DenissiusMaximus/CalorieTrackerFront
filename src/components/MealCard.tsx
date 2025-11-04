@@ -63,7 +63,7 @@ export const MealCard = ({
 
   return (
       <div
-          className="w-full rounded-md border border-gray-300 space-x-2 h-[100px] select-none overflow-hidden relative"
+          className="w-full rounded-md border border-gray-300 h-[100px] select-none overflow-hidden relative"
       >
         <AnimatePresence>
           <motion.div
@@ -129,7 +129,7 @@ export const MealCard = ({
               initial={{x: 0, opacity: 1}}
               animate={{x: 0, opacity: 1}}
               exit={{x: 200, opacity: 0}}
-              transition={{ duration: 0.1, ease: "easeOut" }}
+              transition={{duration: 0.1, ease: "easeOut"}}
               className="absolute right-0 top-0 h-full flex flex-col">
             {showAdditionalButtons && <>
               {onEditButtonClick && (

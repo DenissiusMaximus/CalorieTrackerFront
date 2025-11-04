@@ -15,7 +15,6 @@ import AddRecipePage from "./pages/AddRecipePage.tsx";
 import EditRecipePage from "./pages/EditRecipePage.tsx";
 import ProtectedLayout from "./components/ProtectedLayout.tsx";
 import {AnalyticPage} from "./pages/AnalyticPage.tsx";
-import EditPasswordPage from "./pages/EditPasswordPage.tsx";
 
 const routes: AppRouteObject[] = [
   {
@@ -53,10 +52,6 @@ const routes: AppRouteObject[] = [
           {
             path: "settings/edit-login",
             element: <EditLoginPage />,
-          },
-          {
-            path: "settings/edit-password",
-            element: <EditPasswordPage />,
           },
           {
             path: "food",
