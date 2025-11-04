@@ -2,7 +2,7 @@ import DietIllustration from "../assets/diet_Illustration.svg?react";
 import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
 import Chart from "../assets/chart.svg";
-import Input from "../components/Input";
+import Input from "../components/Input.tsx";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 import Button from "../components/Button";

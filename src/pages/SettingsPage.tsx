@@ -3,7 +3,7 @@ import Edit from "../assets/edit.svg?react";
 import Chart from "../assets/chart.svg?react";
 import Logout from "../assets/logout.svg?react";
 import Trash from "../assets/trash.svg?react";
-import Header from "../components/header";
+import Header from "../components/Header.tsx";
 import {Link} from "react-router";
 import {useAppDispatch, useAppSelector} from "../hooks/redux";
 import {logout, selectUser} from "../redux/slices/auth";

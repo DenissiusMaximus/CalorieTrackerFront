@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import BreakFastIllustration from "../assets/breakfast_Illustration.svg?react";
 import Email from "../assets/email.svg";
 import Lock from "../assets/lock.svg";
-import Input from "../components/Input";
+import Input from "../components/Input.tsx";
 import PageTransition from "../components/PageTransition";
 import Button from "../components/Button";
 import { useForm } from "react-hook-form";
