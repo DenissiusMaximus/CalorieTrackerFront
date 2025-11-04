@@ -57,7 +57,7 @@ const AddFoodPage = () => {
             name: "fat",
         },
     ];
-    /**/
+
     return (
         <PageTransition direction="left">
             <form className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col"
@@ -69,10 +69,10 @@ const AddFoodPage = () => {
                 />
                 <div className="h-full">
                     <Input icon={<FoodPlus className="text-gray-500"/>} label="Name"
-                           className="mb-5" {...register("name")} error={errors.name?.message}/>
+                           className="mt-5" {...register("name")} error={errors.name?.message}/>
                     <div>
                         <div
-                            className="flex flex-col text-gray-600 font-medium shadow-brand-50 border border-gray-50 rounded-[5px] p-[10px] mb-5">
+                            className="flex flex-col text-gray-600 font-medium shadow-brand-50 border border-gray-50 rounded-[5px] p-[10px] mt-5">
                             <label className="pointer-hover">
                                 <input
                                     type="radio"
@@ -81,7 +81,6 @@ const AddFoodPage = () => {
                                         bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
                                         focus:ring-transparent p-[2px]"
                                     {...register("nutritionType")}
-                                    /*checked={selectedType === "calorie"}*/
                                 />
                                 Calories
                             </label>
@@ -99,7 +98,7 @@ const AddFoodPage = () => {
                             </label>
                         </div>
                         <div>
-                            <div className="mb-5">
+                            <div className="mt-5">
                                 <div>
                                     {[...calories, ...nutrients].map((input, index) => {
                                         const isVisible =
@@ -112,7 +111,7 @@ const AddFoodPage = () => {
                                                     icon={input.icon}
                                                     key={index}
                                                     label={input.label}
-                                                    className="mb-5"
+                                                    className="mt-5"
                                                     {...register(input.name as keyof FoodFormData, {valueAsNumber: true})}
                                                     error={errors[input.name as keyof FoodFormData]?.message}
                                                 />

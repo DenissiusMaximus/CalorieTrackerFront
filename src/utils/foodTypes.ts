@@ -58,3 +58,9 @@ export interface CreateFoodGraphQLResponse {
         createFoodItemFull: FoodFormData
     };
 }
+
+export interface SearchFoodGraphQLResponse {
+    foodItemFull: {
+        searchFoodItemFullByName: FoodFormData
+    };
+}

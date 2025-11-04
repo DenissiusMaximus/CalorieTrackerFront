@@ -33,10 +33,25 @@ const foodSlice = createSlice({
             state.loading = false;
             state.error = action.payload;
         },
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        searchFoodRequest: (state, _action: PayloadAction<string>) => {
+            state.loading = true;
+            state.error = null;
+        },
+        searchFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
+            state.loading = false;
+            state.success = true;
+            state.foods.push(action.payload);
+        },
+        searchFoodFailure: (state, action: PayloadAction<string>) => {
+            state.loading = false;
+            state.error = action.payload;
+        },
     },
 });
 
-export const { createFoodRequest, createFoodSuccess, createFoodFailure } = foodSlice.actions;
+export const { createFoodRequest, createFoodSuccess, createFoodFailure,
+    searchFoodRequest, searchFoodSuccess, searchFoodFailure } = foodSlice.actions;
 export type FoodAction = ReturnType<
     (typeof foodSlice.actions)[keyof typeof foodSlice.actions]
 >;

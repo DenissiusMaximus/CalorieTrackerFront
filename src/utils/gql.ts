@@ -77,24 +77,72 @@ export const CREATE_FOOD_MUTATION = `
     }
 `;
 
+export const SEARCH_FOOD_BY_NAME_QUERY = `
+    query SearchFullFoodItems($name: String!) {
+        foodItemFull{
+            searchFoodItemFullByName(foodName: $name) {
+                foodItem {
+                    id,
+                    name
+                }
+                calorie {
+                    calorieAmount
+                }
+                nutrient {
+                    fat
+                    protein
+                    carbohydrates
+                }
+            }
+        }
+    }
+`;
+
 /*
 * {
   "data": {
     "foodItemFull": {
-      "createFoodItemFull": {
-        "foodItem": {
-          "id": 3002,
-          "name": "kdkdkd"
+      "searchFoodItemFullByName": [
+        {
+          "foodItem": {
+            "id": 1,
+            "name": "test"
+          },
+          "calorie": {
+            "calorieAmount": 234
+          },
+          "nutrient": null
         },
-        "calorie": {
-          "calorieAmount": 1111
+        {
+          "foodItem": {
+            "id": 2,
+            "name": "test test"
+          },
+          "calorie": null,
+          "nutrient": {
+            "fat": 35,
+            "protein": 100,
+            "carbohydrates": 20
+          }
         },
-        "nutrient": null
-      }
+        {
+          "foodItem": {
+            "id": 3,
+            "name": "test test"
+          },
+          "calorie": null,
+          "nutrient": {
+            "fat": 35,
+            "protein": 100,
+            "carbohydrates": 20
+          }
+        }
+      ]
     }
   }
 }
 * */
+
 export const ADD_MEAL_TYPE_MUTATION = `
     mutation AddMealType($name: String!) {
         mealType {

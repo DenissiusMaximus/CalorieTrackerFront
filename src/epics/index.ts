@@ -1,8 +1,8 @@
 import authEpics from "./auth";
 import mealTypeEpics from "./meal-type";
 import {combineEpics} from "redux-observable";
-import {createFoodEpic} from "./food.ts";
+import {createFoodEpic, searchFoodEpic} from "./food.ts";
 
-const rootEpic = combineEpics(authEpics, mealTypeEpics, createFoodEpic);
+const rootEpic = combineEpics(authEpics, mealTypeEpics, createFoodEpic, searchFoodEpic);
 
 export default rootEpic;
