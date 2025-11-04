@@ -1,5 +1,5 @@
-import Header from "../components/Header.tsx";
-import Input from "../components/Input.tsx";
+import Header from "../components/header.tsx";
+import Input from "../components/input.tsx";
 import Chart from "../assets/chart.svg";
 import { useNavigate } from "react-router";
 import PageTransition from "../components/PageTransition";

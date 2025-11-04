@@ -1,5 +1,5 @@
 import Button from "./Button";
-import Input from "./Input.tsx";
+import Input from "./input.tsx";
 import { ModalWindow } from "./ModalWindow";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";

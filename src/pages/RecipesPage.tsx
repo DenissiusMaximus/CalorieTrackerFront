@@ -1,5 +1,5 @@
-import Header from "../components/Header.tsx";
-import Input from "../components/Input.tsx";
+import Header from "../components/header.tsx";
+import Input from "../components/input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Search from "../assets/search.svg?react";
 import Plus from "../assets/plus.svg?react";

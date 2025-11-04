@@ -1,4 +1,4 @@
-import Header from "../components/Header.tsx";
+import Header from "../components/header.tsx";
 import {cn} from "../utils/func.ts";
 import {useEffect, useState} from "react";
 import {DateRanges} from "../utils/types.ts";

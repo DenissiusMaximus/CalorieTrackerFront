@@ -1,7 +1,7 @@
-import Header from "../components/Header.tsx";
+import Header from "../components/header.tsx";
 import PageTransition from "../components/PageTransition";
 import { useNavigate } from "react-router";
-import Input from "../components/Input.tsx";
+import Input from "../components/input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Fire from "../assets/fire.svg?react";
 import Protein from "../assets/protein.svg?react";
