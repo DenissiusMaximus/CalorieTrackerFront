@@ -62,6 +62,57 @@ export const LOGIN_EXISTS_QUERY = `
     }
 `;
 
+export const CREATE_FOOD_MUTATION = `
+    mutation CreateFoodItemFull(
+        $name: String!, 
+        $calorie: Decimal, 
+        $fat: Decimal, 
+        $protein: Decimal, 
+        $carb: Decimal
+    ){
+        foodItemFull {
+            createFoodItemFull(foodItemFull: {
+                name: $name,
+                calorieAmount: $calorie,
+                fat: $fat,
+                protein: $protein,
+                carbohydrates: $carb
+        }){
+            foodItem {
+                id
+                name
+            }
+            calorie {
+                calorieAmount
+            }
+            nutrient {
+                fat
+                protein
+                carbohydrates
+            }
+            }
+        }
+    }
+`;
+
+/*
+* {
+  "data": {
+    "foodItemFull": {
+      "createFoodItemFull": {
+        "foodItem": {
+          "id": 3002,
+          "name": "kdkdkd"
+        },
+        "calorie": {
+          "calorieAmount": 1111
+        },
+        "nutrient": null
+      }
+    }
+  }
+}
+* */
 export const ADD_MEAL_TYPE_MUTATION = `
     mutation AddMealType($name: String!) {
         mealType {
