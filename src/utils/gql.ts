@@ -14,9 +14,9 @@ export const LOGIN_MUTATION = `
 `;
 
 export const REGISTER_MUTATION = `
-    mutation Register($login: String!, $password: String!){
+    mutation Register($login: String!, $password: String!, $dailyCalorie: Decimal){
         user {
-            registration(login: $login, password: $password){
+            registration(login: $login, password: $password, calorieIntake: $dailyCalorie){
             user {
                 id,
                 login
@@ -25,6 +25,24 @@ export const REGISTER_MUTATION = `
             refreshToken
             }
         }
+    }
+`;
+
+export const GET_USER_INFO_QUERY = `
+    query getUserInfo{
+      user{
+        getUserInfo{
+          user{
+            id
+            login
+          }
+          calorieLimits{
+            id
+            calorie
+            createdAt
+          }
+        }
+      }
     }
 `;
 

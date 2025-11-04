@@ -18,11 +18,11 @@ export enum ModalId {
 }
 
 export enum DateRanges {
-  Day = "Day",
-  Week = "Week",
-  Month = "Month",
-  Year = "Year",
-  All = "All",
+  Today = "Today",
+  Yesterday = "Yesterday",
+  ThisWeek = "This Week",
+  LastWeek = "Last Week",
+  ThisMonth = "This Month",
 }
 
 export interface GraphQLResponse<T> {
@@ -30,10 +30,28 @@ export interface GraphQLResponse<T> {
   errors?: any[];
 }
 
+export interface CalorieLimit {
+  id: number;
+  calorie: number;
+  createdAt: string;
+  userId?: number;
+}
+
 export interface User {
   id: string;
   login: string;
-  dailyCalorie: number;
+  dailyCalorie: CalorieLimit;
+}
+
+export interface UserInfoResponse {
+  user: User;
+  calorieLimits: CalorieLimit[];
+}
+
+export interface UserInfoGraphQLResponse {
+  user: {
+    getUserInfo: UserInfoResponse
+  };
 }
 
 export interface AuthResponse {

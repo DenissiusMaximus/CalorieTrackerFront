@@ -56,7 +56,7 @@ const MealTypeCard = ({
   });
 
   return (
-    <div className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 space-x-2 p-3 px-5 space-y-4">
+    <div className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 p-3 px-5 space-y-4">
       <div
         className="relative overflow-hidden w-full select-none"
         {...handlers}

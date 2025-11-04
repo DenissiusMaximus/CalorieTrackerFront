@@ -12,6 +12,8 @@ import {useAppDispatch, useAppSelector} from "../hooks/redux.tsx";
 import {useEffect} from "react";
 import {fetchMealTypes, selectMealTypes} from "../redux/slices/meal-type.ts";
 import MealTypeCard from "../components/MealTypeCard.tsx";
+import DailyMealsHeader from "../components/DailyMealsHeader.tsx";
+import {getUser} from "../redux/slices/auth.ts";
 
 export const MainPage = () => {
     const dispatch = useAppDispatch();

@@ -1,11 +1,11 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {
   User,
   AuthResponse,
   LoginInput,
-  RegisterInput,
+  RegisterInput, UserInfoGraphQLResponse,
 } from "../../utils/types";
-import type { RootState } from "../store";
+import type {RootState} from "../store";
 
 interface AuthState {
   user: User | null;
@@ -91,6 +91,24 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = null;
     },
+    getUser(state) {
+      state.loading = false;
+      state.error = null;
+    },
+    getUserFulfilled(state, action: PayloadAction<UserInfoGraphQLResponse>) {
+      state.user = {
+        ...action.payload.user.getUserInfo.user,
+        dailyCalorie: action.payload.user.getUserInfo.calorieLimits.at(-1) //NOTE
+      };
+
+      state.loading = false;
+      state.error = null;
+    },
+    getUserRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+      state.loginExists = false;
+    },
   },
 });
 
@@ -109,16 +127,19 @@ export const {
   checkLoginExistsRejected,
   logout,
   logoutFulfilled,
+  getUser,
+  getUserFulfilled,
+  getUserRejected
 } = authSlice.actions;
 
 export const selectUser = (state: RootState) => state.auth.user;
 export const selectIsAuthenticated = (state: RootState) =>
-  Boolean(state.auth.accessToken);
+    Boolean(state.auth.accessToken);
 export const selectAuthLoading = (state: RootState) => state.auth.loading;
 export const selectLoginExists = (state: RootState) => state.auth.loginExists;
 
 export type AuthAction = ReturnType<
-  (typeof authSlice.actions)[keyof typeof authSlice.actions]
+    (typeof authSlice.actions)[keyof typeof authSlice.actions]
 >;
 
 export default authSlice.reducer;

@@ -2,20 +2,20 @@ import {combineEpics, ofType} from "redux-observable";
 import {switchMap, from, map, of, catchError, debounceTime} from "rxjs";
 import type {AppEpic} from "../redux/store";
 import {
-    login,
-    loginFulfilled,
-    loginRejected,
-    refreshToken,
-    refreshTokenFulfilled,
-    refreshTokenRejected,
-    register,
-    registerFulfilled,
-    registerRejected,
-    checkLoginExists,
-    checkLoginExistsFulfilled,
-    checkLoginExistsRejected,
-    logout,
-    logoutFulfilled,
+  login,
+  loginFulfilled,
+  loginRejected,
+  refreshToken,
+  refreshTokenFulfilled,
+  refreshTokenRejected,
+  register,
+  registerFulfilled,
+  registerRejected,
+  checkLoginExists,
+  checkLoginExistsFulfilled,
+  checkLoginExistsRejected,
+  logout,
+  logoutFulfilled, getUserRejected, getUser, getUserFulfilled,
 } from "../redux/slices/auth";
 import AuthRepository from "../repositories/auth/AuthRepository";
 import secureLocalStorage from "react-secure-storage";
@@ -96,10 +96,22 @@ export const checkLoginExistsEpic: AppEpic = (action$) =>
         )
     );
 
+export const getUserInfoEpic: AppEpic = (action$) =>
+    action$.pipe(
+        ofType(getUser.type, refreshTokenFulfilled.type),
+        switchMap(() =>
+            from(AuthRepository.getUserInfo()).pipe(
+                map((data) => getUserFulfilled(data)),
+                catchError((err) => of(getUserRejected(err.message)))
+            )
+        )
+    );
+
 export default combineEpics(
     loginEpic,
     refreshTokenEpic,
     registerEpic,
     checkLoginExistsEpic,
     logoutEpic,
+    getUserInfoEpic
 );
