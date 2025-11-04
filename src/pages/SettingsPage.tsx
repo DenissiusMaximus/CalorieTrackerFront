@@ -19,7 +19,6 @@ const SettingsPage = () => {
   const userCalorie = user?.dailyCalorie?.calorie;
   const userLogin = user?.login;
 
-
   return (
       <div>
         <Header title="Settings"/>

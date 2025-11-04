@@ -98,7 +98,7 @@ export const checkLoginExistsEpic: AppEpic = (action$) =>
 
 export const getUserInfoEpic: AppEpic = (action$) =>
     action$.pipe(
-        ofType(getUser.type, refreshTokenFulfilled.type),
+        ofType(getUser.type, refreshTokenFulfilled.type, loginFulfilled.type, registerFulfilled.type),
         switchMap(() =>
             from(AuthRepository.getUserInfo()).pipe(
                 map((data) => getUserFulfilled(data)),
