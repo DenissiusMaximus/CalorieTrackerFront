@@ -81,6 +81,7 @@ export const CREATE_FOOD_MUTATION = `
             foodItem {
                 id
                 name
+                createdAt
             }
             calorie {
                 calorieAmount
@@ -101,7 +102,8 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
             searchFoodItemFullByName(foodName: $name) {
                 foodItem {
                     id,
-                    name
+                    name,
+                    createdAt
                 }
                 calorie {
                     calorieAmount

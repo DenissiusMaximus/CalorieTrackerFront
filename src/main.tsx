@@ -6,7 +6,7 @@ import { Provider } from "react-redux";
 import store from "./redux/store.ts";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+    <StrictMode>
     <Provider store={store}>
       <App />
     </Provider>

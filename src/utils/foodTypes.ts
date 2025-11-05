@@ -2,14 +2,15 @@ export interface FoodFormData {
     foodItem: {
         id: number;
         name: string;
+        createdAt: Date;
     };
     calorie: null | {
         calorieAmount: number;
     };
     nutrient: null | {
-        proteinAmount: number;
-        carbohydrateAmount: number;
-        fatAmount: number;
+        protein: number;
+        carbohydrates: number;
+        fat: number;
     };
 }
 

@@ -1,18 +1,20 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {FoodFormData, FoodFormDataInput} from "../../utils/foodTypes.ts";
 
 interface FoodState {
     loading: boolean;
     error: string | null;
     success: boolean;
-    foods: FoodFormData[]
+    foods: FoodFormData[];
+    searchAttempted: boolean;
 }
 
 const initialState: FoodState = {
     loading: false,
     error: null,
     success: false,
-    foods: []
+    foods: [],
+    searchAttempted: false,
 };
 
 const foodSlice = createSlice({
@@ -41,17 +43,29 @@ const foodSlice = createSlice({
         searchFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
             state.loading = false;
             state.success = true;
-            state.foods.push(action.payload);
+            state.searchAttempted = true;
+            if (action.payload != null && Array.isArray(action.payload)) {
+                state.foods = action.payload;
+            }
         },
         searchFoodFailure: (state, action: PayloadAction<string>) => {
             state.loading = false;
             state.error = action.payload;
         },
+        clearFoods: (state) => {
+            state.foods = [];
+            state.success = false;
+            state.loading = false;
+            state.searchAttempted = false;
+        },
     },
 });
 
-export const { createFoodRequest, createFoodSuccess, createFoodFailure,
-    searchFoodRequest, searchFoodSuccess, searchFoodFailure } = foodSlice.actions;
+export const {
+    createFoodRequest, createFoodSuccess, createFoodFailure,
+    searchFoodRequest, searchFoodSuccess, searchFoodFailure,
+    clearFoods
+} = foodSlice.actions;
 export type FoodAction = ReturnType<
     (typeof foodSlice.actions)[keyof typeof foodSlice.actions]
 >;
