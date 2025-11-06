@@ -1,6 +1,6 @@
 import Header from "../components/header.tsx";
 import PageTransition from "../components/PageTransition";
-import { useNavigate } from "react-router";
+import {useNavigate} from "react-router";
 import Input from "../components/input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
 import Fire from "../assets/fire.svg?react";
@@ -13,6 +13,8 @@ import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {type FoodFormData, foodSchema} from "../utils/foodValidation.ts";
 import {createFoodRequest} from "../redux/slices/food.ts";
+import {useSelector} from "react-redux";
+import type {RootState} from "../redux/store.ts";
 
 const AddFoodPage = () => {
     const dispatch = useAppDispatch();
@@ -21,6 +23,7 @@ const AddFoodPage = () => {
         register,
         handleSubmit,
         watch,
+        reset,
         formState: {errors},
     } = useForm<FoodFormData>({
         resolver: zodResolver(foodSchema),
@@ -28,7 +31,6 @@ const AddFoodPage = () => {
             nutritionType: "calorie"
         },
     });
-
     const selectedType = watch("nutritionType");
     const navigate = useNavigate();
 
@@ -39,7 +41,6 @@ const AddFoodPage = () => {
             name: "calorie",
         },
     ];
-
     const nutrients = [
         {
             icon: <Protein className="text-gray-500"/>,
@@ -57,11 +58,27 @@ const AddFoodPage = () => {
             name: "fat",
         },
     ];
+    const success = useSelector((state: RootState) => state.food.success);
+    const onSubmit = (data: FoodFormData) => {
+        dispatch(createFoodRequest(data));
+        if (success) {
+            reset();
+        }
+    };
+
+    /*const [isModalVisible, setModalVisible] = useState(false);
+
+
+    const handleOpenModal = () => {
+        if (success) {
+            setModalVisible(true);
+        }
+    };*/
 
     return (
         <PageTransition direction="left">
             <form className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col"
-                  onSubmit={handleSubmit((data: FoodFormData) => dispatch(createFoodRequest(data)))}>
+                  onSubmit={handleSubmit(onSubmit)}>
                 <Header
                     title="Create a custom product"
                     backButton
@@ -92,12 +109,15 @@ const AddFoodPage = () => {
                                         bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
                                         focus:ring-transparent p-[2px]"
                                     {...register("nutritionType")}
-                                   /* checked={selectedType === "nutrient"}*/
+                                    /* checked={selectedType === "nutrient"}*/
                                 />
                                 Proteins, Carbs, Fats
                             </label>
                         </div>
                         <div>
+                       {/*     <div className={isModalVisible ? "block" : "hidden"}>
+                                <ModalWindow title="Food was created" children=""/>
+                            </div>*/}
                             <div className="mt-5">
                                 <div>
                                     {[...calories, ...nutrients].map((input, index) => {
@@ -123,7 +143,7 @@ const AddFoodPage = () => {
                         </div>
                     </div>
                 </div>
-                <Button type="submit">Create</Button>
+                <Button type="submit" /*onClick={handleOpenModal}*/>Create</Button>
             </form>
         </PageTransition>
     );

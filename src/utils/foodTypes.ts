@@ -23,37 +23,6 @@ export interface FoodFormDataInput {
     protein?: number | "";
 }
 
-/*
-export interface FoodFormData {
-    id: number;
-    name: string;
-    calorie?: { calorieAmount: number | "" };
-    nutrient: {
-        fat?: number | "";
-        carb?: number | "";
-        protein?: number | "";
-    }
-}
-*/
-
-/*
-* {
-  "data": {
-    "foodItemFull": {
-      "createFoodItemFull": {
-        "foodItem": {
-          "id": 3002,
-          "name": "kdkdkd"
-        },
-        "calorie": {
-          "calorieAmount": 1111
-        },
-        "nutrient": null
-      }
-    }
-  }
-}
-* */
 export interface CreateFoodGraphQLResponse {
     foodItemFull: {
         createFoodItemFull: FoodFormData
@@ -64,4 +33,10 @@ export interface SearchFoodGraphQLResponse {
     foodItemFull: {
         searchFoodItemFullByName: FoodFormData
     };
+}
+
+export interface SearchAllFoodGraphQLResponse {
+    foodItemFull: {
+        searchAllFoodItemFull: FoodFormData
+    }
 }

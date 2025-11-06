@@ -118,11 +118,32 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
+export  const  GET_BY_USER_FOOD_QUERY = `
+    query SearchAllFoodItemFull {
+        foodItemFull{
+            searchAllFoodItemFull {
+                foodItem {
+                    id,
+                    name
+                }
+                calorie {
+                    calorieAmount
+                }
+                nutrient {
+                    fat
+                    protein
+                    carbohydrates
+                }
+            }
+        }
+    }
+`;
+
 /*
 * {
   "data": {
     "foodItemFull": {
-      "searchFoodItemFullByName": [
+      "searchAllFoodItemFull": [
         {
           "foodItem": {
             "id": 1,
@@ -138,29 +159,6 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
             "id": 2,
             "name": "test test"
           },
-          "calorie": null,
-          "nutrient": {
-            "fat": 35,
-            "protein": 100,
-            "carbohydrates": 20
-          }
-        },
-        {
-          "foodItem": {
-            "id": 3,
-            "name": "test test"
-          },
-          "calorie": null,
-          "nutrient": {
-            "fat": 35,
-            "protein": 100,
-            "carbohydrates": 20
-          }
-        }
-      ]
-    }
-  }
-}
 * */
 
 export const ADD_MEAL_TYPE_MUTATION = `

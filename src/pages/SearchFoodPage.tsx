@@ -11,16 +11,16 @@ import Plus from "../assets/plus.svg?react";
 import useModal from "../hooks/modal.tsx";
 import {ModalId} from "../utils/types.ts";
 import {baseFoodSchema} from "../utils/foodValidation.ts";
-import {clearFoods, searchFoodRequest} from "../redux/slices/food.ts";
+import {clearFoods, loadAllFood, searchFoodRequest} from "../redux/slices/food.ts";
 import {useAppDispatch} from "../hooks/redux.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
 import {useSelector} from "react-redux";
 import type {RootState} from "../redux/store.ts";
-import {useEffect} from "react";
 import NotFound from "../components/NotFound.tsx";
 import SearchIllustration from "../../src/assets/search_Illustration.svg?react"
+import {useEffect, useState} from "react";
 
 type BaseFoodFormData = z.infer<typeof baseFoodSchema>;
 
@@ -28,19 +28,29 @@ const SearchFoodPage = () => {
     const navigate = useNavigate();
     const {openModal} = useModal();
     const dispatch = useAppDispatch();
+
     useEffect(() => {
-        return () => {
-            dispatch(clearFoods());
-        };
+        dispatch(loadAllFood());
     }, [dispatch]);
+    const [notFoundText, setNotFoundText] = useState("Your don`t have your own foods");
+    const [foundText, setFoundText] = useState("Your own foods");
+
+
+    const handleChange = () => {
+        setNotFoundText("");
+        setFoundText("Results found");
+    };
     const handleClearFoods = () => {
         dispatch(clearFoods());
+        handleChange();
     };
     const {handleSubmit, formState: {errors}, register} = useForm<BaseFoodFormData>({
         resolver: zodResolver(baseFoodSchema)
     });
-    const foods = useSelector((state: RootState) => state.food.foods);
+    const foodMap = useSelector((state: RootState) => state.food.foods);
     const searchAttempted = useSelector((state: RootState) => state.food.searchAttempted);
+    const food = Array.isArray(foodMap[0]) ? foodMap.flat() : foodMap;
+
     return (
         <PageTransition direction="left">
             <div className="w-[90%] h-full max-w-md mx-auto py-5">
@@ -63,16 +73,16 @@ const SearchFoodPage = () => {
                     </div>
                 </form>
                 <Button onClick={() => navigate("../add")}>Add a custom food</Button>
-                <div className="mt-[15px]">
+                <div className="mt-[15px] overflow-y-scroll h-[calc(95vh-200px)] scrollbar-hide scroll-smooth ">
                     {(searchAttempted) ? (
 
                         <div className="space-y-4">
                             {
-                                (foods.length > 0)
+                                (food.length > 0)
                                     ? <div>
-                                        <SearchResults title="Results found" count={foods.length}/>
+                                        <SearchResults title={foundText} count={food.length}/>
                                         <div className="w-full flex flex-col gap-3">
-                                            {foods?.map((food) => {
+                                            {food?.map((food) => {
                                                     if (!food.foodItem) {
                                                         return null;
                                                     }
@@ -100,8 +110,8 @@ const SearchFoodPage = () => {
                                     />
                             }
                         </div>
-                    ) :  <NotFound
-                        title="Your don`t have your own foods"
+                    ) : <NotFound
+                        title={notFoundText}
                         description="Use the search  to find foods"
                         illustration={<SearchIllustration/>}
                     />}

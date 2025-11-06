@@ -58,13 +58,29 @@ const foodSlice = createSlice({
             state.loading = false;
             state.searchAttempted = false;
         },
+        loadAllFood: (state) => {
+            state.loading = true;
+            state.error = null;
+        },
+        loadAllFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
+            state.loading = false;
+            state.success = true;
+            state.searchAttempted = true;
+            if (action.payload != null && Array.isArray(action.payload)) {
+                state.foods = action.payload;
+            }
+        },
+        loadAllFoodFailure: (state, action: PayloadAction<string>) => {
+            state.loading = false;
+            state.error = action.payload;
+        },
     },
 });
 
 export const {
     createFoodRequest, createFoodSuccess, createFoodFailure,
     searchFoodRequest, searchFoodSuccess, searchFoodFailure,
-    clearFoods
+    clearFoods, loadAllFoodSuccess, loadAllFoodFailure, loadAllFood
 } = foodSlice.actions;
 export type FoodAction = ReturnType<
     (typeof foodSlice.actions)[keyof typeof foodSlice.actions]
