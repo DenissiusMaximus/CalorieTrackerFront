@@ -14,6 +14,8 @@ import Plus from "../assets/plus.svg?react";
 import { ModalId, type MealType } from "../utils/types";
 import { MealCard } from "./MealCard";
 import MealImage from "../assets/MealImage.png";
+import { useAppDispatch } from "../hooks/redux";
+import { setSelectedMealTypeId } from "../redux/slices/meal-entry";
 
 interface MealTypeCardProps {
   mealType: MealType;
@@ -32,6 +34,7 @@ const MealTypeCard = ({
   fats,
   foodItems,
 }: MealTypeCardProps) => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { openModal } = useModal();
 
@@ -54,6 +57,11 @@ const MealTypeCard = ({
     },
     ...config,
   });
+
+  const handleAddMealEntry = () => {
+    dispatch(setSelectedMealTypeId(mealType.id));
+    navigate("/food/search");
+  };
 
   return (
     <div className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 p-3 px-5 space-y-4">
@@ -111,14 +119,14 @@ const MealTypeCard = ({
 
           <button
             className="bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2"
-            onClick={() => navigate("/food/search")}
+            onClick={handleAddMealEntry}
           >
             <Plus className="w-[30px] h-[30px] text-white" />
           </button>
         </motion.div>
       </div>
 
-      {foodItems.map((_, index) => (
+      {/* {foodItems.map((_, index) => (
         <MealCard
           key={index}
           image={MealImage}
@@ -129,7 +137,7 @@ const MealTypeCard = ({
           protein={"10g"}
           time={"10:00"}
         />
-      ))}
+      ))} */}
     </div>
   );
 };

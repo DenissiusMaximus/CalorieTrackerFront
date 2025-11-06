@@ -50,7 +50,7 @@ export interface UserInfoResponse {
 
 export interface UserInfoGraphQLResponse {
   user: {
-    getUserInfo: UserInfoResponse
+    getUserInfo: UserInfoResponse;
   };
 }
 
@@ -125,5 +125,45 @@ export interface DeleteMealTypeGraphQLResponse {
 export interface GetMealTypesGraphQLResponse {
   mealType: {
     mealTypes: MealType[];
+  };
+}
+
+export interface FoodItem {
+  id: number;
+  name: string;
+  createdAt: string;
+  externalId: string | null;
+  nutrient: Nutrients | null;
+}
+
+export interface Nutrients {
+  fat: number;
+  protein: number;
+  carbohydrate: number;
+  calorieAmount: number;
+}
+
+export interface MealEntry {
+  mealType: MealType;
+  nutritions: Nutrients;
+  foodItems: FoodItem[];
+  consumedAt: string;
+}
+
+export interface MealEntryFull {
+  nutritions: Nutrients;
+  mealEntries: MealEntry[];
+}
+
+export interface MealEntryInput {
+  foodItemId: number;
+  mealTypeId: number;
+  weightGrams: number;
+  consumedAt: string;
+}
+
+export interface AddMealEntryGraphQLResponse {
+  mealEntry: {
+    addMealEntry: boolean;
   };
 }

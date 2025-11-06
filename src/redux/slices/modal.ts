@@ -44,6 +44,10 @@ export type ModalAction = ReturnType<
 >;
 
 export const selectModals = (state: RootState) => state.modal.modals;
+export const selectCurrentModal = (state: RootState) => {
+  const modals = state.modal.modals;
+  return modals.length > 0 ? modals[modals.length - 1] : null;
+};
 export const selectCurrentDate = (state: RootState) => state.modal.currentDate;
 
 export default modalSlice.reducer;

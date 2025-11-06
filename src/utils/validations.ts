@@ -29,4 +29,15 @@ export const mealTypeSchema = z.object({
   name: z.string().min(1, "Meal type name is required"),
 });
 
+export const mealEntrySchema = z.object({
+  foodItemId: z.number("Food item is required"),
+  mealTypeId: z.number("Meal type is required"),
+  weightGrams: z
+    .number("Weight in grams is required")
+    .positive("Weight must be positive"),
+  consumedAt: z.string("Consumption date and time is required"),
+});
+
+export type MealEntryFormData = z.infer<typeof mealEntrySchema>;
+
 export type MealTypeFormData = z.infer<typeof mealTypeSchema>;

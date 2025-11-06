@@ -118,6 +118,14 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
+export const ADD_MEAL_ENTRY_MUTATION = `
+    mutation AddMealEntry($mealEntry: MealEntryInput!) {
+        mealEntry {
+            addMealEntry(mealEntryInput: $mealEntry)
+        }
+    }
+`;
+
 /*
 * {
   "data": {
