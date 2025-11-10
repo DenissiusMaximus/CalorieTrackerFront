@@ -11,13 +11,18 @@ import {
   fetchMealEntries,
   fetchMealEntriesFulfilled,
   fetchMealEntriesRejected,
+  setCurrentDate,
 } from "../redux/slices/meal-entry";
 import MealEntryRepository from "../repositories/meal-entry/MealEntryRepository";
 import { closeLastModal } from "../redux/slices/modal";
 
 export const fetchMealEntriesEpic: AppEpic = (action$, state$) =>
   action$.pipe(
-    ofType(fetchMealEntries.type, deleteMealEntryFulfilled.type),
+    ofType(
+      fetchMealEntries.type,
+      setCurrentDate.type,
+      deleteMealEntryFulfilled.type
+    ),
     switchMap(() => {
       const currentDate = state$.value.mealEntry.currentDate;
 

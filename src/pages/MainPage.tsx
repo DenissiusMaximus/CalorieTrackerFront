@@ -2,7 +2,7 @@ import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
 import { NutritionCard } from "../components/NutritionCard";
-import { HeaderWithCalendar } from "../components/HeaderWithCalendar";
+import HeaderCalendar from "../components/HeaderCalendar.tsx";
 import { DailyCalorieProgressBar } from "../components/DailyCalorieProgressBar";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import { useEffect } from "react";
@@ -39,7 +39,7 @@ export const MainPage = () => {
     <>
       <div className="">
         <div className="mt-3 space-y-[30px]">
-          <HeaderWithCalendar />
+          <HeaderCalendar />
 
           <DailyCalorieProgressBar
             caloriesEntered={mealEntry?.nutritions.calorieAmount ?? 0}
