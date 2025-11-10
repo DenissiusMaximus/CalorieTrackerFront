@@ -8,7 +8,7 @@ interface MealInfoProps {
 const MealInfo = ({ icon, count }: MealInfoProps) => {
   return (
     <>
-      <div className={`flex items-center`}>
+      <div className={`flex items-center gap-[2px]`}>
         {icon && typeof icon == "string" && (
           <img
             src={icon as string}

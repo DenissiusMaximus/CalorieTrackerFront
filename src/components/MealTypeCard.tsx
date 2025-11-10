@@ -11,29 +11,31 @@ import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
 import Plus from "../assets/plus.svg?react";
-import { ModalId, type MealType } from "../utils/types";
+import {
+  ModalId,
+  type FoodEntry,
+  type MealType,
+  type Nutrients,
+} from "../utils/types";
 import { MealCard } from "./MealCard";
 import MealImage from "../assets/MealImage.png";
+import { useAppDispatch } from "../hooks/redux";
+import { setSelectedMealTypeId } from "../redux/slices/meal-entry";
 
 interface MealTypeCardProps {
   mealType: MealType;
-  calories: number;
-  protein: number;
-  carbs: number;
-  fats: number;
-  foodItems: number[];
+  nutrients: Nutrients;
+  foodEntryItems: FoodEntry[];
 }
 
 const MealTypeCard = ({
   mealType,
-  calories,
-  protein,
-  carbs,
-  fats,
-  foodItems,
+  nutrients,
+  foodEntryItems,
 }: MealTypeCardProps) => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { openModal } = useModal();
+  const { openModal } = useModal<MealType | FoodEntry>();
 
   const [offsetX, setOffsetX] = useState(0);
   const maxOffset = 90;
@@ -54,6 +56,11 @@ const MealTypeCard = ({
     },
     ...config,
   });
+
+  const handleAddMealEntry = () => {
+    dispatch(setSelectedMealTypeId(mealType.id));
+    navigate("/food/search");
+  };
 
   return (
     <div className="flex flex-col items-center justify-between w-auto h-auto rounded-md border border-gray-300 p-3 px-5 space-y-4">
@@ -92,42 +99,45 @@ const MealTypeCard = ({
             <div className="flex flex-row gap-4 mt-1">
               <MealInfo
                 icon={<Fire className="text-[var(--color-fire)]" />}
-                count={`${calories}`}
+                count={`${nutrients.calorieAmount} kcal`}
               />
               <MealInfo
                 icon={<Protein className="text-[var(--color-protein)]" />}
-                count={`${protein}g`}
+                count={`${nutrients.protein}g`}
               />
               <MealInfo
                 icon={<Carbs className="text-[var(--color-carbs)]" />}
-                count={`${carbs}g`}
+                count={`${nutrients.carbohydrates}g`}
               />
               <MealInfo
                 icon={<Fats className="text-[#347FC4]" />}
-                count={`${fats}g`}
+                count={`${nutrients.fat}g`}
               />
             </div>
           </div>
 
           <button
             className="bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2"
-            onClick={() => navigate("/food/search")}
+            onClick={handleAddMealEntry}
           >
             <Plus className="w-[30px] h-[30px] text-white" />
           </button>
         </motion.div>
       </div>
 
-      {foodItems.map((_, index) => (
+      {foodEntryItems.map((foodEntryItem) => (
         <MealCard
-          key={index}
-          image={MealImage}
-          name={"Potato with chicken, carrot and onion"}
-          calories={"100 kcal"}
-          carbs={"20g"}
-          fats={"10g"}
-          protein={"10g"}
+          key={foodEntryItem.foodEntryId}
+          // image={MealImage}
+          name={foodEntryItem.foodItem.name}
+          calories={`${foodEntryItem.nutritions.calorieAmount} kcal`}
+          carbs={`${foodEntryItem.nutritions.carbohydrates}g`}
+          fats={`${foodEntryItem.nutritions.fat}g`}
+          protein={`${foodEntryItem.nutritions.protein}g`}
           time={"10:00"}
+          onActionButtonClick={() =>
+            openModal(ModalId.DeleteMealEntry, foodEntryItem)
+          }
         />
       ))}
     </div>

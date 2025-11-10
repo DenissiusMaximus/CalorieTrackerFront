@@ -2,7 +2,7 @@ import { cn } from "../utils/func";
 
 interface NutritionInfoProps {
   name: string;
-  value: string;
+  value: string | number;
   className?: string;
 }
 

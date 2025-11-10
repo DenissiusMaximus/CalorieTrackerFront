@@ -6,13 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { mealTypeSchema, type MealTypeFormData } from "../utils/validations";
 import FoodPlus from "../assets/food_plus.svg?react";
 import { useAppDispatch, useAppSelector } from "../hooks/redux";
-import { selectModals } from "../redux/slices/modal";
+import { selectCurrentModal } from "../redux/slices/modal";
 import type { MealType } from "../utils/types";
 import { updateMealType } from "../redux/slices/meal-type";
 
 const EditMealTypeModal = () => {
-  const modals = useAppSelector(selectModals);
-  const currentModal = modals.at(-1);
+  const currentModal = useAppSelector(selectCurrentModal);
   const currentMealType = currentModal?.data as MealType | undefined;
 
   const {

@@ -13,6 +13,7 @@ export enum ModalId {
   EditMealType,
   DeleteMealType,
   AddFood,
+  DeleteMealEntry,
   Calendar,
   DeleteAccount,
 }
@@ -50,7 +51,7 @@ export interface UserInfoResponse {
 
 export interface UserInfoGraphQLResponse {
   user: {
-    getUserInfo: UserInfoResponse
+    getUserInfo: UserInfoResponse;
   };
 }
 
@@ -125,5 +126,56 @@ export interface DeleteMealTypeGraphQLResponse {
 export interface GetMealTypesGraphQLResponse {
   mealType: {
     mealTypes: MealType[];
+  };
+}
+
+export interface Nutrients {
+  fat: number;
+  protein: number;
+  carbohydrates: number;
+  calorieAmount: number;
+}
+
+export interface FoodItem {
+  id: number;
+  name: string;
+  createdAt: string;
+  externalId: string | null;
+}
+
+export interface FoodEntry {
+  nutritions: Nutrients;
+  foodEntryId: number;
+  foodItem: FoodItem;
+}
+
+export interface MealEntry {
+  mealType: MealType;
+  nutritions: Nutrients;
+  foodItems: FoodEntry[];
+  consumedAt: string;
+}
+
+export interface MealEntryFull {
+  nutritions: Nutrients;
+  mealEntries: MealEntry[];
+}
+
+export interface MealEntryInput {
+  foodItemId: number;
+  mealTypeId: number;
+  weightGrams: number;
+  consumedAt: string;
+}
+
+export interface AddMealEntryGraphQLResponse {
+  mealEntry: {
+    addMealEntry: boolean;
+  };
+}
+
+export interface GetMealEntriesGraphQLResponse {
+  mealEntry: {
+    getByDate: MealEntryFull;
   };
 }
