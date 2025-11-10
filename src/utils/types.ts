@@ -128,25 +128,30 @@ export interface GetMealTypesGraphQLResponse {
   };
 }
 
+export interface Nutrients {
+  fat: number;
+  protein: number;
+  carbohydrates: number;
+  calorieAmount: number;
+}
+
 export interface FoodItem {
   id: number;
   name: string;
   createdAt: string;
   externalId: string | null;
-  nutrient: Nutrients | null;
 }
 
-export interface Nutrients {
-  fat: number;
-  protein: number;
-  carbohydrate: number;
-  calorieAmount: number;
+export interface FoodEntry {
+  nutritions: Nutrients;
+  foodEntryId: number;
+  foodItem: FoodItem;
 }
 
 export interface MealEntry {
   mealType: MealType;
   nutritions: Nutrients;
-  foodItems: FoodItem[];
+  foodItems: FoodEntry[];
   consumedAt: string;
 }
 
@@ -165,5 +170,11 @@ export interface MealEntryInput {
 export interface AddMealEntryGraphQLResponse {
   mealEntry: {
     addMealEntry: boolean;
+  };
+}
+
+export interface GetMealEntriesGraphQLResponse {
+  mealEntry: {
+    getByDate: MealEntryFull;
   };
 }

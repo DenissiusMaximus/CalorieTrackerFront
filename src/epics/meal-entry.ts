@@ -5,9 +5,23 @@ import {
   addMealEntry,
   addMealEntryFulfilled,
   addMealEntryRejected,
+  fetchMealEntries,
+  fetchMealEntriesFulfilled,
+  fetchMealEntriesRejected,
 } from "../redux/slices/meal-entry";
 import MealEntryRepository from "../repositories/meal-entry/MealEntryRepository";
 import { closeLastModal } from "../redux/slices/modal";
+
+export const fetchMealEntriesEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(fetchMealEntries.type),
+    switchMap((action) =>
+      from(MealEntryRepository.getMealEntries(action.payload)).pipe(
+        map((data) => fetchMealEntriesFulfilled(data.mealEntry.getByDate)),
+        catchError((error) => of(fetchMealEntriesRejected(error.message)))
+      )
+    )
+  );
 
 export const addMealEntryEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -26,4 +40,8 @@ export const closeMealEntryModalEpic: AppEpic = (action$) =>
     map(() => closeLastModal())
   );
 
-export default combineEpics(addMealEntryEpic, closeMealEntryModalEpic);
+export default combineEpics(
+  fetchMealEntriesEpic,
+  addMealEntryEpic,
+  closeMealEntryModalEpic
+);

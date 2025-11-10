@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
-import type { MealEntryInput } from "../../utils/types";
+import type { MealEntryFull, MealEntryInput } from "../../utils/types";
 
 interface MealEntryState {
   currentDate: string;
   selectedMealTypeId: number | null;
+  mealEntry: MealEntryFull | null;
   loading: boolean;
   error: string | null;
 }
@@ -12,6 +13,7 @@ interface MealEntryState {
 const initialState: MealEntryState = {
   currentDate: new Date().toISOString().split("T")[0],
   selectedMealTypeId: null,
+  mealEntry: null,
   loading: false,
   error: null,
 };
@@ -20,6 +22,19 @@ const mealEntrySlice = createSlice({
   name: "mealEntry",
   initialState,
   reducers: {
+    fetchMealEntries(state, _action: PayloadAction<string>) {
+      state.loading = true;
+      state.error = null;
+    },
+    fetchMealEntriesFulfilled(state, action: PayloadAction<MealEntryFull>) {
+      state.mealEntry = action.payload;
+      state.loading = false;
+      state.error = null;
+    },
+    fetchMealEntriesRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
     setCurrentDate(state, action: PayloadAction<string>) {
       state.currentDate = action.payload;
     },
@@ -41,16 +56,21 @@ const mealEntrySlice = createSlice({
 });
 
 export const {
+  fetchMealEntries,
+  fetchMealEntriesFulfilled,
+  fetchMealEntriesRejected,
   setCurrentDate,
   setSelectedMealTypeId,
   addMealEntry,
   addMealEntryFulfilled,
   addMealEntryRejected,
 } = mealEntrySlice.actions;
+
 export const selectCurrentDate = (state: RootState) =>
   state.mealEntry.currentDate;
 export const selectMealTypeId = (state: RootState) =>
   state.mealEntry.selectedMealTypeId;
+export const selectMealEntry = (state: RootState) => state.mealEntry.mealEntry;
 
 export type MealEntryAction = ReturnType<
   (typeof mealEntrySlice.actions)[keyof typeof mealEntrySlice.actions]

@@ -51,7 +51,7 @@ const SearchFoodPage = () => {
 
   const handleBackButton = () => {
     dispatch(setSelectedMealTypeId(null));
-    navigate(-1);
+    navigate("/");
   };
 
   return (

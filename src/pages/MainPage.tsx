@@ -1,27 +1,45 @@
 import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
-import Copy from "../assets/copy.svg";
-import Plus from "../assets/plus.svg?react";
 import { NutritionCard } from "../components/NutritionCard";
 import { HeaderWithCalendar } from "../components/HeaderWithCalendar";
 import { DailyCalorieProgressBar } from "../components/DailyCalorieProgressBar";
-import useModal from "../hooks/modal.tsx";
-import { ModalId } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import { useEffect } from "react";
 import { fetchMealTypes, selectMealTypes } from "../redux/slices/meal-type.ts";
 import MealTypeCard from "../components/MealTypeCard.tsx";
 import DailyMealsHeader from "../components/DailyMealsHeader.tsx";
-import { getUser } from "../redux/slices/auth.ts";
+import {
+  fetchMealEntries,
+  selectCurrentDate,
+  selectMealEntry,
+} from "../redux/slices/meal-entry.ts";
+import { selectCurrentCalorieLimit } from "../redux/slices/auth.ts";
+import Loader from "../components/Loader.tsx";
 
 export const MainPage = () => {
   const dispatch = useAppDispatch();
   const mealTypes = useAppSelector(selectMealTypes);
+  const currentDate = useAppSelector(selectCurrentDate);
+  const currentCalorieLimit =
+    useAppSelector(selectCurrentCalorieLimit)?.calorie ?? 2000;
+  const mealEntry = useAppSelector(selectMealEntry);
 
   useEffect(() => {
     dispatch(fetchMealTypes());
   }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchMealEntries(currentDate));
+  }, [dispatch, currentDate]);
+
+  if (!mealEntry) {
+    return (
+      <div className="absolute inset-0 flex justify-center items-center">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -30,8 +48,8 @@ export const MainPage = () => {
           <HeaderWithCalendar />
 
           <DailyCalorieProgressBar
-            caloriesEntered={1200}
-            caloriesTotal={2200}
+            caloriesEntered={mealEntry?.nutritions.calorieAmount ?? 0}
+            caloriesTotal={currentCalorieLimit}
           />
 
           <div
@@ -42,22 +60,30 @@ export const MainPage = () => {
               <NutritionCard
                 name={"Protein"}
                 icon={<Protein className="text-[var(--color-protein)]" />}
-                count={"100g"}
+                count={`${mealEntry?.nutritions.protein ?? 0}g`}
               />
               <NutritionCard
                 name={"Carbs"}
                 icon={<Carbs className="text-[var(--color-carbs)]" />}
-                count={"100g"}
+                count={`${mealEntry?.nutritions.carbohydrates ?? 0}g`}
               />
               <NutritionCard
                 name={"Fats"}
                 icon={<Fats className="text-[#347FC4]" />}
-                count={"100g"}
+                count={`${mealEntry?.nutritions.fat ?? 0}g`}
               />
             </div>
             <DailyMealsHeader />
             <div className="space-y-4 mb-10">
-              {mealTypes.map((mealType) => (
+              {mealEntry?.mealEntries.map((mEntry) => (
+                <MealTypeCard
+                  key={mEntry.mealType.id}
+                  mealType={mEntry.mealType}
+                  nutrients={mEntry.nutritions}
+                  foodEntryItems={mEntry.foodItems}
+                />
+              ))}
+              {/* {mealTypes.map((mealType) => (
                 <MealTypeCard
                   key={mealType.id}
                   mealType={mealType}
@@ -67,7 +93,7 @@ export const MainPage = () => {
                   fats={10}
                   foodItems={[1, 2, 3]}
                 />
-              ))}
+              ))} */}
             </div>
           </div>
         </div>
