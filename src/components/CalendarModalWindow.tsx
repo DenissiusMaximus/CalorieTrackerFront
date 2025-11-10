@@ -4,6 +4,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import useModal from "../hooks/modal.tsx";
 import { useState } from "react";
 import useDate from "../hooks/date.tsx";
+import dayjs from "dayjs";
 
 const calendarProps = {
   "& .MuiPickersDay-root": {
@@ -56,7 +57,7 @@ const calendarProps = {
 
 export const CalendarModalWindow = () => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-  const { setCurrentDate } = useDate();
+  const { currentDate, setCurrentDate } = useDate();
 
   const { closeModal } = useModal();
 
@@ -73,7 +74,7 @@ export const CalendarModalWindow = () => {
 
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateCalendar
-          value={selectedDate}
+          value={selectedDate ?? dayjs(currentDate)}
           onChange={(newDate) => {
             setSelectedDate(newDate as Dayjs);
           }}
