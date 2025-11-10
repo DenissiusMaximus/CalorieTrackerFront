@@ -95,6 +95,11 @@ export interface RegisterInput extends LoginInput {
   dailyCalorie: number;
 }
 
+export interface LogoutInput {
+  accessToken: string;
+  refreshToken: string;
+}
+
 export interface MealType {
   id: number;
   name: string;

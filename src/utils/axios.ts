@@ -1,5 +1,6 @@
 import axios from "axios";
 import type { GraphQLResponse } from "./types";
+import { BaseError, GraphQLError, NetworkError, UnknownError } from "./errors";
 
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_GRAPHQL_API_URL,
@@ -19,16 +20,32 @@ export const axiosGraph = async <T>(
   query: string,
   variables?: Record<string, any>
 ): Promise<T> => {
-  const response = await axiosInstance.post<GraphQLResponse<T>>("", {
-    query,
-    variables,
-  });
+  try {
+    const response = await axiosInstance.post<GraphQLResponse<T>>("", {
+      query,
+      variables,
+    });
 
-  if (response.data.errors && response.data.errors.length > 0) {
-    throw new Error(response.data.errors[0].message || "GraphQL error");
+    if (response.data.errors && response.data.errors.length > 0) {
+      throw new GraphQLError(
+        response.data.errors[0].message || "GraphQL error"
+      );
+    }
+
+    return response.data.data;
+  } catch (err: any) {
+    if (axios.isAxiosError(err)) {
+      if (err.request) {
+        if (err.code === "ERR_NETWORK") {
+          throw new NetworkError();
+        }
+      }
+
+      if (err instanceof BaseError) throw err;
+    }
+
+    throw new UnknownError(err.message);
   }
-
-  return response.data.data;
 };
 
 export default axiosInstance;
