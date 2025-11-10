@@ -135,7 +135,7 @@ const MealTypeCard = ({
           fats={`${foodEntryItem.nutritions.fat}g`}
           protein={`${foodEntryItem.nutritions.protein}g`}
           time={"10:00"}
-          onDeleteButtonClick={() =>
+          onActionButtonClick={() =>
             openModal(ModalId.DeleteMealEntry, foodEntryItem)
           }
         />

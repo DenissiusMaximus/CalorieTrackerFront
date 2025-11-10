@@ -118,64 +118,6 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
-export const ADD_MEAL_ENTRY_MUTATION = `
-    mutation AddMealEntry($mealEntry: MealEntryInput!) {
-        mealEntry {
-            addMealEntry(mealEntryInput: $mealEntry)
-        }
-    }
-`;
-
-export const GET_MEAL_ENTRIES_BY_DATE_QUERY = `
-    query GetMealEntriesByDate($date: Date!) {
-        mealEntry {
-            getByDate (date: $date) {
-                nutritions {
-                    fat,
-                    protein,
-                    carbohydrates,
-                    calorieAmount
-                },
-                mealEntries {
-                    mealType {
-                        id,
-                        name
-                    },
-                    nutritions {
-                        fat,
-                        protein,
-                        carbohydrates,
-                        calorieAmount
-                    },
-                    foodItems {
-                        nutritions {
-                            fat,
-                            protein,
-                            carbohydrates,
-                            calorieAmount
-                        }
-                        foodEntryId,
-                        foodItem {
-                            id
-                            name,
-                            createdAt
-                        }
-                    }
-                    consumedAt,
-                }
-            }
-        }
-    }
-`;
-
-export const DELETE_MEAL_ENTRY_MUTATION = `
-    mutation DeleteMealEntry($id: Int!) {
-        mealEntry {
-            deleteMealEntry(id: $id)
-        }
-    }
-`;
-
 /*
 * {
   "data": {
@@ -261,6 +203,64 @@ export const GET_MEAL_TYPES_QUERY = `
                 id,
                 name
             }
+        }
+    }
+`;
+
+export const ADD_MEAL_ENTRY_MUTATION = `
+    mutation AddMealEntry($mealEntry: MealEntryInput!) {
+        mealEntry {
+            addMealEntry(mealEntryInput: $mealEntry)
+        }
+    }
+`;
+
+export const GET_MEAL_ENTRIES_BY_DATE_QUERY = `
+    query GetMealEntriesByDate($date: Date!) {
+        mealEntry {
+            getByDate (date: $date) {
+                nutritions {
+                    fat,
+                    protein,
+                    carbohydrates,
+                    calorieAmount
+                },
+                mealEntries {
+                    mealType {
+                        id,
+                        name
+                    },
+                    nutritions {
+                        fat,
+                        protein,
+                        carbohydrates,
+                        calorieAmount
+                    },
+                    foodItems {
+                        nutritions {
+                            fat,
+                            protein,
+                            carbohydrates,
+                            calorieAmount
+                        }
+                        foodEntryId,
+                        foodItem {
+                            id
+                            name,
+                            createdAt
+                        }
+                    }
+                    consumedAt,
+                }
+            }
+        }
+    }
+`;
+
+export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
+    mutation DeleteFoodMealEntry($id: Int!) {
+        mealEntry {
+            deleteFoodEntry(id: $id)
         }
     }
 `;
