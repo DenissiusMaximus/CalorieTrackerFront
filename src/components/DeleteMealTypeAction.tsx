@@ -1,15 +1,12 @@
-import { useAppDispatch, useAppSelector } from "../hooks/redux";
+import useModal from "../hooks/modal";
+import { useAppDispatch } from "../hooks/redux";
 import { deleteMealType } from "../redux/slices/meal-type";
-import { selectModals } from "../redux/slices/modal";
 import type { MealType } from "../utils/types";
 import ActionSheet from "./ActionSheet";
 
 const DeleteMealTypeAction = () => {
   const dispatch = useAppDispatch();
-  const modals = useAppSelector(selectModals);
-
-  const currentModal = modals.at(-1);
-  const currentMealType = currentModal?.data as MealType | undefined;
+  const { data: currentMealType } = useModal<MealType>();
 
   const handleDelete = () => {
     if (!currentMealType) return;

@@ -168,6 +168,14 @@ export const GET_MEAL_ENTRIES_BY_DATE_QUERY = `
     }
 `;
 
+export const DELETE_MEAL_ENTRY_MUTATION = `
+    mutation DeleteMealEntry($id: Int!) {
+        mealEntry {
+            deleteMealEntry(id: $id)
+        }
+    }
+`;
+
 /*
 * {
   "data": {

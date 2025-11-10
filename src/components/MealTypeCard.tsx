@@ -35,7 +35,7 @@ const MealTypeCard = ({
 }: MealTypeCardProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { openModal } = useModal();
+  const { openModal } = useModal<MealType | FoodEntry>();
 
   const [offsetX, setOffsetX] = useState(0);
   const maxOffset = 90;
@@ -135,6 +135,9 @@ const MealTypeCard = ({
           fats={`${foodEntryItem.nutritions.fat}g`}
           protein={`${foodEntryItem.nutritions.protein}g`}
           time={"10:00"}
+          onDeleteButtonClick={() =>
+            openModal(ModalId.DeleteMealEntry, foodEntryItem)
+          }
         />
       ))}
     </div>

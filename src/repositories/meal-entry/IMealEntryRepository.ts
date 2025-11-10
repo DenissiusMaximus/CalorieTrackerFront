@@ -7,4 +7,5 @@ import type {
 export interface IMealEntryRepository {
   getMealEntries(date: string): Promise<GetMealEntriesGraphQLResponse>;
   addMealEntry(mealEntry: MealEntryInput): Promise<AddMealEntryGraphQLResponse>;
+  deleteMealEntry(mealEntryId: number): Promise<void>;
 }

@@ -22,7 +22,7 @@ const mealEntrySlice = createSlice({
   name: "mealEntry",
   initialState,
   reducers: {
-    fetchMealEntries(state, _action: PayloadAction<string>) {
+    fetchMealEntries(state) {
       state.loading = true;
       state.error = null;
     },
@@ -52,6 +52,17 @@ const mealEntrySlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+    deleteMealEntry(state, _action: PayloadAction<number>) {
+      state.loading = true;
+      state.error = null;
+    },
+    deleteMealEntryFulfilled(state) {
+      state.loading = false;
+    },
+    deleteMealEntryRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
   },
 });
 
@@ -64,6 +75,9 @@ export const {
   addMealEntry,
   addMealEntryFulfilled,
   addMealEntryRejected,
+  deleteMealEntry,
+  deleteMealEntryFulfilled,
+  deleteMealEntryRejected,
 } = mealEntrySlice.actions;
 
 export const selectCurrentDate = (state: RootState) =>

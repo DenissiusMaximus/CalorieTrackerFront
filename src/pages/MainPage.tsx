@@ -6,12 +6,11 @@ import { HeaderWithCalendar } from "../components/HeaderWithCalendar";
 import { DailyCalorieProgressBar } from "../components/DailyCalorieProgressBar";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import { useEffect } from "react";
-import { fetchMealTypes, selectMealTypes } from "../redux/slices/meal-type.ts";
+import { fetchMealTypes } from "../redux/slices/meal-type.ts";
 import MealTypeCard from "../components/MealTypeCard.tsx";
 import DailyMealsHeader from "../components/DailyMealsHeader.tsx";
 import {
   fetchMealEntries,
-  selectCurrentDate,
   selectMealEntry,
 } from "../redux/slices/meal-entry.ts";
 import { selectCurrentCalorieLimit } from "../redux/slices/auth.ts";
@@ -19,19 +18,14 @@ import Loader from "../components/Loader.tsx";
 
 export const MainPage = () => {
   const dispatch = useAppDispatch();
-  const mealTypes = useAppSelector(selectMealTypes);
-  const currentDate = useAppSelector(selectCurrentDate);
   const currentCalorieLimit =
     useAppSelector(selectCurrentCalorieLimit)?.calorie ?? 2000;
   const mealEntry = useAppSelector(selectMealEntry);
 
   useEffect(() => {
     dispatch(fetchMealTypes());
+    dispatch(fetchMealEntries());
   }, [dispatch]);
-
-  useEffect(() => {
-    dispatch(fetchMealEntries(currentDate));
-  }, [dispatch, currentDate]);
 
   if (!mealEntry) {
     return (
@@ -83,17 +77,6 @@ export const MainPage = () => {
                   foodEntryItems={mEntry.foodItems}
                 />
               ))}
-              {/* {mealTypes.map((mealType) => (
-                <MealTypeCard
-                  key={mealType.id}
-                  mealType={mealType}
-                  calories={350}
-                  protein={20}
-                  carbs={30}
-                  fats={10}
-                  foodItems={[1, 2, 3]}
-                />
-              ))} */}
             </div>
           </div>
         </div>

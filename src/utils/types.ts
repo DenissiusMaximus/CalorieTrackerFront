@@ -13,6 +13,7 @@ export enum ModalId {
   EditMealType,
   DeleteMealType,
   AddFood,
+  DeleteMealEntry,
   Calendar,
   DeleteAccount,
 }
