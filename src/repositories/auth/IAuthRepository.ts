@@ -4,7 +4,9 @@ import type {
   RegisterGraphQLResponse,
   LoginExistsGraphQLResponse,
   LoginInput,
-  RegisterInput, UserInfoGraphQLResponse,
+  RegisterInput,
+  UserInfoGraphQLResponse,
+  LogoutInput,
 } from "../../utils/types";
 
 export interface IAuthRepository {
@@ -13,4 +15,5 @@ export interface IAuthRepository {
   refreshToken(refreshToken: string): Promise<RefreshTokenGraphQLResponse>;
   checkLoginExists(login: string): Promise<LoginExistsGraphQLResponse>;
   getUserInfo(): Promise<UserInfoGraphQLResponse>;
+  logout(input: LogoutInput): Promise<void>;
 }

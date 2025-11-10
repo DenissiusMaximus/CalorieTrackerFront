@@ -62,6 +62,14 @@ export const LOGIN_EXISTS_QUERY = `
     }
 `;
 
+export const LOGOUT_MUTATION = `
+    mutation Logout($accessToken: String!, $refreshToken: String!){
+        user {
+            logout (accessToken:$accessToken, refreshToken: $refreshToken) 
+        }
+    }
+`;
+
 export const CREATE_FOOD_MUTATION = `
     mutation CreateFoodItemFull(
         $name: String!, 

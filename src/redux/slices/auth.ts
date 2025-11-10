@@ -43,7 +43,9 @@ const authSlice = createSlice({
       state.error = action.payload;
     },
     refreshToken(state) {
-      state.loading = true;
+      if (!state.accessToken) {
+        state.loading = true;
+      }
       state.error = null;
     },
     refreshTokenFulfilled(state, action: PayloadAction<string>) {
@@ -92,6 +94,10 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = null;
     },
+    logoutRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
     getUser(state) {
       state.loading = false;
       state.error = null;
@@ -128,6 +134,7 @@ export const {
   checkLoginExistsRejected,
   logout,
   logoutFulfilled,
+  logoutRejected,
   getUser,
   getUserFulfilled,
   getUserRejected,

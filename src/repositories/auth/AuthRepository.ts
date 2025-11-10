@@ -1,9 +1,11 @@
-import {axiosGraph} from "../../utils/axios";
+import { axiosGraph } from "../../utils/axios";
 import {
   LOGIN_MUTATION,
   REGISTER_MUTATION,
   REFRESH_TOKEN_MUTATION,
-  LOGIN_EXISTS_QUERY, GET_USER_INFO_QUERY,
+  LOGIN_EXISTS_QUERY,
+  GET_USER_INFO_QUERY,
+  LOGOUT_MUTATION,
 } from "../../utils/gql";
 import type {
   LoginGraphQLResponse,
@@ -11,9 +13,11 @@ import type {
   RegisterGraphQLResponse,
   LoginInput,
   RegisterInput,
-  LoginExistsGraphQLResponse, UserInfoGraphQLResponse,
+  LoginExistsGraphQLResponse,
+  UserInfoGraphQLResponse,
+  LogoutInput,
 } from "../../utils/types";
-import type {IAuthRepository} from "./IAuthRepository";
+import type { IAuthRepository } from "./IAuthRepository";
 
 export class AuthRepository implements IAuthRepository {
   async login(input: LoginInput): Promise<LoginGraphQLResponse> {
@@ -25,11 +29,11 @@ export class AuthRepository implements IAuthRepository {
   }
 
   async refreshToken(
-      refreshToken: string
+    refreshToken: string
   ): Promise<RefreshTokenGraphQLResponse> {
     return await axiosGraph<RefreshTokenGraphQLResponse>(
-        REFRESH_TOKEN_MUTATION,
-        {refreshToken}
+      REFRESH_TOKEN_MUTATION,
+      { refreshToken }
     );
   }
 
@@ -41,6 +45,10 @@ export class AuthRepository implements IAuthRepository {
 
   async getUserInfo(): Promise<UserInfoGraphQLResponse> {
     return await axiosGraph<UserInfoGraphQLResponse>(GET_USER_INFO_QUERY);
+  }
+
+  async logout(input: LogoutInput): Promise<void> {
+    await axiosGraph<void>(LOGOUT_MUTATION, input);
   }
 }
 
