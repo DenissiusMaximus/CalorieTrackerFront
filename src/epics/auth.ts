@@ -82,6 +82,7 @@ export const registerEpic: AppEpic = (action$) =>
     switchMap((action) =>
       from(AuthRepository.register(action.payload)).pipe(
         map((data) => {
+          localStorage.setItem("_at", data.user.registration.refreshToken);
           secureLocalStorage.setItem(
             "_rt",
             data.user.registration.refreshToken

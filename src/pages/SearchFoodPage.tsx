@@ -118,7 +118,9 @@ const SearchFoodPage = () => {
                           fats={food.nutrient?.fat + "g"}
                           time="100g"
                           ActionButtonIcon={Plus}
-                          onActionButtonClick={() => openModal(ModalId.AddFood)}
+                          onActionButtonClick={() =>
+                            openModal(ModalId.AddFood, food)
+                          }
                         />
                       );
                     })}

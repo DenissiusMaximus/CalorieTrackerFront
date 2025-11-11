@@ -14,11 +14,13 @@ import {
 } from "../utils/validations.ts";
 import { addMealEntry, selectMealTypeId } from "../redux/slices/meal-entry.ts";
 import { useEffect } from "react";
+import useDate from "../hooks/date.tsx";
 
 const AddFoodModal = () => {
   const currentModal = useAppSelector(selectCurrentModal);
   const mealTypeId = useAppSelector(selectMealTypeId);
   const modalData = currentModal?.data as FoodFormData | undefined;
+  const { currentDate } = useDate();
 
   const dispatch = useAppDispatch();
 
@@ -32,7 +34,7 @@ const AddFoodModal = () => {
     resolver: zodResolver(mealEntrySchema),
     defaultValues: {
       weightGrams: 100,
-      consumedAt: new Date().toISOString(),
+      consumedAt: new Date(currentDate).toISOString(),
     },
   });
 
