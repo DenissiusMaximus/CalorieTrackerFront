@@ -12,9 +12,13 @@ import {useAppDispatch} from "../hooks/redux.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {type FoodFormData, foodSchema} from "../utils/foodValidation.ts";
-import {createFoodRequest} from "../redux/slices/food.ts";
+import {clearSuccess, createFoodRequest} from "../redux/slices/food.ts";
 import {useSelector} from "react-redux";
 import type {RootState} from "../redux/store.ts";
+import 'react-toastify/dist/ReactToastify.css';
+import {toast, ToastContainer} from 'react-toastify';
+import {useEffect, useState} from "react";
+import error = toast.error;
 
 const AddFoodPage = () => {
     const dispatch = useAppDispatch();
@@ -59,21 +63,26 @@ const AddFoodPage = () => {
         },
     ];
     const success = useSelector((state: RootState) => state.food.success);
+
+    const [resetCounter, setResetCounter] = useState(0);
+    const [showToast, setShowToast] = useState(false);
+
     const onSubmit = (data: FoodFormData) => {
         dispatch(createFoodRequest(data));
-        if (success) {
-            reset();
-        }
+        setResetCounter(prev => prev + 1);
+        setShowToast(true);
     };
-
-    /*const [isModalVisible, setModalVisible] = useState(false);
-
-
-    const handleOpenModal = () => {
-        if (success) {
-            setModalVisible(true);
+    useEffect(() => {
+        if (success && showToast) {
+            toast.success("Food was created successfully!");
+            reset();
+            setShowToast(false);
+            dispatch(clearSuccess());
         }
-    };*/
+        if (Object.keys(errors).length > 0) {
+            toast.error("Failed to create food. Try again.");
+        }
+    }, [success, error, reset, resetCounter]);
 
     return (
         <PageTransition direction="left">
@@ -86,6 +95,7 @@ const AddFoodPage = () => {
                 />
                 <div className="h-full">
                     <Input icon={<FoodPlus className="text-gray-500"/>} label="Name"
+                           key={resetCounter}
                            className="mt-5" {...register("name")} error={errors.name?.message}/>
                     <div>
                         <div
@@ -109,15 +119,11 @@ const AddFoodPage = () => {
                                         bg-gray-50 checked:bg-brand-50 checked:border-brand-50 checked:border-[2px] focus:ring-2
                                         focus:ring-transparent p-[2px]"
                                     {...register("nutritionType")}
-                                    /* checked={selectedType === "nutrient"}*/
                                 />
                                 Proteins, Carbs, Fats
                             </label>
                         </div>
                         <div>
-                       {/*     <div className={isModalVisible ? "block" : "hidden"}>
-                                <ModalWindow title="Food was created" children=""/>
-                            </div>*/}
                             <div className="mt-5">
                                 <div>
                                     {[...calories, ...nutrients].map((input, index) => {
@@ -129,7 +135,7 @@ const AddFoodPage = () => {
                                                 <Input
                                                     type="text"
                                                     icon={input.icon}
-                                                    key={index}
+                                                    key={resetCounter}
                                                     label={input.label}
                                                     className="mt-5"
                                                     {...register(input.name as keyof FoodFormData, {valueAsNumber: true})}
@@ -143,8 +149,9 @@ const AddFoodPage = () => {
                         </div>
                     </div>
                 </div>
-                <Button type="submit" /*onClick={handleOpenModal}*/>Create</Button>
+                <Button type="submit">Create</Button>
             </form>
+            <ToastContainer position="top-right" autoClose={3000}/>
         </PageTransition>
     );
 };
