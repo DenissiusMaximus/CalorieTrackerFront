@@ -4,23 +4,28 @@ import { ModalWindow } from "./ModalWindow";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
-import { selectCurrentModal } from "../redux/slices/modal.ts";
 import type { FoodFormData } from "../utils/foodTypes.ts";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   mealEntrySchema,
   type MealEntryFormData,
 } from "../utils/validations.ts";
 import { addMealEntry, selectMealTypeId } from "../redux/slices/meal-entry.ts";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useDate from "../hooks/date.tsx";
+import SelectSearch from "./SelectSearch.tsx";
+import { selectMealTypes } from "../redux/slices/meal-type.ts";
+import useModal from "../hooks/modal.tsx";
 
 const AddFoodModal = () => {
-  const currentModal = useAppSelector(selectCurrentModal);
+  const { data } = useModal<FoodFormData>();
   const mealTypeId = useAppSelector(selectMealTypeId);
-  const modalData = currentModal?.data as FoodFormData | undefined;
+  const [modalData, setModalData] = useState<FoodFormData | undefined>(
+    undefined
+  );
   const { currentDate } = useDate();
+  const mealTypes = useAppSelector(selectMealTypes);
 
   const dispatch = useAppDispatch();
 
@@ -29,6 +34,7 @@ const AddFoodModal = () => {
     handleSubmit,
     setValue,
     watch,
+    control,
     formState: { errors },
   } = useForm<MealEntryFormData>({
     resolver: zodResolver(mealEntrySchema),
@@ -47,11 +53,22 @@ const AddFoodModal = () => {
     }
   }, [mealTypeId, modalData, setValue]);
 
+  useEffect(() => {
+    if (data) {
+      setModalData(data);
+    }
+  }, [data]);
+
   const weightGrams = watch("weightGrams");
 
   const onSubmit = (data: MealEntryFormData) => {
     dispatch(addMealEntry(data));
   };
+
+  const mealTypesOptions = mealTypes.map((mealType) => ({
+    label: mealType.name,
+    value: mealType.id,
+  }));
 
   return (
     <ModalWindow title={modalData?.foodItem.name || "Add Food"}>
@@ -83,6 +100,20 @@ const AddFoodModal = () => {
             {...register("weightGrams", { valueAsNumber: true })}
             error={errors.weightGrams?.message}
           />
+          {!mealTypeId && (
+            <Controller
+              name="mealTypeId"
+              control={control}
+              render={({ field }) => (
+                <SelectSearch
+                  {...field}
+                  options={mealTypesOptions}
+                  placeholder="Select meal type"
+                  error={errors.mealTypeId?.message}
+                />
+              )}
+            />
+          )}
           <Button>Add</Button>
         </form>
       </div>
