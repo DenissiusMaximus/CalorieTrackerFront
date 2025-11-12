@@ -75,6 +75,10 @@ const mealEntrySlice = createSlice({
             state.loading = false;
             state.error = action.payload;
         },
+    clearFoods: (state) => {
+        state.mealEntry = null;
+        state.loading = false;
+    }
     },
 });
 
@@ -93,6 +97,7 @@ export const {
     loadAllFood,
     loadAllFoodSuccess,
     loadAllFoodFailure,
+    clearFoods
 } = mealEntrySlice.actions;
 
 export const selectCurrentDate = (state: RootState) =>

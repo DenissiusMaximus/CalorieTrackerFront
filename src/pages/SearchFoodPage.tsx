@@ -1,91 +1,189 @@
 import {useNavigate} from "react-router";
-import Header from "../components/header.tsx";
-import PageTransition from "../components/PageTransition";
-import Input from "../components/input.tsx";
-import FoodPlus from "../assets/food_plus.svg?react";
-import Search from "../assets/search.svg?react";
-import Button from "../components/Button";
-import {MealCard} from "../components/MealCard";
-import SearchResults from "../components/SearchResults";
-import Plus from "../assets/plus.svg?react";
-import useModal from "../hooks/modal.tsx";
-import {ModalId} from "../utils/types.ts";
-import {baseFoodSchema} from "../utils/foodValidation.ts";
-import {
-    clearFoods,
-    searchFoodRequest,
-} from "../redux/slices/food.ts";
-import {
-    loadAllFood,
-} from "../redux/slices/meal-entry.ts";
-import {useAppDispatch} from "../hooks/redux.tsx";
+import {useEffect, useState} from "react";
+import {useSelector} from "react-redux";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
-import {useSelector} from "react-redux";
-import type {RootState} from "../redux/store.ts";
-import NotFound from "../components/NotFound.tsx";
-import SearchIllustration from "../../src/assets/search_Illustration.svg?react";
-import {setSelectedMealTypeId} from "../redux/slices/meal-entry.ts";
-import {useEffect, useState} from "react";
+
+import Header from "../components/header";
+import PageTransition from "../components/PageTransition";
+import Input from "../components/input";
+import Button from "../components/Button";
+import {MealCard} from "../components/MealCard";
+import SearchResults from "../components/SearchResults";
+import NotFound from "../components/NotFound";
+
+import FoodPlus from "../assets/food_plus.svg?react";
+import SearchIcon from "../assets/search.svg?react";
+import Plus from "../assets/plus.svg?react";
+import SearchIllustration from "../assets/search_Illustration.svg?react";
+
+import useModal from "../hooks/modal";
+import {ModalId} from "../utils/types";
+import {baseFoodSchema} from "../utils/foodValidation";
+
+import {clearSearchFoods, searchFoodRequest} from "../redux/slices/food";
+import {loadAllFood, clearFoods, setSelectedMealTypeId} from "../redux/slices/meal-entry";
+import {useAppDispatch} from "../hooks/redux";
+import type {RootState} from "../redux/store";
 
 type BaseFoodFormData = z.infer<typeof baseFoodSchema>;
-
+type FoodWithNutrition = {
+    foodItem: {
+        id: number;
+        name: string;
+    };
+    calorie?: {
+        calorieAmount: number;
+    };
+    nutrient?: {
+        protein: number;
+        carbohydrates: number;
+        fat: number;
+    };
+    nutritions?: {
+        calorieAmount: number;
+        protein: number;
+        carbohydrates: number;
+        fat: number;
+    };
+};
 const SearchFoodPage = () => {
     const navigate = useNavigate();
-    const {openModal} = useModal();
     const dispatch = useAppDispatch();
+    const {openModal} = useModal();
 
-    useEffect(() => {
-        dispatch(loadAllFood());
-    }, [dispatch]);
-    const [notFoundText, setNotFoundText] = useState(
-        "Your don`t have your own foods"
-    );
-    const [foundText, setFoundText] = useState("Your own foods");
 
-    const handleChange = () => {
-        setNotFoundText("");
-        setFoundText("Results found");
-    };
-    const handleClearFoods = () => {
-        dispatch(clearFoods());
-        handleChange();
-    };
+    const foodsMap = useSelector((state: RootState) => state.food.foods);
+    const searchAttempted = useSelector((state: RootState) => state.food.searchAttempted);
+    const mealEntries = useSelector((state: RootState) => state.mealEntry.mealEntry?.mealEntries || []);
+
+
+    const foods = Array.isArray(foodsMap[0]) ? foodsMap.flat() : foodsMap;
+
+
+    const [texts, setTexts] = useState({
+        notFound: "You don’t have your own foods",
+        found: "Your own foods",
+    });
+
+
     const {
         handleSubmit,
-        formState: {errors},
         register,
+        formState: {errors},
     } = useForm<BaseFoodFormData>({
         resolver: zodResolver(baseFoodSchema),
     });
 
-    const foodMap = useSelector((state: RootState) => state.food.foods);
-    const searchAttempted = useSelector(
-        (state: RootState) => state.food.searchAttempted
-    );
-    const food = Array.isArray(foodMap[0]) ? foodMap.flat() : foodMap;
 
-    const handleBackButton = () => {
+    useEffect(() => {
+        dispatch(loadAllFood());
+        dispatch(clearSearchFoods());
+    }, [dispatch]);
+
+    const handleBack = () => {
         dispatch(setSelectedMealTypeId(null));
         navigate("/");
     };
 
-    const mealEntry = useSelector(
-        (state: RootState) => state.mealEntry
-    );
-    const mealElems = mealEntry.mealEntry?.mealEntries;
-    const mealEntryLength = mealElems?.length;
+    const handleSearch = (data: BaseFoodFormData) => {
+        dispatch(searchFoodRequest(data.name));
+        setTexts((prev) => ({...prev, found: "Results found"}));
+    };
+
+    const handleClear = (e:React.ChangeEvent<HTMLInputElement>) => {
+        dispatch(clearFoods());
+        dispatch(clearSearchFoods());
+        setTexts((prev) => ({...prev, notFound: "", found: "Results found"}));
+        if(e.target.value.length === 0){
+            dispatch(loadAllFood());
+        }
+    };
+
+    const handleAddCustom = () => navigate("../add");
+
+    const handleAddFoodModal = () => openModal(ModalId.AddFood);
+
+
+    const renderFoodCards = (list: FoodWithNutrition[] = []) => {
+        if (!list?.length) return null;
+        return list.map((food) => {
+            const f = food.foodItem || food;
+            if (!f) return null;
+
+            const calorie = food.calorie?.calorieAmount ?? food.nutritions?.calorieAmount ?? 0;
+            const protein = food.nutrient?.protein ?? food.nutritions?.protein ?? 0;
+            const carbs = food.nutrient?.carbohydrates ?? food.nutritions?.carbohydrates ?? 0;
+            const fat = food.nutrient?.fat ?? food.nutritions?.fat ?? 0;
+
+            return (
+                <MealCard
+                    key={f.id}
+                    name={f.name}
+                    calories={`${calorie} cal`}
+                    protein={`${protein} g`}
+                    carbs={`${carbs} g`}
+                    fats={`${fat} g`}
+                    time="100g"
+                    ActionButtonIcon={Plus}
+                    onActionButtonClick={handleAddFoodModal}
+                />
+            );
+        });
+    };
+
+    const renderSearchResults = () => {
+        if (!searchAttempted) return null;
+
+        if (foods.length === 0) {
+            return (
+                <NotFound
+                    title="Food not found"
+                    description="Try searching with different keywords"
+                    illustration={<SearchIllustration/>}
+                />
+            );
+        }
+
+        return (
+            <>
+                <SearchResults title={texts.found} count={foods.length}/>
+                <div className="w-full flex flex-col gap-3">{renderFoodCards(foods as FoodWithNutrition[])}</div>
+            </>
+        );
+    };
+
+    const renderMealEntries = () => {
+        if (searchAttempted || !mealEntries.length) return null;
+        return mealEntries.map((entry, index) => (
+            <div>
+                <SearchResults title={texts.found} count={entry.foodItems.length}/>
+                <div key={index} className="w-full flex flex-col gap-3">
+                    {renderFoodCards(entry.foodItems)}
+                </div>
+            </div>
+        ));
+    };
+
+    const renderEmpty = () => {
+        if (searchAttempted || mealEntries.length > 0) return null;
+        return (
+            <NotFound
+                title={texts.notFound}
+                description="Use the search to find foods"
+                illustration={<SearchIllustration/>}
+            />
+        );
+    };
+
+
     return (
         <PageTransition direction="left">
             <div className="w-[90%] h-full max-w-md mx-auto py-5">
-                <Header title="Search food" backButton onBack={handleBackButton}/>
-                <form
-                    className="mt-5 space-y-[15px] mb-5"
-                    onSubmit={handleSubmit((data: BaseFoodFormData) =>
-                        dispatch(searchFoodRequest(data.name))
-                    )}
-                >
+                <Header title="Search food" backButton onBack={handleBack}/>
+
+                <form className="mt-5 space-y-[15px] mb-5" onSubmit={handleSubmit(handleSearch)}>
                     <div className="flex items-center gap-3 w-full">
                         <Input
                             icon={<FoodPlus className="text-gray-500"/>}
@@ -93,74 +191,24 @@ const SearchFoodPage = () => {
                             {...register("name")}
                             className="w-full"
                             error={errors.name?.message}
-                            onChange={handleClearFoods}
+                            onChange={handleClear}
                         />
                         <button
                             type="submit"
                             className="w-11 h-11 flex items-center justify-center bg-brand-50 rounded-full shrink-0"
                         >
-                            <Search className="w-6 h-6 text-white"/>
+                            <SearchIcon className="w-6 h-6 text-white"/>
                         </button>
                     </div>
                 </form>
-                <Button onClick={() => navigate("../add")}>Add a custom food</Button>
-                <div className="mt-[15px] overflow-y-scroll h-[calc(95vh-200px)] scrollbar-hide scroll-smooth ">
-                    {searchAttempted ? (
-                        <div className="space-y-4">
-                            {food.length > 0 ? (
-                                <div>
-                                    <SearchResults title={foundText} count={food.length}/>
-                                    <div className="w-full flex flex-col gap-3">
-                                        {food?.map((food) => {
-                                            if (!food.foodItem) {
-                                                return null;
-                                            }
-                                            return (
-                                                <MealCard
-                                                    key={food.foodItem.id}
-                                                    name={food.foodItem.name}
-                                                    calories={food.calorie?.calorieAmount + " cal"}
-                                                    protein={food.nutrient?.protein + "g"}
-                                                    carbs={food.nutrient?.carbohydrates + "g"}
-                                                    fats={food.nutrient?.fat + "g"}
-                                                    time="100g"
-                                                    ActionButtonIcon={Plus}
-                                                    onActionButtonClick={() => openModal(ModalId.AddFood)}
-                                                />
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-                            ) : <NotFound
-                                title="Food not found"
-                                description="Try searching with different keywords"
-                                illustration={<SearchIllustration/>}
-                            />}
-                        </div>
-                    ) : mealEntryLength !== undefined && mealElems != undefined && mealEntryLength > 0 ? (
-                            mealElems.map((elem) => {
-                                return (<div className="w-full flex flex-col gap-3">{elem.foodItems.map((el)=>{return(
-                                    <MealCard
-                                        key={el.foodItem.id}
-                                        name={el.foodItem.name}
-                                        calories={el.nutritions?.calorieAmount + " cal"}
-                                        protein={el.nutritions?.protein + "g"}
-                                        carbs={el.nutritions?.carbohydrates + "g"}
-                                        fats={el.nutritions?.fat + "g"}
-                                        time="100g"
-                                        ActionButtonIcon={Plus}
-                                        onActionButtonClick={() => openModal(ModalId.AddFood)}
-                                    />
-                                )})}</div>);
-                                }
-                            )
-                        ) :
-                        <NotFound
-                            title={notFoundText}
-                            description="Use the search  to find foods"
-                            illustration={<SearchIllustration/>}
-                        />
-                    }
+
+                <Button onClick={handleAddCustom}>Add a custom food</Button>
+
+                <div
+                    className="mt-[15px] overflow-y-scroll h-[calc(95vh-200px)] scrollbar-hide scroll-smooth space-y-4">
+                    {renderSearchResults()}
+                    {renderMealEntries()}
+                    {renderEmpty()}
                 </div>
             </div>
         </PageTransition>

@@ -52,7 +52,7 @@ const foodSlice = createSlice({
             state.loading = false;
             state.error = action.payload;
         },
-        clearFoods: (state) => {
+        clearSearchFoods: (state) => {
             state.foods = [];
             state.success = false;
             state.loading = false;
@@ -64,7 +64,7 @@ const foodSlice = createSlice({
 export const {
     createFoodRequest, createFoodSuccess, createFoodFailure,
     searchFoodRequest, searchFoodSuccess, searchFoodFailure,
-    clearFoods
+    clearSearchFoods
 } = foodSlice.actions;
 export type FoodAction = ReturnType<
     (typeof foodSlice.actions)[keyof typeof foodSlice.actions]

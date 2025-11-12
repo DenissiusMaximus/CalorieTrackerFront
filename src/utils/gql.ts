@@ -126,26 +126,6 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
-/*export  const  GET_BY_USER_FOOD_QUERY = `
-    query SearchAllFoodItemFull {
-        foodItemFull{
-            searchAllFoodItemFull {
-                foodItem {
-                    id,
-                    name
-                }
-                calorie {
-                    calorieAmount
-                }
-                nutrient {
-                    fat
-                    protein
-                    carbohydrates
-                }
-            }
-        }
-    }
-`;*/
 export const GET_MEAL_ENTRY_BY_USER_QUERY = `
 query GetMealEntryByUserId{
   mealEntry{
