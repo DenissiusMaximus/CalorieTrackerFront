@@ -127,7 +127,7 @@ const AddFoodPage = () => {
                                         return (
                                             <div key={index} className={isVisible ? "block" : "hidden"}>
                                                 <Input
-                                                    type="number"
+                                                    type="text"
                                                     icon={input.icon}
                                                     key={index}
                                                     label={input.label}
