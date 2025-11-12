@@ -126,7 +126,7 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
-export  const  GET_BY_USER_FOOD_QUERY = `
+export const GET_BY_USER_FOOD_QUERY = `
     query SearchAllFoodItemFull {
         foodItemFull{
             searchAllFoodItemFull {
@@ -269,4 +269,21 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
             deleteFoodEntry(id: $id)
         }
     }
+`;
+
+export const ADD_RECIPE_MUTATION = `
+    mutation AddRecipe($recipe: AddRecipeInput!){
+    recipe {
+        addRecipe(recipe: $recipe) {
+            id,
+            name,
+            description,
+            ingredients {
+                id
+                recipeId,
+                weightGrams,
+            }
+        }
+    }
+}
 `;

@@ -5,32 +5,69 @@ import Input from "./input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionBlock from "./NutritionBlock";
 import Plus from "../assets/plus.svg?react";
-import { MealCard, type MealCardProps } from "./MealCard";
+import CookIllustration from "../assets/cook_illustration.svg?react";
+import Trash from "../assets/trash.svg?react";
+import { MealCard } from "./MealCard";
 import Button from "./Button";
-
-type NutritionItem = {
-  background: string;
-  nutrientAmount: number;
-  nutrientName: string;
-};
+import { useEffect, useState } from "react";
+import { SearchFoodModal } from "./SearchFoodModal.tsx";
+import useModal from "../hooks/modal.tsx";
+import type { FoodFormData } from "../utils/foodTypes.ts";
+import { ModalId } from "../utils/types.ts";
+import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
+import {
+  addRecipe,
+  removeIngredient,
+  selectIngredients,
+} from "../redux/slices/recipe.ts";
+import { getNutrientsByIngredients } from "../utils/func.ts";
+import NotFound from "./NotFound.tsx";
+import { useForm } from "react-hook-form";
+import { type RecipeFormData, recipeSchema } from "../utils/validations.ts";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 interface RecipeProps {
   headerTitle: string;
-  nutritionData: NutritionItem[];
-  meals: MealCardProps[];
-  buttonText: string;
+  type: "create" | "edit";
 }
 
-const CustomRecipe = ({
-  headerTitle,
-  nutritionData,
-  meals,
-  buttonText,
-}: RecipeProps) => {
+const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { openModal } = useModal<FoodFormData>();
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+  } = useForm<RecipeFormData>({
+    resolver: zodResolver(recipeSchema),
+  });
+  const ingredients = useAppSelector(selectIngredients);
+
+  useEffect(() => {
+    setValue("ingredients", ingredients);
+  }, [ingredients]);
+
+  const handleFoodClick = (food: FoodFormData) => {
+    openModal(ModalId.AddIngredient, food);
+  };
+
+  const onSubmit = (data: RecipeFormData) => {
+    if (type === "create") {
+      dispatch(addRecipe(data));
+    }
+  };
+
+  const recipeNutrients = getNutrientsByIngredients(ingredients);
+
   return (
     <PageTransition direction="left">
-      <div className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col">
+      <form
+        className="w-[90%] h-full max-w-md mx-auto py-5 flex flex-col"
+        onSubmit={handleSubmit(onSubmit)}
+      >
         <Header
           title={headerTitle}
           backButton
@@ -38,43 +75,79 @@ const CustomRecipe = ({
         />
         <Input
           icon={<FoodPlus className="text-gray-500" />}
-          label="Recipe Name"
-          name="name"
-          className="mb-6"
+          {...register("name")}
+          label="Recipe name"
+          error={errors.name?.message}
         />
-        <div className="flex justify-between mb-6">
-          {nutritionData.map(({ background, nutrientAmount, nutrientName }) => (
-            <NutritionBlock
-              key={nutrientName + nutrientAmount}
-              background={background}
-              nutrientAmount={nutrientAmount}
-              nutrientName={nutrientName}
-            />
-          ))}
+        <div className="flex justify-between mb-6 mt-4">
+          <NutritionBlock
+            background="bg-fire"
+            nutrientName="Calories"
+            nutrientAmount={recipeNutrients.calorieAmount}
+          />
+          <NutritionBlock
+            background="bg-protein"
+            nutrientName="Protein"
+            nutrientAmount={recipeNutrients.protein}
+          />
+          <NutritionBlock
+            background="bg-carbs"
+            nutrientName="Carbs"
+            nutrientAmount={recipeNutrients.carbohydrates}
+          />
+          <NutritionBlock
+            background="bg-fats"
+            nutrientName="Fats"
+            nutrientAmount={recipeNutrients.fat}
+          />
         </div>
         <div className="flex justify-between">
           <span className={`text-xl text-[#353439]`}>Recipe Ingredients</span>
-          <button className="top-1/2 left-0 w-[38px] h-[38px] flex items-center justify-center mb-2 rounded-md border-1 border-gray-300">
+          <button
+            type="button"
+            className="top-1/2 left-0 w-[38px] h-[38px] flex items-center justify-center mb-2 rounded-md border-1 border-gray-300"
+            onClick={() => setIsSearchModalOpen(true)}
+          >
             <Plus className="w-[20px] h-[20px] text-[#525252]" />
           </button>
         </div>
         <div className="w-full flex flex-col gap-3 h-full">
-          {meals.map((meal) => (
-            <MealCard
-              key={meal.name}
-              name={meal.name}
-              calories={meal.calories}
-              carbs={meal.carbs}
-              fats={meal.fats}
-              protein={meal.protein}
-              time={meal.time}
-              image={meal.image}
-              ActionButonIcon={meal.ActionButonIcon}
-            />
-          ))}
+          {ingredients.map((ingredient) => {
+            const foodItem = ingredient.foodItem;
+
+            return (
+              <MealCard
+                key={ingredient.foodItemId}
+                name={foodItem.name}
+                calories={`${ingredient.nutrients.calorieAmount} cal`}
+                carbs={`${ingredient.nutrients.carbohydrates} g`}
+                fats={`${ingredient.nutrients.fat} g`}
+                protein={`${ingredient.nutrients.protein} g`}
+                time={`${ingredient.weightGrams} g`}
+                ActionButtonIcon={Trash}
+                onActionButtonClick={() =>
+                  dispatch(removeIngredient(ingredient.foodItemId))
+                }
+              />
+            );
+          })}
+          {ingredients.length === 0 && (
+            <div className="h-full flex items-center justify-center">
+              <NotFound
+                title="No ingredients added"
+                description="Add at least one ingredient to create a recipe"
+                illustration={<CookIllustration className="w-50 h-auto" />}
+              />
+            </div>
+          )}
         </div>
-        <Button>{buttonText}</Button>
-      </div>
+        <Button type="submit">{type === "create" ? "Create" : "Save"}</Button>
+      </form>
+      <SearchFoodModal
+        isOpen={isSearchModalOpen}
+        setIsOpen={setIsSearchModalOpen}
+        onFoodClick={handleFoodClick}
+      />
     </PageTransition>
   );
 };

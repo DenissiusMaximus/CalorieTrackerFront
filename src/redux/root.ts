@@ -4,6 +4,7 @@ import authReducer, { type AuthAction } from "./slices/auth.ts";
 import mealTypeReducer, { type MealTypeAction } from "./slices/meal-type.ts";
 import foodReducer, { type FoodAction } from "./slices/food";
 import mealEntryReducer, { type MealEntryAction } from "./slices/meal-entry";
+import recipeReducer, { type RecipeAction } from "./slices/recipe.ts";
 
 export default combineReducers({
   modal: modalReducer,
@@ -11,6 +12,7 @@ export default combineReducers({
   mealType: mealTypeReducer,
   food: foodReducer,
   mealEntry: mealEntryReducer,
+  recipe: recipeReducer,
 });
 
 export type RootAction =
@@ -18,4 +20,5 @@ export type RootAction =
   | MealTypeAction
   | ModalAction
   | FoodAction
-  | MealEntryAction;
+  | MealEntryAction
+  | RecipeAction;
