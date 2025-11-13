@@ -16,6 +16,7 @@ export enum ModalId {
     DeleteMealEntry,
     Calendar,
     DeleteAccount,
+    AddIngredient,
 }
 
 export enum DateRanges {
@@ -150,8 +151,8 @@ export interface Nutrients {
 export interface FoodItem {
     id: number;
     name: string;
-    createdAt: string;
-    externalId: string | null;
+    createdAt: string | Date;
+    externalId?: string | null;
 }
 
 export interface FoodEntry {
@@ -196,4 +197,41 @@ export interface GetAllMealEntryGraphQLResponse {
     mealEntry: {
         getByUserId: MealEntryFull;
     }
+}
+
+export interface Ingredient {
+  id: number;
+  recipeId: number;
+  weightGrams: number;
+  foodItem: FoodItem;
+  nutrients: Nutrients;
+}
+
+export interface Recipe {
+  id: number;
+  name: string;
+  description?: string;
+  ingredients: Ingredient[];
+}
+
+export interface IngredientInput {
+  foodItemId: number;
+  weightGrams: number;
+}
+
+export interface IngredientFoodInput extends IngredientInput {
+  foodItem: FoodItem;
+  nutrients: Nutrients;
+}
+
+export interface RecipeInput {
+  name: string;
+  description?: string;
+  ingredients: IngredientInput[];
+}
+
+export interface AddRecipeGraphQLResponse {
+  recipe: {
+    addRecipe: Recipe;
+  };
 }

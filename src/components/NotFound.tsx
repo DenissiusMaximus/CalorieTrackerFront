@@ -1,14 +1,23 @@
 import React from "react";
+import { cn } from "../utils/func";
 
 interface NotFoundProps {
   title: string;
   description?: string;
   illustration?: React.ReactNode | string;
+  className?: string;
 }
 
-const NotFound = ({ title, description, illustration }: NotFoundProps) => {
+const NotFound = ({
+  title,
+  description,
+  illustration,
+  className,
+}: NotFoundProps) => {
   return (
-    <div className="w-full flex flex-col gap-[10px] items-center">
+    <div
+      className={cn("w-full flex flex-col gap-[10px] items-center", className)}
+    >
       {illustration && typeof illustration === "string" && (
         <img
           src={illustration}

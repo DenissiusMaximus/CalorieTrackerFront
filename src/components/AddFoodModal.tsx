@@ -13,12 +13,19 @@ import {
 } from "../utils/validations.ts";
 import { addMealEntry, selectMealTypeId } from "../redux/slices/meal-entry.ts";
 import { useEffect, useState } from "react";
+import { addIngredient } from "../redux/slices/recipe.ts";
 import useDate from "../hooks/date.tsx";
 import SelectSearch from "./SelectSearch.tsx";
 import { selectMealTypes } from "../redux/slices/meal-type.ts";
 import useModal from "../hooks/modal.tsx";
 
-const AddFoodModal = () => {
+import useModal from "../hooks/modal.tsx";
+
+interface AddFoodModalProps {
+  type?: "mealEntry" | "ingredient";
+}
+
+const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
   const { data } = useModal<FoodFormData>();
   const mealTypeId = useAppSelector(selectMealTypeId);
   const [modalData, setModalData] = useState<FoodFormData | undefined>(
@@ -41,6 +48,7 @@ const AddFoodModal = () => {
     defaultValues: {
       weightGrams: 100,
       consumedAt: new Date(currentDate).toISOString(),
+      mealTypeId: type === "ingredient" ? 0 : undefined,
     },
   });
 
@@ -62,7 +70,26 @@ const AddFoodModal = () => {
   const weightGrams = watch("weightGrams");
 
   const onSubmit = (data: MealEntryFormData) => {
-    dispatch(addMealEntry(data));
+    if (type === "mealEntry") {
+      dispatch(addMealEntry(data));
+    } else {
+      if (!modalData) return;
+      dispatch(
+        addIngredient({
+          foodItemId: data.foodItemId,
+          weightGrams: data.weightGrams,
+          foodItem: modalData.foodItem,
+          nutrients: {
+            ...(modalData.nutrient || {
+              protein: 0,
+              carbohydrates: 0,
+              fat: 0,
+            }),
+            calorieAmount: modalData.calorie?.calorieAmount || 0,
+          },
+        })
+      );
+    }
   };
 
   const mealTypesOptions = mealTypes.map((mealType) => ({
