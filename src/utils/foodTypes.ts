@@ -1,8 +1,7 @@
+import type { FoodItem } from "./types";
+
 export type FoodWithNutrition = {
-  foodItem: {
-    id: number;
-    name: string;
-  };
+  foodItem: FoodItem;
   calorie?: {
     calorieAmount: number;
   };

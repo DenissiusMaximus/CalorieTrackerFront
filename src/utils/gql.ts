@@ -350,3 +350,20 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
         }
     }
 `;
+
+export const ADD_RECIPE_MUTATION = `
+    mutation AddRecipe($recipe: AddRecipeInput!){
+    recipe {
+        addRecipe(recipe: $recipe) {
+            id,
+            name,
+            description,
+            ingredients {
+                id
+                recipeId,
+                weightGrams,
+            }
+        }
+    }
+}
+`;
