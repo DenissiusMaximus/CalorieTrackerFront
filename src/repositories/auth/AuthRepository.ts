@@ -5,7 +5,7 @@ import {
   REFRESH_TOKEN_MUTATION,
   LOGIN_EXISTS_QUERY,
   GET_USER_INFO_QUERY,
-  LOGOUT_MUTATION,
+  LOGOUT_MUTATION, ADD_CALORIE_LIMIT_MUTATION,
 } from "../../utils/gql";
 import type {
   LoginGraphQLResponse,
@@ -15,7 +15,7 @@ import type {
   RegisterInput,
   LoginExistsGraphQLResponse,
   UserInfoGraphQLResponse,
-  LogoutInput,
+  LogoutInput, AddCalorieLimitGraphQLResponse,
 } from "../../utils/types";
 import type { IAuthRepository } from "./IAuthRepository";
 
@@ -49,6 +49,11 @@ export class AuthRepository implements IAuthRepository {
 
   async logout(input: LogoutInput): Promise<void> {
     await axiosGraph<void>(LOGOUT_MUTATION, input);
+  }
+
+  async addCalories(limit: number): Promise<AddCalorieLimitGraphQLResponse> {
+    const res = await axiosGraph<AddCalorieLimitGraphQLResponse>(ADD_CALORIE_LIMIT_MUTATION, {limit});
+    return res;
   }
 }
 

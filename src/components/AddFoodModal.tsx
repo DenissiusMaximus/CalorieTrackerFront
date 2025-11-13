@@ -5,7 +5,7 @@ import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import type { FoodFormData } from "../utils/foodTypes.ts";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   mealEntrySchema,
@@ -14,6 +14,11 @@ import {
 import { addMealEntry, selectMealTypeId } from "../redux/slices/meal-entry.ts";
 import { useEffect, useState } from "react";
 import { addIngredient } from "../redux/slices/recipe.ts";
+import useDate from "../hooks/date.tsx";
+import SelectSearch from "./SelectSearch.tsx";
+import { selectMealTypes } from "../redux/slices/meal-type.ts";
+import useModal from "../hooks/modal.tsx";
+
 import useModal from "../hooks/modal.tsx";
 
 interface AddFoodModalProps {
@@ -26,6 +31,8 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
   const [modalData, setModalData] = useState<FoodFormData | undefined>(
     undefined
   );
+  const { currentDate } = useDate();
+  const mealTypes = useAppSelector(selectMealTypes);
 
   const dispatch = useAppDispatch();
 
@@ -34,12 +41,13 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
     handleSubmit,
     setValue,
     watch,
+    control,
     formState: { errors },
   } = useForm<MealEntryFormData>({
     resolver: zodResolver(mealEntrySchema),
     defaultValues: {
       weightGrams: 100,
-      consumedAt: new Date().toISOString(),
+      consumedAt: new Date(currentDate).toISOString(),
       mealTypeId: type === "ingredient" ? 0 : undefined,
     },
   });
@@ -84,6 +92,11 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
     }
   };
 
+  const mealTypesOptions = mealTypes.map((mealType) => ({
+    label: mealType.name,
+    value: mealType.id,
+  }));
+
   return (
     <ModalWindow title={modalData?.foodItem.name || "Add Food"}>
       <div className="w-full space-y-[30px]">
@@ -114,6 +127,20 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
             {...register("weightGrams", { valueAsNumber: true })}
             error={errors.weightGrams?.message}
           />
+          {!mealTypeId && (
+            <Controller
+              name="mealTypeId"
+              control={control}
+              render={({ field }) => (
+                <SelectSearch
+                  {...field}
+                  options={mealTypesOptions}
+                  placeholder="Select meal type"
+                  error={errors.mealTypeId?.message}
+                />
+              )}
+            />
+          )}
           <Button>Add</Button>
         </form>
       </div>

@@ -3,16 +3,10 @@ import { switchMap, from, map, of, catchError, debounceTime } from "rxjs";
 import type { AppEpic } from "../redux/store";
 import FoodRepository from "../repositories/food/FoodRepository.ts";
 import {
-  createFoodRequest,
-  createFoodSuccess,
-  createFoodFailure,
-  searchFoodRequest,
-  searchFoodSuccess,
-  searchFoodFailure,
-  loadAllFood,
-  loadAllFoodSuccess,
-  loadAllFoodFailure,
-  searchFood,
+    createFoodRequest,
+    createFoodSuccess,
+    createFoodFailure, searchFoodRequest, searchFoodSuccess, searchFoodFailure,
+    searchFood,
 } from "../redux/slices/food";
 
 export const createFoodEpic: AppEpic = (action$) =>
@@ -27,31 +21,15 @@ export const createFoodEpic: AppEpic = (action$) =>
   );
 
 export const searchFoodEpic: AppEpic = (action$) =>
-  action$.pipe(
-    ofType(searchFoodRequest.type),
-    switchMap((action) =>
-      from(FoodRepository.searchFood({ name: action.payload })).pipe(
-        map((data) =>
-          searchFoodSuccess(data.foodItemFull.searchFoodItemFullByName)
-        ),
-        catchError((err) => of(searchFoodFailure(err.message)))
-      )
-    )
-  );
-
-export const loadFoodEpic: AppEpic = (action$) =>
-  action$.pipe(
-    ofType(loadAllFood.type),
-    switchMap(() =>
-      from(FoodRepository.getAllFood()).pipe(
-        map((data) =>
-          loadAllFoodSuccess(data.foodItemFull.searchAllFoodItemFull)
-        ),
-        catchError((err) => of(loadAllFoodFailure(err.message)))
-      )
-    )
-  );
-
+    action$.pipe(
+        ofType(searchFoodRequest.type),
+        switchMap((action) =>
+            from(FoodRepository.searchFood({ name: action.payload })
+                ).pipe(
+                map((data) => searchFoodSuccess(data.foodItemFull.searchFoodItemFullByName)),
+                catchError((err) => of(searchFoodFailure(err.message)))
+            ))
+    );
 export const searchFoodDebounceEpic: AppEpic = (action$) =>
   action$.pipe(
     ofType(searchFood.type),
@@ -65,5 +43,3 @@ export const searchFoodDebounceEpic: AppEpic = (action$) =>
       )
     )
   );
-
-export default combineEpics(searchFoodDebounceEpic);

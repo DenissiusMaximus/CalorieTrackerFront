@@ -1,10 +1,13 @@
 import {axiosGraph} from "../../utils/axios";
 import type {
     FoodFormDataInput,
-    CreateFoodGraphQLResponse, SearchFoodGraphQLResponse, SearchAllFoodGraphQLResponse,
+    CreateFoodGraphQLResponse, SearchFoodGraphQLResponse,
 } from "../../utils/foodTypes";
 import type {IFoodRepository} from "./IFoodRepository";
-import {CREATE_FOOD_MUTATION, GET_BY_USER_FOOD_QUERY, SEARCH_FOOD_BY_NAME_QUERY} from "../../utils/gql";
+import {
+    CREATE_FOOD_MUTATION,
+    SEARCH_FOOD_BY_NAME_QUERY
+} from "../../utils/gql";
 
 export class FoodRepository implements IFoodRepository {
     async createFood(foodFormData: FoodFormDataInput): Promise<CreateFoodGraphQLResponse> {
@@ -18,12 +21,6 @@ export class FoodRepository implements IFoodRepository {
         return await axiosGraph<SearchFoodGraphQLResponse>(
             SEARCH_FOOD_BY_NAME_QUERY,
             searchFormDate,
-        );
-    }
-
-    async getAllFood(): Promise<SearchAllFoodGraphQLResponse> {
-        return await axiosGraph<SearchAllFoodGraphQLResponse>(
-            GET_BY_USER_FOOD_QUERY
         );
     }
 }
