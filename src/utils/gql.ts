@@ -36,7 +36,7 @@ export const GET_USER_INFO_QUERY = `
             id
             login
           }
-          calorieLimits{
+          lastCalorieLimit{
             id
             calorie
             createdAt
@@ -59,6 +59,18 @@ export const LOGIN_EXISTS_QUERY = `
         user {
             loginExists(login: $login)
         }
+    }
+`;
+
+export const ADD_CALORIE_LIMIT_MUTATION = `
+    mutation addCalorieLimit($limit: Decimal!){
+      calorieLimit{
+        add(limit: $limit){
+          id
+          calorie
+          createdAt
+        }
+      }
     }
 `;
 
@@ -126,47 +138,115 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
-export  const  GET_BY_USER_FOOD_QUERY = `
-    query SearchAllFoodItemFull {
-        foodItemFull{
-            searchAllFoodItemFull {
-                foodItem {
-                    id,
-                    name
-                }
-                calorie {
-                    calorieAmount
-                }
-                nutrient {
-                    fat
-                    protein
-                    carbohydrates
-                }
-            }
+export const GET_MEAL_ENTRY_BY_USER_QUERY = `
+query GetMealEntryByUserId{
+  mealEntry{
+    getByUserId{
+      nutritions{
+        fat,
+        protein,
+        carbohydrates,
+        calorieAmount,
+      }
+      mealEntries{
+        mealType{
+          id,
+          name
         }
+          nutritions{
+             fat,
+            protein,
+            carbohydrates,
+            calorieAmount,
+          }
+        foodItems{
+         nutritions{
+             fat,
+            protein,
+            carbohydrates,
+            calorieAmount,
+          }
+          foodEntryId
+          foodItem{
+            id,
+            name,
+            createdAt,
+            externalId,
+          }
+        }
+        consumedAt
+      }
     }
+  }
+}
 `;
+/*export const GET_MEAL_ENTRY_BY_USER_QUERY = `
+query GetMealEntryByUserId{
+  mealEntry{
+    getByUserId{
+      nutritions{
+        fat,
+        protein,
+        carbohydrates,
+        calorieAmount,
+      }
+      mealEntries{
+        mealType{
+          id,
+          name
+        }
+        foodItems{
+          foodItem{
+            id,
+            name,
+            createdAt,
+            externalId,
+          }
+          nutritions{
+            calorieAmount,
+            fat,
+            protein,
+            carbohydrates,
+          }
+        }
+      }
+    }
+  }
+}
+`;*/
 
 /*
 * {
   "data": {
-    "foodItemFull": {
-      "searchAllFoodItemFull": [
-        {
-          "foodItem": {
-            "id": 1,
-            "name": "test"
-          },
-          "calorie": {
-            "calorieAmount": 234
-          },
-          "nutrient": null
+    "mealEntry": {
+      "getByUserId": {
+        "nutritions": {
+          "calorieAmount": 108,
+          "protein": 15,
+          "fat": 10,
+          "carbohydrates": 20
         },
-        {
-          "foodItem": {
-            "id": 2,
-            "name": "test test"
-          },
+        "mealEntries": [
+          {
+            "mealType": {
+              "id": 1,
+              "name": "Dinner"
+            },
+            "foodItems": [
+              {
+                "foodItem": {
+                  "id": 1,
+                  "name": "Egg",
+                  "createdAt": "2025-11-11T20:07:18.16",
+                  "externalId": null
+                },
+                "nutritions": {
+                  "calorieAmount": 54,
+                  "fat": 0,
+                  "protein": 0,
+                  "carbohydrates": 0
+                }
+              },
 * */
 
 export const ADD_MEAL_TYPE_MUTATION = `

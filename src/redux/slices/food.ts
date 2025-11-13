@@ -25,6 +25,7 @@ const foodSlice = createSlice({
         createFoodRequest: (state, _action: PayloadAction<FoodFormDataInput>) => {
             state.loading = true;
             state.error = null;
+            state.success = false;
         },
         createFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
             state.loading = false;
@@ -34,11 +35,13 @@ const foodSlice = createSlice({
         createFoodFailure: (state, action: PayloadAction<string>) => {
             state.loading = false;
             state.error = action.payload;
+            state.success = false;
         },
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         searchFoodRequest: (state, _action: PayloadAction<string>) => {
             state.loading = true;
             state.error = null;
+            state.success = false;
         },
         searchFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
             state.loading = false;
@@ -51,36 +54,24 @@ const foodSlice = createSlice({
         searchFoodFailure: (state, action: PayloadAction<string>) => {
             state.loading = false;
             state.error = action.payload;
+            state.success = false;
         },
-        clearFoods: (state) => {
+        clearSearchFoods: (state) => {
             state.foods = [];
             state.success = false;
             state.loading = false;
             state.searchAttempted = false;
         },
-        loadAllFood: (state) => {
-            state.loading = true;
-            state.error = null;
-        },
-        loadAllFoodSuccess: (state, action: PayloadAction<FoodFormData>) => {
-            state.loading = false;
-            state.success = true;
-            state.searchAttempted = true;
-            if (action.payload != null && Array.isArray(action.payload)) {
-                state.foods = action.payload;
-            }
-        },
-        loadAllFoodFailure: (state, action: PayloadAction<string>) => {
-            state.loading = false;
-            state.error = action.payload;
-        },
+        clearSuccess: (state) => {
+            state.success = false;
+        }
     },
 });
 
 export const {
     createFoodRequest, createFoodSuccess, createFoodFailure,
     searchFoodRequest, searchFoodSuccess, searchFoodFailure,
-    clearFoods, loadAllFoodSuccess, loadAllFoodFailure, loadAllFood
+    clearSearchFoods, clearSuccess
 } = foodSlice.actions;
 export type FoodAction = ReturnType<
     (typeof foodSlice.actions)[keyof typeof foodSlice.actions]

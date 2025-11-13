@@ -66,13 +66,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <div
           onClick={handleContainerClick}
           className={cn(
-            "relative flex items-center px-3 gap-3 rounded-[10px] h-14 transition-all duration-200 cursor-text border-2",
-            error
-              ? "border-red-500"
-              : isFocused
-              ? "border-brand-50"
-              : "shadow-brand-50 border-white",
-            className
+              "relative flex items-center px-3 gap-3 rounded-[10px] h-14 transition-all duration-200 cursor-text border-2",
+              error
+                  ? "border-red-500"
+                  : isFocused || value
+                      ? "border-brand-50"
+                      : "shadow-brand-50 border-white",
+              className
           )}
         >
           {icon && typeof icon == "string" && (

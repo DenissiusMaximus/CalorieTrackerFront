@@ -5,8 +5,7 @@ import FoodRepository from "../repositories/food/FoodRepository.ts";
 import {
     createFoodRequest,
     createFoodSuccess,
-    createFoodFailure, searchFoodRequest, searchFoodSuccess, searchFoodFailure, loadAllFood, loadAllFoodSuccess,
-    loadAllFoodFailure,
+    createFoodFailure, searchFoodRequest, searchFoodSuccess, searchFoodFailure
 } from "../redux/slices/food";
 
 export const createFoodEpic: AppEpic = (action$) =>
@@ -28,16 +27,5 @@ export const searchFoodEpic: AppEpic = (action$) =>
                 ).pipe(
                 map((data) => searchFoodSuccess(data.foodItemFull.searchFoodItemFullByName)),
                 catchError((err) => of(searchFoodFailure(err.message)))
-            ))
-    );
-
-export const loadFoodEpic: AppEpic = (action$) =>
-    action$.pipe(
-        ofType(loadAllFood.type),
-        switchMap(() =>
-            from(FoodRepository.getAllFood()
-            ).pipe(
-                map((data) => loadAllFoodSuccess(data.foodItemFull.searchAllFoodItemFull)),
-                catchError((err) => of(loadAllFoodFailure(err.message)))
             ))
     );
