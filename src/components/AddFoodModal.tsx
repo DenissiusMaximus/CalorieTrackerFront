@@ -4,7 +4,7 @@ import { ModalWindow } from "./ModalWindow";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
-import type { FoodFormData } from "../utils/foodTypes.ts";
+import type { FoodWithNutrition } from "../utils/foodTypes.ts";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -19,9 +19,9 @@ import { selectMealTypes } from "../redux/slices/meal-type.ts";
 import useModal from "../hooks/modal.tsx";
 
 const AddFoodModal = () => {
-  const { data } = useModal<FoodFormData>();
+  const { data } = useModal<FoodWithNutrition>();
   const mealTypeId = useAppSelector(selectMealTypeId);
-  const [modalData, setModalData] = useState<FoodFormData | undefined>(
+  const [modalData, setModalData] = useState<FoodWithNutrition | undefined>(
     undefined
   );
   const { currentDate } = useDate();
