@@ -95,6 +95,8 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
     value: mealType.id,
   }));
 
+  console.log(modalData);
+
   return (
     <ModalWindow title={modalData?.foodItem.name || "Add Food"}>
       <div className="w-full space-y-[30px]">
@@ -125,7 +127,7 @@ const AddFoodModal = ({ type = "mealEntry" }: AddFoodModalProps) => {
             {...register("weightGrams", { valueAsNumber: true })}
             error={errors.weightGrams?.message}
           />
-          {!mealTypeId && (
+          {!mealTypeId && type !== "ingredient" && (
             <Controller
               name="mealTypeId"
               control={control}

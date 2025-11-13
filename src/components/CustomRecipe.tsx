@@ -83,22 +83,22 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
           <NutritionBlock
             background="bg-fire"
             nutrientName="Calories"
-            nutrientAmount={recipeNutrients.calorieAmount}
+            nutrientValue={`${Math.round(recipeNutrients.calorieAmount)}`}
           />
           <NutritionBlock
             background="bg-protein"
             nutrientName="Protein"
-            nutrientAmount={recipeNutrients.protein}
+            nutrientValue={`${recipeNutrients.protein.toFixed(1)} g`}
           />
           <NutritionBlock
             background="bg-carbs"
             nutrientName="Carbs"
-            nutrientAmount={recipeNutrients.carbohydrates}
+            nutrientValue={`${recipeNutrients.carbohydrates.toFixed(1)} g`}
           />
           <NutritionBlock
             background="bg-fats"
             nutrientName="Fats"
-            nutrientAmount={recipeNutrients.fat}
+            nutrientValue={`${recipeNutrients.fat.toFixed(1)} g`}
           />
         </div>
         <div className="flex justify-between">

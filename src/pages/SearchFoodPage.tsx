@@ -143,7 +143,7 @@ const SearchFoodPage = () => {
   const renderMealEntries = () => {
     if (searchAttempted || !mealEntries.length) return null;
     return mealEntries.map((entry, index) => (
-      <div>
+      <div key={`${entry.mealType.id}-${index}`}>
         <SearchResults title={texts.found} count={entry.foodItems.length} />
         <div key={index} className="w-full flex flex-col gap-3">
           {renderFoodCards(entry.foodItems)}

@@ -68,8 +68,8 @@ export const MealCard = ({
     <div className="w-full rounded-md border border-gray-300 h-[100px] select-none overflow-hidden relative">
       <motion.div
         layout
-        initial={{ x: 0 }}
-        animate={{ x: showAdditionalButtons ? -50 : 0 }}
+        initial={{ x: 0, y: 0 }}
+        animate={{ x: showAdditionalButtons ? -50 : 0, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         {...handlers}
         className={"flex flex-row items-start justify-between w-full h-full"}
