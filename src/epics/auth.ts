@@ -77,21 +77,22 @@ export const refreshTokenEpic: AppEpic = (action$) =>
     );
 
 export const registerEpic: AppEpic = (action$) =>
-    action$.pipe(
-        ofType(register.type),
-        switchMap((action) =>
-            from(AuthRepository.register(action.payload)).pipe(
-                map((data) => {
-                  secureLocalStorage.setItem(
-                      "_rt",
-                      data.user.registration.refreshToken
-                  );
-                  return registerFulfilled(data.user.registration);
-                }),
-                catchError((err) => of(registerRejected(err.message)))
-            )
-        )
-    );
+  action$.pipe(
+    ofType(register.type),
+    switchMap((action) =>
+      from(AuthRepository.register(action.payload)).pipe(
+        map((data) => {
+          localStorage.setItem("_at", data.user.registration.accessToken);
+          secureLocalStorage.setItem(
+            "_rt",
+            data.user.registration.refreshToken
+          );
+          return registerFulfilled(data.user.registration);
+        }),
+        catchError((err) => of(registerRejected(err.message)))
+      )
+    )
+  );
 
 export const logoutEpic: AppEpic = (action$) =>
     action$.pipe(
