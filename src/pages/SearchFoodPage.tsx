@@ -98,6 +98,7 @@ const SearchFoodPage = () => {
         setTexts((prev) => ({...prev, notFound: "", found: "Results found"}));
         if(e.target.value.length === 0){
             dispatch(loadAllFood());
+            setTexts((prev) => ({...prev, notFound: "", found: "Your own foods"}));
         }
     };
 

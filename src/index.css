@@ -27,6 +27,13 @@
     display: none; /* Chrome, Safari, Opera */
 }
 
+.Toastify__progress-bar{
+    background: var(--color-brand-50) !important;
+}
+
+.Toastify__toast-icon svg{
+    fill: var(--color-brand-50) !important;
+}
 
 .pointer-hover:hover {
     cursor: pointer;
