@@ -35,7 +35,13 @@ export interface CalorieLimit {
     id: number;
     calorie: number;
     createdAt: string;
-    userId?: number;
+}
+
+
+export interface AddCalorieLimitGraphQLResponse {
+    calorieLimit: {
+      add: CalorieLimit;
+    };
 }
 
 export interface User {
@@ -44,14 +50,14 @@ export interface User {
     dailyCalorie: CalorieLimit;
 }
 
-export interface UserInfoResponse {
+export interface UserInfo {
     user: User;
-    calorieLimits: CalorieLimit[];
+    lastCalorieLimit: CalorieLimit;
 }
 
 export interface UserInfoGraphQLResponse {
     user: {
-        getUserInfo: UserInfoResponse;
+        getUserInfo: UserInfo;
     };
 }
 

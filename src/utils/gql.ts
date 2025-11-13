@@ -36,7 +36,7 @@ export const GET_USER_INFO_QUERY = `
             id
             login
           }
-          calorieLimits{
+          lastCalorieLimit{
             id
             calorie
             createdAt
@@ -59,6 +59,18 @@ export const LOGIN_EXISTS_QUERY = `
         user {
             loginExists(login: $login)
         }
+    }
+`;
+
+export const ADD_CALORIE_LIMIT_MUTATION = `
+    mutation addCalorieLimit($limit: Decimal!){
+      calorieLimit{
+        add(limit: $limit){
+          id
+          calorie
+          createdAt
+        }
+      }
     }
 `;
 

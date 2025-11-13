@@ -41,3 +41,9 @@ export const mealEntrySchema = z.object({
 export type MealEntryFormData = z.infer<typeof mealEntrySchema>;
 
 export type MealTypeFormData = z.infer<typeof mealTypeSchema>;
+
+
+export const caloriesLimitSchema = z.object({
+  limit: z.number("Calories limit is required").positive("Calories limit must be positive"),
+});
+export type CaloriesLimitFormData = z.infer<typeof caloriesLimitSchema>;
