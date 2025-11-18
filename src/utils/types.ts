@@ -188,6 +188,6 @@ export interface GetMealEntriesGraphQLResponse {
 
 export interface GetAllMealEntryGraphQLResponse {
     mealEntry: {
-        getByUserId: MealEntryFull;
+        getLastMealEntries: MealEntryFull;
     }
 }

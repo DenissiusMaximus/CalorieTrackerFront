@@ -2,7 +2,7 @@ import {axiosGraph} from "../../utils/axios";
 import {
     ADD_MEAL_ENTRY_MUTATION,
     DELETE_FOOD_MEAL_ENTRY_MUTATION,
-    GET_MEAL_ENTRIES_BY_DATE_QUERY, GET_MEAL_ENTRY_BY_USER_QUERY,
+    GET_MEAL_ENTRIES_BY_DATE_QUERY, GET_LAST_MEAL_ENTRIES_QUERY,
 } from "../../utils/gql";
 import type {
     MealEntryInput,
@@ -28,7 +28,7 @@ export class MealEntryRepository implements IMealEntryRepository {
 
     async getAllFood(): Promise<GetAllMealEntryGraphQLResponse> {
         return await axiosGraph<GetAllMealEntryGraphQLResponse>(
-            GET_MEAL_ENTRY_BY_USER_QUERY
+            GET_LAST_MEAL_ENTRIES_QUERY
         );
     }
 }

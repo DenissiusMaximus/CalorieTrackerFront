@@ -58,7 +58,6 @@ const SearchFoodPage = () => {
     const searchAttempted = useSelector((state: RootState) => state.food.searchAttempted);
     const mealEntries = useSelector((state: RootState) => state.mealEntry.mealEntry?.mealEntries || []);
 
-
     const foods = Array.isArray(foodsMap[0]) ? foodsMap.flat() : foodsMap;
 
 
@@ -80,6 +79,7 @@ const SearchFoodPage = () => {
     useEffect(() => {
         dispatch(loadAllFood());
         dispatch(clearSearchFoods());
+        dispatch(clearFoods());
     }, [dispatch]);
 
     const handleBack = () => {
@@ -156,15 +156,16 @@ const SearchFoodPage = () => {
     };
 
     const renderMealEntries = () => {
+        const totalFoodItems = mealEntries
+            .reduce((sum, entry) => sum + (entry.foodItems?.length || 0), 0);
         if (searchAttempted || !mealEntries.length) return null;
-        return mealEntries.map((entry, index) => (
-            <div>
-                <SearchResults title={texts.found} count={entry.foodItems.length}/>
+        return <>
+            <SearchResults title={texts.found} count={totalFoodItems}/>
+            {mealEntries.map((entry, index) => (
                 <div key={index} className="w-full flex flex-col gap-3">
                     {renderFoodCards(entry.foodItems)}
                 </div>
-            </div>
-        ));
+        ))}</>
     };
 
     const renderEmpty = () => {

@@ -67,7 +67,7 @@ export const loadFoodEpic: AppEpic = (action$) =>
         switchMap(() =>
             from(MealEntryRepository.getAllFood()
             ).pipe(
-                map((data) => loadAllFoodSuccess(data.mealEntry.getByUserId)),
+                map((data) => loadAllFoodSuccess(data.mealEntry.getLastMealEntries)),
                 catchError((err) => of(loadAllFoodFailure(err.message)))
             ))
     );
