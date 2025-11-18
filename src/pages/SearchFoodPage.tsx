@@ -72,11 +72,11 @@ const SearchFoodPage = () => {
         setTexts((prev) => ({...prev, found: "Results found"}));
     };
 
-    const handleClear = (e:React.ChangeEvent<HTMLInputElement>) => {
+    const handleClear = (e: React.ChangeEvent<HTMLInputElement>) => {
         dispatch(clearFoods());
         dispatch(clearSearchFoods());
         setTexts((prev) => ({...prev, notFound: "", found: "Results found"}));
-        if(e.target.value.length === 0){
+        if (e.target.value.length === 0) {
             dispatch(loadAllFood());
             setTexts((prev) => ({...prev, notFound: "", found: "Your own foods"}));
         }
@@ -138,11 +138,14 @@ const SearchFoodPage = () => {
             .reduce((sum, entry) => sum + (entry.foodItems?.length || 0), 0);
         return <>
             <SearchResults title={texts.found} count={totalFoodItems}/>
-            {mealEntries.map((entry, index) => (
-                <div key={index} className="w-full flex flex-col gap-3">
+            {mealEntries.map((entry, index) => {
+                if (!entry.foodItems || !entry.foodItems?.length) {
+                    return;
+                }
+                return (<div key={index} className="w-full flex flex-col gap-3">
                     {renderFoodCards(entry.foodItems)}
-                </div>
-        ))}</>
+                </div>);
+            })}</>
     };
 
     const renderEmpty = () => {
