@@ -68,8 +68,8 @@ export const MealCard = ({
     <div className="w-full rounded-md border border-gray-300 h-[100px] select-none overflow-hidden relative">
       <motion.div
         layout
-        initial={{ x: 0 }}
-        animate={{ x: showAdditionalButtons ? -50 : 0 }}
+        initial={{ x: 0, y: 0 }}
+        animate={{ x: showAdditionalButtons ? -50 : 0, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         {...handlers}
         className={"flex flex-row items-start justify-between w-full h-full"}
@@ -116,6 +116,7 @@ export const MealCard = ({
 
           {onActionButtonClick && (
             <button
+              type="button"
               className="w-[28px] h-[28px] flex items-center justify-center rounded-md border-1 border-gray-300"
               onClick={onActionButtonClick}
             >
@@ -136,6 +137,7 @@ export const MealCard = ({
           <>
             {onEditButtonClick && (
               <button
+                type="button"
                 className="bg-[#ffc53a] w-[50px] h-full flex items-center justify-center"
                 onClick={onEditButtonClick}
               >
@@ -145,6 +147,7 @@ export const MealCard = ({
 
             {onDeleteButtonClick && (
               <button
+                type="button"
                 className="bg-[#ca2e55] w-[50px] h-full flex items-center justify-center"
                 onClick={onDeleteButtonClick}
               >

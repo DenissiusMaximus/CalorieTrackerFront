@@ -2,13 +2,13 @@ import { cn } from "../utils/func";
 
 interface NutritionBlockProps {
   background: string;
-  nutrientAmount: number;
+  nutrientValue: string;
   nutrientName: string;
 }
 
 export const NutritionBlock = ({
   background,
-  nutrientAmount,
+  nutrientValue,
   nutrientName,
 }: NutritionBlockProps) => {
   return (
@@ -20,7 +20,7 @@ export const NutritionBlock = ({
             background
           )}
         >
-          <div className="text-white font-bold">{nutrientAmount}g</div>
+          <div className="text-white font-bold">{nutrientValue}</div>
           <div className="text-white">{nutrientName}</div>
         </div>
       </div>

@@ -68,5 +68,7 @@ const OverlayById = ({ id }: { id: ModalId | undefined }) => {
       return <CalendarModalWindow />;
     case ModalId.DeleteAccount:
       return <DeleteAccountAction />;
+    case ModalId.AddIngredient:
+      return <AddFoodModal type="ingredient" />;
   }
 };

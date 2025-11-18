@@ -16,6 +16,7 @@ export enum ModalId {
     DeleteMealEntry,
     Calendar,
     DeleteAccount,
+    AddIngredient,
 }
 
 export enum DateRanges {
@@ -35,7 +36,13 @@ export interface CalorieLimit {
     id: number;
     calorie: number;
     createdAt: string;
-    userId?: number;
+}
+
+
+export interface AddCalorieLimitGraphQLResponse {
+    calorieLimit: {
+      add: CalorieLimit;
+    };
 }
 
 export interface User {
@@ -44,14 +51,14 @@ export interface User {
     dailyCalorie: CalorieLimit;
 }
 
-export interface UserInfoResponse {
+export interface UserInfo {
     user: User;
-    calorieLimits: CalorieLimit[];
+    lastCalorieLimit: CalorieLimit;
 }
 
 export interface UserInfoGraphQLResponse {
     user: {
-        getUserInfo: UserInfoResponse;
+        getUserInfo: UserInfo;
     };
 }
 
@@ -144,8 +151,8 @@ export interface Nutrients {
 export interface FoodItem {
     id: number;
     name: string;
-    createdAt: string;
-    externalId: string | null;
+    createdAt: string | Date;
+    externalId?: string | null;
 }
 
 export interface FoodEntry {
@@ -191,3 +198,61 @@ export interface GetAllMealEntryGraphQLResponse {
         getLastMealEntries: MealEntryFull;
     }
 }
+
+export interface Ingredient {
+  id: number;
+  recipeId: number;
+  weightGrams: number;
+  foodItem: FoodItem;
+  nutrients: Nutrients;
+}
+
+export interface Recipe {
+  id: number;
+  name: string;
+  description?: string;
+  ingredients: Ingredient[];
+}
+
+export interface IngredientInput {
+  foodItemId: number;
+  weightGrams: number;
+}
+
+export interface IngredientFoodInput extends IngredientInput {
+  foodItem: FoodItem;
+  nutrients: Nutrients;
+}
+
+export interface RecipeInput {
+  name: string;
+  description?: string;
+  ingredients: IngredientInput[];
+}
+
+export interface AddRecipeGraphQLResponse {
+  recipe: {
+    addRecipe: Recipe;
+  };
+}
+
+export type FoodWithNutrition = {
+    foodItem: {
+        id: number;
+        name: string;
+    };
+    calorie?: {
+        calorieAmount: number;
+    };
+    nutrient?: {
+        protein: number;
+        carbohydrates: number;
+        fat: number;
+    };
+    nutritions?: {
+        calorieAmount: number;
+        protein: number;
+        carbohydrates: number;
+        fat: number;
+    };
+};

@@ -41,3 +41,26 @@ export const mealEntrySchema = z.object({
 export type MealEntryFormData = z.infer<typeof mealEntrySchema>;
 
 export type MealTypeFormData = z.infer<typeof mealTypeSchema>;
+
+
+export const caloriesLimitSchema = z.object({
+  limit: z.number("Calories limit is required").positive("Calories limit must be positive"),
+});
+export type CaloriesLimitFormData = z.infer<typeof caloriesLimitSchema>;
+
+export const ingredientSchema = z.object({
+  foodItemId: z.number("Food item is required"),
+  weightGrams: z
+    .number("Weight in grams is required")
+    .positive("Weight must be positive"),
+});
+
+export const recipeSchema = z.object({
+  name: z.string().min(1, "Recipe name is required"),
+  description: z.string().optional(),
+  ingredients: z
+    .array(ingredientSchema)
+    .min(1, "At least one ingredient is required"),
+});
+
+export type RecipeFormData = z.infer<typeof recipeSchema>;

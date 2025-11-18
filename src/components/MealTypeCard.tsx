@@ -91,7 +91,7 @@ const MealTypeCard = ({
 
         <motion.div
           className="relative z-10 bg-white flex flex-row items-center justify-between w-full py-2 px-3"
-          animate={{ x: -offsetX }}
+          animate={{ x: -offsetX, y: 0 }}
           transition={{ type: "tween", duration: 0.25 }}
         >
           <div>

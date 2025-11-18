@@ -36,7 +36,7 @@ export const GET_USER_INFO_QUERY = `
             id
             login
           }
-          calorieLimits{
+          lastCalorieLimit{
             id
             calorie
             createdAt
@@ -59,6 +59,18 @@ export const LOGIN_EXISTS_QUERY = `
         user {
             loginExists(login: $login)
         }
+    }
+`;
+
+export const ADD_CALORIE_LIMIT_MUTATION = `
+    mutation addCalorieLimit($limit: Decimal!){
+      calorieLimit{
+        add(limit: $limit){
+          id
+          calorie
+          createdAt
+        }
+      }
     }
 `;
 
@@ -269,4 +281,21 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
             deleteFoodEntry(id: $id)
         }
     }
+`;
+
+export const ADD_RECIPE_MUTATION = `
+    mutation AddRecipe($recipe: AddRecipeInput!){
+    recipe {
+        addRecipe(recipe: $recipe) {
+            id,
+            name,
+            description,
+            ingredients {
+                id
+                recipeId,
+                weightGrams,
+            }
+        }
+    }
+}
 `;

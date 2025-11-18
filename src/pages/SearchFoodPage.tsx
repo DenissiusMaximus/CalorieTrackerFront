@@ -19,7 +19,7 @@ import Plus from "../assets/plus.svg?react";
 import SearchIllustration from "../assets/search_Illustration.svg?react";
 
 import useModal from "../hooks/modal";
-import {ModalId} from "../utils/types";
+import {type FoodWithNutrition, ModalId} from "../utils/types";
 import {baseFoodSchema} from "../utils/foodValidation";
 
 import {clearSearchFoods, searchFoodRequest} from "../redux/slices/food";
@@ -28,31 +28,11 @@ import {useAppDispatch} from "../hooks/redux";
 import type {RootState} from "../redux/store";
 
 type BaseFoodFormData = z.infer<typeof baseFoodSchema>;
-type FoodWithNutrition = {
-    foodItem: {
-        id: number;
-        name: string;
-    };
-    calorie?: {
-        calorieAmount: number;
-    };
-    nutrient?: {
-        protein: number;
-        carbohydrates: number;
-        fat: number;
-    };
-    nutritions?: {
-        calorieAmount: number;
-        protein: number;
-        carbohydrates: number;
-        fat: number;
-    };
-};
+
 const SearchFoodPage = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-    const {openModal} = useModal();
-
+    const {openModal} = useModal<FoodWithNutrition>();
 
     const foodsMap = useSelector((state: RootState) => state.food.foods);
     const searchAttempted = useSelector((state: RootState) => state.food.searchAttempted);
@@ -104,9 +84,6 @@ const SearchFoodPage = () => {
 
     const handleAddCustom = () => navigate("../add");
 
-    const handleAddFoodModal = () => openModal(ModalId.AddFood);
-
-
     const renderFoodCards = (list: FoodWithNutrition[] = []) => {
         if (!list?.length) return null;
         return list.map((food) => {
@@ -128,7 +105,7 @@ const SearchFoodPage = () => {
                     fats={`${fat} g`}
                     time="100g"
                     ActionButtonIcon={Plus}
-                    onActionButtonClick={handleAddFoodModal}
+                    onActionButtonClick={() => openModal(ModalId.AddFood, food)}
                 />
             );
         });
@@ -156,9 +133,9 @@ const SearchFoodPage = () => {
     };
 
     const renderMealEntries = () => {
+        if (searchAttempted || !mealEntries.length) return null;
         const totalFoodItems = mealEntries
             .reduce((sum, entry) => sum + (entry.foodItems?.length || 0), 0);
-        if (searchAttempted || !mealEntries.length) return null;
         return <>
             <SearchResults title={texts.found} count={totalFoodItems}/>
             {mealEntries.map((entry, index) => (
