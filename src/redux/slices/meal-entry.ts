@@ -75,10 +75,10 @@ const mealEntrySlice = createSlice({
             state.loading = false;
             state.error = action.payload;
         },
-    clearFoods: (state) => {
-        state.mealEntry = null;
-        state.loading = false;
-    }
+        clearFoods: (state) => {
+            state.mealEntry = null;
+            state.loading = false;
+        }
     },
 });
 
