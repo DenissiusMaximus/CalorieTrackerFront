@@ -1,202 +1,202 @@
-import type {RouteObject} from "react-router";
+import type { RouteObject } from "react-router";
 
 export type AppRouteObject = RouteObject & {
-    handle?: {
-        enableAnimation?: boolean;
-    };
-    children?: AppRouteObject[];
+  handle?: {
+    enableAnimation?: boolean;
+  };
+  children?: AppRouteObject[];
 };
 
 export enum ModalId {
-    AddMealEntry,
-    AddMealType,
-    EditMealType,
-    DeleteMealType,
-    AddFood,
-    DeleteMealEntry,
-    Calendar,
-    DeleteAccount,
-    AddIngredient,
+  AddMealEntry,
+  AddMealType,
+  EditMealType,
+  DeleteMealType,
+  AddFood,
+  AddRecipe,
+  DeleteRecipe,
+  DeleteMealEntry,
+  Calendar,
+  DeleteAccount,
+  AddIngredient,
 }
 
 export enum DateRanges {
-    Today = "Today",
-    Yesterday = "Yesterday",
-    ThisWeek = "This Week",
-    LastWeek = "Last Week",
-    ThisMonth = "This Month",
+  Today = "Today",
+  Yesterday = "Yesterday",
+  ThisWeek = "This Week",
+  LastWeek = "Last Week",
+  ThisMonth = "This Month",
 }
 
 export interface GraphQLResponse<T> {
-    data: T;
-    errors?: any[];
+  data: T;
+  errors?: any[];
 }
 
 export interface CalorieLimit {
-    id: number;
-    calorie: number;
-    createdAt: string;
+  id: number;
+  calorie: number;
+  createdAt: string;
 }
 
-
 export interface AddCalorieLimitGraphQLResponse {
-    calorieLimit: {
-      add: CalorieLimit;
-    };
+  calorieLimit: {
+    add: CalorieLimit;
+  };
 }
 
 export interface User {
-    id: string;
-    login: string;
-    dailyCalorie: CalorieLimit;
+  id: string;
+  login: string;
+  dailyCalorie: CalorieLimit;
 }
 
 export interface UserInfo {
-    user: User;
-    lastCalorieLimit: CalorieLimit;
+  user: User;
+  lastCalorieLimit: CalorieLimit;
 }
 
 export interface UserInfoGraphQLResponse {
-    user: {
-        getUserInfo: UserInfo;
-    };
+  user: {
+    getUserInfo: UserInfo;
+  };
 }
 
 export interface AuthResponse {
-    user: User;
-    login: string;
-    accessToken: string;
-    refreshToken: string;
+  user: User;
+  login: string;
+  accessToken: string;
+  refreshToken: string;
 }
 
 export interface LoginGraphQLResponse {
-    user: {
-        login: AuthResponse;
-    };
+  user: {
+    login: AuthResponse;
+  };
 }
 
 export interface RefreshTokenGraphQLResponse {
-    user: {
-        refreshToken: string;
-    };
+  user: {
+    refreshToken: string;
+  };
 }
 
 export interface RegisterGraphQLResponse {
-    user: {
-        registration: AuthResponse;
-    };
+  user: {
+    registration: AuthResponse;
+  };
 }
 
 export interface LoginExistsGraphQLResponse {
-    user: {
-        loginExists: boolean;
-    };
+  user: {
+    loginExists: boolean;
+  };
 }
 
 export interface LoginInput {
-    login: string;
-    password: string;
+  login: string;
+  password: string;
 }
 
 export interface RegisterInput extends LoginInput {
-    dailyCalorie: number;
+  dailyCalorie: number;
 }
 
 export interface LogoutInput {
-    accessToken: string;
-    refreshToken: string;
+  accessToken: string;
+  refreshToken: string;
 }
 
 export interface MealType {
-    id: number;
-    name: string;
+  id: number;
+  name: string;
 }
 
 export interface MealTypeInput {
-    id?: number;
-    name: string;
+  id?: number;
+  name: string;
 }
 
 export interface AddMealTypeGraphQLResponse {
-    mealType: {
-        addMealType: MealType;
-    };
+  mealType: {
+    addMealType: MealType;
+  };
 }
 
 export interface UpdateMealTypeGraphQLResponse {
-    mealType: {
-        updateMealType: MealType;
-    };
+  mealType: {
+    updateMealType: MealType;
+  };
 }
 
 export interface DeleteMealTypeGraphQLResponse {
-    mealType: {
-        deleteMealType: MealType;
-    };
+  mealType: {
+    deleteMealType: MealType;
+  };
 }
 
 export interface GetMealTypesGraphQLResponse {
-    mealType: {
-        mealTypes: MealType[];
-    };
+  mealType: {
+    mealTypes: MealType[];
+  };
 }
 
 export interface Nutrients {
-    fat: number;
-    protein: number;
-    carbohydrates: number;
-    calorieAmount: number;
+  fat: number;
+  protein: number;
+  carbohydrates: number;
+  calorieAmount: number;
 }
 
 export interface FoodItem {
-    id: number;
-    name: string;
-    createdAt: string | Date;
-    externalId?: string | null;
+  id: number;
+  name: string;
+  createdAt: string | Date;
+  externalId?: string | null;
 }
 
 export interface FoodEntry {
-    nutritions: Nutrients;
-    foodEntryId: number;
-    foodItem: FoodItem;
+  nutritions: Nutrients;
+  foodEntryId: number;
+  foodItem: FoodItem;
 }
 
 export interface MealEntry {
-    mealType: MealType;
-    nutritions: Nutrients;
-    foodItems: FoodEntry[];
-    consumedAt: string;
+  mealType: MealType;
+  nutritions: Nutrients;
+  foodItems: FoodEntry[];
+  consumedAt: string;
 }
 
 export interface MealEntryFull {
-    nutritions: Nutrients;
-    mealEntries: MealEntry[];
+  nutritions: Nutrients;
+  mealEntries: MealEntry[];
 }
 
 export interface MealEntryInput {
-    foodItemId: number;
-    mealTypeId: number;
-    weightGrams: number;
-    consumedAt: string;
+  foodItemId: number;
+  mealTypeId: number;
+  weightGrams: number;
+  consumedAt: string;
 }
 
 export interface AddMealEntryGraphQLResponse {
-    mealEntry: {
-        addMealEntry: boolean;
-    };
+  mealEntry: {
+    addMealEntry: boolean;
+  };
 }
 
 export interface GetMealEntriesGraphQLResponse {
-    mealEntry: {
-        getByDate: MealEntryFull;
-    };
+  mealEntry: {
+    getByDate: MealEntryFull;
+  };
 }
 
-
 export interface GetAllMealEntryGraphQLResponse {
-    mealEntry: {
-        getLastMealEntries: MealEntryFull;
-    }
+  mealEntry: {
+    getLastMealEntries: MealEntryFull;
+  };
 }
 
 export interface Ingredient {
@@ -236,23 +236,35 @@ export interface AddRecipeGraphQLResponse {
   };
 }
 
+export interface GetRecipesGraphQLResponse {
+  recipe: {
+    recipes: Recipe[];
+  };
+}
+
+export interface DeleteRecipeGraphQLResponse {
+  recipe: {
+    deleteRecipe: Recipe;
+  };
+}
+
 export type FoodWithNutrition = {
-    foodItem: {
-        id: number;
-        name: string;
-    };
-    calorie?: {
-        calorieAmount: number;
-    };
-    nutrient?: {
-        protein: number;
-        carbohydrates: number;
-        fat: number;
-    };
-    nutritions?: {
-        calorieAmount: number;
-        protein: number;
-        carbohydrates: number;
-        fat: number;
-    };
+  foodItem: {
+    id: number;
+    name: string;
+  };
+  calorie?: {
+    calorieAmount: number;
+  };
+  nutrient?: {
+    protein: number;
+    carbohydrates: number;
+    fat: number;
+  };
+  nutritions?: {
+    calorieAmount: number;
+    protein: number;
+    carbohydrates: number;
+    fat: number;
+  };
 };

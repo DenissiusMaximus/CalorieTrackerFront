@@ -285,17 +285,39 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
 
 export const ADD_RECIPE_MUTATION = `
     mutation AddRecipe($recipe: AddRecipeInput!){
-    recipe {
-        addRecipe(recipe: $recipe) {
-            id,
-            name,
-            description,
-            ingredients {
-                id
-                recipeId,
-                weightGrams,
+        recipe {
+            addRecipe(recipe: $recipe) {
+                id,
+                name,
+                description,
+                ingredients {
+                    id
+                    recipeId,
+                    weightGrams,
+                }
             }
         }
     }
-}
+`;
+
+export const GET_RECIPES_QUERY = `
+    query GetRecipes {
+        recipe {
+            recipes {
+                id
+                name,
+            }
+        }
+    }
+`;
+
+export const DELETE_RECIPE_MUTATION = `
+    mutation DeleteRecipe($recipeId: Int!) {
+        recipe {
+            deleteRecipe(recipeId: $recipeId) {
+            id,
+            name
+            }
+        }
+    }
 `;

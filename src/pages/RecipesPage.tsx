@@ -6,14 +6,36 @@ import Plus from "../assets/plus.svg?react";
 import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
-import SushiImage from "../assets/sushi.png";
 import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
-import { ModalId } from "../utils/types.ts";
+import { ModalId, type Recipe } from "../utils/types.ts";
+import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
+import { useEffect } from "react";
+import {
+  fetchRecipes,
+  selectRecipes,
+  selectRecipesLoading,
+} from "../redux/slices/recipe.ts";
+import Loader from "../components/Loader.tsx";
 
 const RecipesPage = () => {
-  const { openModal } = useModal();
+  const dispatch = useAppDispatch();
+  const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
+  const isLoading = useAppSelector(selectRecipesLoading);
+  const recipes = useAppSelector(selectRecipes);
+
+  useEffect(() => {
+    dispatch(fetchRecipes());
+  }, [dispatch]);
+
+  if (isLoading) {
+    return (
+      <div className="w-full h-[calc(100dvh-85px)]">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">
@@ -39,30 +61,24 @@ const RecipesPage = () => {
             illustration={<SearchIllustration />}
           /> */}
         <div className="space-y-4">
-          <SearchResults title="Results found" count={3} />
+          <SearchResults title="Results found" count={recipes.length} />
           <div className="w-full flex flex-col gap-3">
-            <MealCard
-              image={SushiImage}
-              name="Sushi"
-              calories="224 cal"
-              protein="22g"
-              carbs="22g"
-              fats="22g"
-              time="100g"
-              ActionButtonIcon={Plus}
-              onActionButtonClick={() => openModal(ModalId.AddFood)}
-            />
-            <MealCard
-              image={SushiImage}
-              name="Sushi"
-              calories="224 cal"
-              protein="22g"
-              carbs="22g"
-              fats="22g"
-              time="100g"
-              ActionButtonIcon={Plus}
-              onActionButtonClick={() => openModal(ModalId.AddFood)}
-            />
+            {recipes.map((recipe) => (
+              <MealCard
+                key={recipe.id}
+                name={recipe.name}
+                calories={`0 cal`}
+                protein={`0g`}
+                carbs={`0g`}
+                fats={`0g`}
+                time={`0g`}
+                ActionButtonIcon={Plus}
+                onActionButtonClick={() => openModal(ModalId.AddRecipe)}
+                onDeleteButtonClick={() =>
+                  openModal(ModalId.DeleteRecipe, recipe)
+                }
+              />
+            ))}
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@ import { selectModals } from "./redux/slices/modal.ts";
 import DeleteAccountAction from "./components/DeleteAccountAction.tsx";
 import DeleteMealTypeAction from "./components/DeleteMealTypeAction.tsx";
 import DeleteMealEntryAction from "./components/DeleteMealEntryAction.tsx";
+import DeleteRecipeAction from "./components/DeleteRecipeAction.tsx";
 
 const mountElement = document.getElementById("overlays");
 
@@ -60,8 +61,12 @@ const OverlayById = ({ id }: { id: ModalId | undefined }) => {
       return <EditMealTypeModal />;
     case ModalId.DeleteMealType:
       return <DeleteMealTypeAction />;
+    case ModalId.DeleteRecipe:
+      return <DeleteRecipeAction />;
     case ModalId.AddFood:
       return <AddFoodModal />;
+    case ModalId.AddRecipe:
+      return <AddFoodModal type="recipe" />;
     case ModalId.DeleteMealEntry:
       return <DeleteMealEntryAction />;
     case ModalId.Calendar:
