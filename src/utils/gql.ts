@@ -311,12 +311,61 @@ export const GET_RECIPES_QUERY = `
     }
 `;
 
+export const GET_RECIPE_QUERY = `
+    query GetRecipe($id: Int!) {
+        recipe {
+            recipe(recipeId: $id) {
+                id
+                name,
+                description,
+                ingredients {
+                  id,
+                  weightGrams,
+                  foodItem {
+                    id,
+                    name,
+                    nutritions {
+                      calorieAmount,
+                      fat,
+                      protein
+                      carbohydrates,
+                    }
+                  }
+                }
+            }
+        }
+    }
+`;
+
+export const SEARCH_RECIPES_QUERY = `
+    query SearchRecipes($search: String!) {
+        recipe {
+            recipes(search: $search) {
+                id
+                name,
+            }
+        }
+    }
+`;
+
+export const UPDATE_RECIPE_MUTATION = `
+    mutation UpdateRecipe($recipe: UpdateRecipeInput!) {
+        recipe {
+            updateRecipe(recipe: $recipe) {
+                id,
+                name,
+                description
+            }
+        }
+    }
+`;
+
 export const DELETE_RECIPE_MUTATION = `
     mutation DeleteRecipe($recipeId: Int!) {
         recipe {
             deleteRecipe(recipeId: $recipeId) {
-            id,
-            name
+                id,
+                name
             }
         }
     }

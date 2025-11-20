@@ -154,6 +154,7 @@ export interface FoodItem {
   name: string;
   createdAt: string | Date;
   externalId?: string | null;
+  nutritions: Nutrients;
 }
 
 export interface FoodEntry {
@@ -230,6 +231,10 @@ export interface RecipeInput {
   ingredients: IngredientInput[];
 }
 
+export interface UpdateRecipeInput extends RecipeInput {
+  id: number;
+}
+
 export interface AddRecipeGraphQLResponse {
   recipe: {
     addRecipe: Recipe;
@@ -239,6 +244,12 @@ export interface AddRecipeGraphQLResponse {
 export interface GetRecipesGraphQLResponse {
   recipe: {
     recipes: Recipe[];
+  };
+}
+
+export interface GetRecipeGraphQLResponse {
+  recipe: {
+    recipe: Recipe;
   };
 }
 

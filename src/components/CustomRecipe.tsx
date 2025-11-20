@@ -18,13 +18,17 @@ import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
   addRecipe,
   removeIngredient,
+  selectCurrentRecipe,
   selectIngredients,
+  selectRecipesLoading,
+  updateRecipe,
 } from "../redux/slices/recipe.ts";
 import { getNutrientsByIngredients } from "../utils/func.ts";
 import NotFound from "./NotFound.tsx";
 import { useForm } from "react-hook-form";
 import { type RecipeFormData, recipeSchema } from "../utils/validations.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Loader from "./Loader.tsx";
 
 interface RecipeProps {
   headerTitle: string;
@@ -40,15 +44,27 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
     register,
     handleSubmit,
     formState: { errors },
+    watch,
     setValue,
   } = useForm<RecipeFormData>({
     resolver: zodResolver(recipeSchema),
   });
+
+  const recipe = useAppSelector(selectCurrentRecipe);
+  const isLoading = useAppSelector(selectRecipesLoading);
   const ingredients = useAppSelector(selectIngredients);
+  const name = watch("name");
 
   useEffect(() => {
     setValue("ingredients", ingredients);
-  }, [ingredients]);
+  }, [ingredients, setValue]);
+
+  useEffect(() => {
+    if (type === "edit" && recipe) {
+      setValue("name", recipe.name);
+      setValue("description", recipe.description || "");
+    }
+  }, [type, recipe, setValue]);
 
   const handleFoodClick = (food: FoodFormData) => {
     openModal(ModalId.AddIngredient, food);
@@ -57,10 +73,39 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
   const onSubmit = (data: RecipeFormData) => {
     if (type === "create") {
       dispatch(addRecipe(data));
+    } else if (type === "edit" && recipe) {
+      dispatch(
+        updateRecipe({
+          ...data,
+          id: recipe.id,
+        })
+      );
     }
   };
 
   const recipeNutrients = getNutrientsByIngredients(ingredients);
+
+  if (isLoading) {
+    return (
+      <PageTransition direction="left">
+        <div className="w-full h-[calc(100dvh-85px)]">
+          <Loader />
+        </div>
+      </PageTransition>
+    );
+  }
+
+  if (type === "edit" && !recipe && !isLoading) {
+    return (
+      <PageTransition direction="left">
+        <div className="w-full h-[calc(100dvh-85px)] flex items-center justify-center">
+          <NotFound title="Recipe not found" />
+        </div>
+      </PageTransition>
+    );
+  }
+
+  console.log(errors);
 
   return (
     <PageTransition direction="left">
@@ -75,6 +120,7 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
         />
         <Input
           icon={<FoodPlus className="text-gray-500" />}
+          value={name}
           {...register("name")}
           label="Recipe name"
           error={errors.name?.message}

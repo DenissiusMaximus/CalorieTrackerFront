@@ -3,11 +3,13 @@ import type {
   IngredientFoodInput,
   Recipe,
   RecipeInput,
+  UpdateRecipeInput,
 } from "../../utils/types";
 import type { RootState } from "../store";
 
 interface RecipeState {
   recipes: Recipe[];
+  recipe?: Recipe | null;
   ingredients: IngredientFoodInput[];
   loading: boolean;
   error: string | null;
@@ -15,6 +17,7 @@ interface RecipeState {
 
 const initialState: RecipeState = {
   recipes: [],
+  recipe: null,
   ingredients: [],
   loading: false,
   error: null,
@@ -24,16 +27,45 @@ const recipeSlice = createSlice({
   name: "recipe",
   initialState,
   reducers: {
+    fetchRecipe(state, _action: PayloadAction<number>) {
+      state.error = null;
+      state.loading = true;
+      state.recipe = null;
+      state.ingredients = [];
+    },
+    fetchRecipeFulfilled(state, action: PayloadAction<Recipe>) {
+      state.loading = false;
+      state.recipe = action.payload;
+      state.ingredients = action.payload.ingredients.map((ingredient) => ({
+        foodItemId: ingredient.foodItem.id,
+        weightGrams: ingredient.weightGrams,
+        foodItem: ingredient.foodItem,
+        nutrients: ingredient.foodItem.nutritions,
+      }));
+    },
+    fetchRecipeRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
     fetchRecipes(state) {
-      if (state.recipes.length === 0) {
-        state.loading = true;
-      }
+      state.error = null;
     },
     fetchRecipesFulfilled(state, action: PayloadAction<Recipe[]>) {
       state.loading = false;
       state.recipes = action.payload;
     },
     fetchRecipesRejected(state, action: PayloadAction<string>) {
+      state.loading = false;
+      state.error = action.payload;
+    },
+    searchRecipes(state, _action: PayloadAction<string>) {
+      state.error = null;
+    },
+    searchRecipesFulfilled(state, action: PayloadAction<Recipe[]>) {
+      state.loading = false;
+      state.recipes = action.payload;
+    },
+    searchRecipesRejected(state, action: PayloadAction<string>) {
       state.loading = false;
       state.error = action.payload;
     },
@@ -46,7 +78,9 @@ const recipeSlice = createSlice({
       );
     },
     addRecipe: (state, _action: PayloadAction<RecipeInput>) => {
+      state.error = null;
       state.loading = true;
+      state.recipes = [];
     },
     addRecipeFulfilled: (state) => {
       state.loading = false;
@@ -56,8 +90,21 @@ const recipeSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+    updateRecipe: (state, _action: PayloadAction<UpdateRecipeInput>) => {
+      state.error = null;
+      state.recipes = [];
+    },
+    updateRecipeFulfilled: (state) => {
+      state.loading = false;
+    },
+    updateRecipeRejected: (state, action: PayloadAction<string>) => {
+      state.loading = false;
+      state.error = action.payload;
+    },
     deleteRecipe: (state, _action: PayloadAction<number>) => {
+      state.error = null;
       state.loading = true;
+      state.recipes = [];
     },
     deleteRecipeFulfilled: (state) => {
       state.loading = false;
@@ -70,19 +117,29 @@ const recipeSlice = createSlice({
 });
 
 export const {
+  fetchRecipe,
+  fetchRecipeFulfilled,
+  fetchRecipeRejected,
   fetchRecipes,
   fetchRecipesFulfilled,
   fetchRecipesRejected,
+  searchRecipes,
+  searchRecipesFulfilled,
+  searchRecipesRejected,
   addIngredient,
   removeIngredient,
   addRecipe,
   addRecipeFulfilled,
   addRecipeRejected,
+  updateRecipe,
+  updateRecipeFulfilled,
+  updateRecipeRejected,
   deleteRecipe,
   deleteRecipeFulfilled,
   deleteRecipeRejected,
 } = recipeSlice.actions;
 
+export const selectCurrentRecipe = (state: RootState) => state.recipe.recipe;
 export const selectRecipesLoading = (state: RootState) => state.recipe.loading;
 export const selectRecipes = (state: RootState) => state.recipe.recipes;
 export const selectIngredients = (state: RootState) => state.recipe.ingredients;

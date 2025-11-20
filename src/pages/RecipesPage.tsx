@@ -1,8 +1,8 @@
 import Header from "../components/header.tsx";
 import Input from "../components/input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
-import Search from "../assets/search.svg?react";
 import Plus from "../assets/plus.svg?react";
+import SearchIllustration from "../assets/search_Illustration.svg?react";
 import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
@@ -10,13 +10,14 @@ import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
 import { ModalId, type Recipe } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
-import { useEffect } from "react";
 import {
-  fetchRecipes,
+  fetchRecipe,
+  searchRecipes,
   selectRecipes,
   selectRecipesLoading,
 } from "../redux/slices/recipe.ts";
 import Loader from "../components/Loader.tsx";
+import NotFound from "../components/NotFound.tsx";
 
 const RecipesPage = () => {
   const dispatch = useAppDispatch();
@@ -25,10 +26,6 @@ const RecipesPage = () => {
   const isLoading = useAppSelector(selectRecipesLoading);
   const recipes = useAppSelector(selectRecipes);
 
-  useEffect(() => {
-    dispatch(fetchRecipes());
-  }, [dispatch]);
-
   if (isLoading) {
     return (
       <div className="w-full h-[calc(100dvh-85px)]">
@@ -36,6 +33,11 @@ const RecipesPage = () => {
       </div>
     );
   }
+
+  const handleEditRecipe = (id: number) => {
+    dispatch(fetchRecipe(id));
+    navigate("edit");
+  };
 
   return (
     <div className="w-full">
@@ -47,40 +49,42 @@ const RecipesPage = () => {
             placeholder="Search for recipes"
             name="search"
             className="w-full"
+            onChange={(e) => dispatch(searchRecipes(e.target.value))}
           />
-          <button className="w-11 h-11 flex items-center justify-center bg-brand-50 rounded-full shrink-0">
-            <Search className="w-6 h-6 text-white" />
-          </button>
         </div>
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
       <div className="mt-[15px]">
-        {/* <NotFound
-            title="Your don`t have your own recipes"
-            description="Use the search  to find recipes"
+        {recipes.length === 0 ? (
+          <NotFound
+            title="No recipes found"
+            description="Use the search to find recipes"
             illustration={<SearchIllustration />}
-          /> */}
-        <div className="space-y-4">
-          <SearchResults title="Results found" count={recipes.length} />
-          <div className="w-full flex flex-col gap-3">
-            {recipes.map((recipe) => (
-              <MealCard
-                key={recipe.id}
-                name={recipe.name}
-                calories={`0 cal`}
-                protein={`0g`}
-                carbs={`0g`}
-                fats={`0g`}
-                time={`0g`}
-                ActionButtonIcon={Plus}
-                onActionButtonClick={() => openModal(ModalId.AddRecipe)}
-                onDeleteButtonClick={() =>
-                  openModal(ModalId.DeleteRecipe, recipe)
-                }
-              />
-            ))}
+          />
+        ) : (
+          <div className="space-y-4">
+            <SearchResults title="Results found" count={recipes.length} />
+            <div className="w-full flex flex-col gap-3">
+              {recipes.map((recipe) => (
+                <MealCard
+                  key={recipe.id}
+                  name={recipe.name}
+                  calories={`0 cal`}
+                  protein={`0g`}
+                  carbs={`0g`}
+                  fats={`0g`}
+                  time={`0g`}
+                  ActionButtonIcon={Plus}
+                  onActionButtonClick={() => openModal(ModalId.AddRecipe)}
+                  onEditButtonClick={() => handleEditRecipe(recipe.id)}
+                  onDeleteButtonClick={() =>
+                    openModal(ModalId.DeleteRecipe, recipe)
+                  }
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
