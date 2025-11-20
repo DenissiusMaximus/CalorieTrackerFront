@@ -4,6 +4,17 @@ export const cn = (...classes: (string | undefined)[]) => {
   return classes.filter(Boolean).join(" ");
 };
 
+export const getNutrientsByIngredient = (ingredient: IngredientFoodInput) => {
+  const weightGrams = ingredient.weightGrams / 100;
+
+  return {
+    calorieAmount: ingredient.nutrients.calorieAmount * weightGrams,
+    carbohydrates: ingredient.nutrients.carbohydrates * weightGrams,
+    fat: ingredient.nutrients.fat * weightGrams,
+    protein: ingredient.nutrients.protein * weightGrams,
+  };
+};
+
 export const getNutrientsByIngredients = (
   ingredients: IngredientFoodInput[]
 ) => {
@@ -15,10 +26,11 @@ export const getNutrientsByIngredients = (
   };
 
   ingredients.forEach((ingredient) => {
-    totalNutrients.calorieAmount += ingredient.nutrients.calorieAmount;
-    totalNutrients.carbohydrates += ingredient.nutrients.carbohydrates;
-    totalNutrients.fat += ingredient.nutrients.fat;
-    totalNutrients.protein += ingredient.nutrients.protein;
+    const nutrients = getNutrientsByIngredient(ingredient);
+    totalNutrients.calorieAmount += nutrients.calorieAmount;
+    totalNutrients.carbohydrates += nutrients.carbohydrates;
+    totalNutrients.fat += nutrients.fat;
+    totalNutrients.protein += nutrients.protein;
   });
 
   return totalNutrients;

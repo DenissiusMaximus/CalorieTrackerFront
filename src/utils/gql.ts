@@ -343,6 +343,13 @@ export const SEARCH_RECIPES_QUERY = `
             recipes(search: $search) {
                 id
                 name,
+                weightGrams,
+                nutritions {
+                    calorieAmount,
+                    fat,
+                    protein,
+                    carbohydrates
+                }
             }
         }
     }

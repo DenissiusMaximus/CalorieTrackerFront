@@ -14,29 +14,23 @@ import {
   fetchRecipe,
   searchRecipes,
   selectRecipes,
-  selectRecipesLoading,
 } from "../redux/slices/recipe.ts";
-import Loader from "../components/Loader.tsx";
 import NotFound from "../components/NotFound.tsx";
 
 const RecipesPage = () => {
   const dispatch = useAppDispatch();
   const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
-  const isLoading = useAppSelector(selectRecipesLoading);
   const recipes = useAppSelector(selectRecipes);
-
-  if (isLoading) {
-    return (
-      <div className="w-full h-[calc(100dvh-85px)]">
-        <Loader />
-      </div>
-    );
-  }
 
   const handleEditRecipe = (id: number) => {
     dispatch(fetchRecipe(id));
     navigate("edit");
+  };
+
+  const handleSearchChange = (query: string) => {
+    if (query.trim() === "") return;
+    dispatch(searchRecipes(query));
   };
 
   return (
@@ -49,7 +43,7 @@ const RecipesPage = () => {
             placeholder="Search for recipes"
             name="search"
             className="w-full"
-            onChange={(e) => dispatch(searchRecipes(e.target.value))}
+            onChange={(e) => handleSearchChange(e.target.value)}
           />
         </div>
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
@@ -69,11 +63,11 @@ const RecipesPage = () => {
                 <MealCard
                   key={recipe.id}
                   name={recipe.name}
-                  calories={`0 cal`}
-                  protein={`0g`}
-                  carbs={`0g`}
-                  fats={`0g`}
-                  time={`0g`}
+                  calories={`${recipe.nutritions?.calorieAmount ?? 0} kcal`}
+                  protein={`${recipe.nutritions?.protein ?? 0}g`}
+                  carbs={`${recipe.nutritions?.carbohydrates ?? 0}g`}
+                  fats={`${recipe.nutritions?.fat ?? 0}g`}
+                  time={`${recipe.weightGrams ?? 0} g`}
                   ActionButtonIcon={Plus}
                   onActionButtonClick={() => openModal(ModalId.AddRecipe)}
                   onEditButtonClick={() => handleEditRecipe(recipe.id)}

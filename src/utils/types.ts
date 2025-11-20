@@ -212,7 +212,9 @@ export interface Recipe {
   id: number;
   name: string;
   description?: string;
+  weightGrams?: number;
   ingredients: Ingredient[];
+  nutritions: Nutrients | null;
 }
 
 export interface IngredientInput {

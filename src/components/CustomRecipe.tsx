@@ -23,7 +23,10 @@ import {
   selectRecipesLoading,
   updateRecipe,
 } from "../redux/slices/recipe.ts";
-import { getNutrientsByIngredients } from "../utils/func.ts";
+import {
+  getNutrientsByIngredient,
+  getNutrientsByIngredients,
+} from "../utils/func.ts";
 import NotFound from "./NotFound.tsx";
 import { useForm } from "react-hook-form";
 import { type RecipeFormData, recipeSchema } from "../utils/validations.ts";
@@ -161,14 +164,16 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
           {ingredients.map((ingredient) => {
             const foodItem = ingredient.foodItem;
 
+            const nutrients = getNutrientsByIngredient(ingredient);
+
             return (
               <MealCard
                 key={ingredient.foodItemId}
                 name={foodItem.name}
-                calories={`${ingredient.nutrients.calorieAmount} cal`}
-                carbs={`${ingredient.nutrients.carbohydrates} g`}
-                fats={`${ingredient.nutrients.fat} g`}
-                protein={`${ingredient.nutrients.protein} g`}
+                calories={`${nutrients.calorieAmount} cal`}
+                carbs={`${nutrients.carbohydrates} g`}
+                fats={`${nutrients.fat} g`}
+                protein={`${nutrients.protein} g`}
                 time={`${ingredient.weightGrams} g`}
                 ActionButtonIcon={Trash}
                 onActionButtonClick={() =>
