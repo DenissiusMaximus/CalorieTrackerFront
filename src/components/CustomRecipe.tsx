@@ -170,10 +170,10 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
               <MealCard
                 key={ingredient.foodItemId}
                 name={foodItem.name}
-                calories={`${nutrients.calorieAmount} cal`}
-                carbs={`${nutrients.carbohydrates} g`}
-                fats={`${nutrients.fat} g`}
-                protein={`${nutrients.protein} g`}
+                calories={`${Math.round(nutrients.calorieAmount)} cal`}
+                carbs={`${nutrients.carbohydrates.toFixed(1)} g`}
+                fats={`${nutrients.fat.toFixed(1)} g`}
+                protein={`${nutrients.protein.toFixed(1)} g`}
                 time={`${ingredient.weightGrams} g`}
                 ActionButtonIcon={Trash}
                 onActionButtonClick={() =>
