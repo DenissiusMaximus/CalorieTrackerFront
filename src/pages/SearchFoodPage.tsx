@@ -22,10 +22,16 @@ import useModal from "../hooks/modal";
 import {type FoodWithNutrition, ModalId} from "../utils/types";
 import {baseFoodSchema} from "../utils/foodValidation";
 
-import {clearSearchFoods, searchFoodRequest} from "../redux/slices/food";
+import {
+    clearDeleteStatus,
+    clearSearchFoods,
+    deleteFoodRequest,
+    searchFoodRequest
+} from "../redux/slices/food";
 import {loadAllFood, clearFoods, setSelectedMealTypeId} from "../redux/slices/meal-entry";
 import {useAppDispatch} from "../hooks/redux";
 import type {RootState} from "../redux/store";
+import {toast, ToastContainer} from "react-toastify";
 
 type BaseFoodFormData = z.infer<typeof baseFoodSchema>;
 
@@ -46,7 +52,6 @@ const SearchFoodPage = () => {
         found: "Your own foods",
     });
 
-
     const {
         handleSubmit,
         register,
@@ -55,12 +60,29 @@ const SearchFoodPage = () => {
         resolver: zodResolver(baseFoodSchema),
     });
 
+    const deletedSuccess = useSelector((state: RootState) => state.food.deleted);
 
-    useEffect(() => {
+    const initialize = () => {
         dispatch(loadAllFood());
         dispatch(clearSearchFoods());
         dispatch(clearFoods());
+    };
+
+    useEffect(() => {
+        initialize();
     }, [dispatch]);
+
+    useEffect(() => {
+        if (deletedSuccess) {
+            toast.success("Food was deleted successfully!");
+            dispatch(clearDeleteStatus());
+
+            if(!searchAttempted){
+                initialize();
+            }
+        }
+    }, [deletedSuccess]);
+
 
     const handleBack = () => {
         dispatch(setSelectedMealTypeId(null));
@@ -106,6 +128,7 @@ const SearchFoodPage = () => {
                     time="100g"
                     ActionButtonIcon={Plus}
                     onActionButtonClick={() => openModal(ModalId.AddFood, food)}
+                    onDeleteButtonClick={() => dispatch(deleteFoodRequest({foodItemId: f.id}))}
                 />
             );
         });
@@ -192,6 +215,7 @@ const SearchFoodPage = () => {
                     {renderMealEntries()}
                     {renderEmpty()}
                 </div>
+                <ToastContainer position="top-right" autoClose={3000}/>
             </div>
         </PageTransition>
     );

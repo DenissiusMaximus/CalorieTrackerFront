@@ -138,6 +138,28 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
     }
 `;
 
+export const DELETE_FOOD_MUTATION = `
+mutation DeleteFoodItemFull($foodItemId: Int!){
+    foodItemFull{
+        deleteFoodItemFull(foodItemId: $foodItemId){
+            foodItem {
+                id
+                name
+                createdAt
+            }
+            calorie {
+                calorieAmount
+            }
+            nutrient {
+                fat
+                protein
+                carbohydrates
+            }
+        }
+    }
+}
+`;
+
 export const GET_LAST_MEAL_ENTRIES_QUERY = `
 query GetLastMealEntries{
   mealEntry{

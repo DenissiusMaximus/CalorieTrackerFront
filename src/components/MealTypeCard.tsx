@@ -18,7 +18,6 @@ import {
   type Nutrients,
 } from "../utils/types";
 import { MealCard } from "./MealCard";
-import MealImage from "../assets/MealImage.png";
 import { useAppDispatch } from "../hooks/redux";
 import { setSelectedMealTypeId } from "../redux/slices/meal-entry";
 
