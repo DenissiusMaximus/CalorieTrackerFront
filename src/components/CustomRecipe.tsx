@@ -13,15 +13,17 @@ import { useEffect, useState } from "react";
 import { SearchFoodModal } from "./SearchFoodModal.tsx";
 import useModal from "../hooks/modal.tsx";
 import type { FoodFormData } from "../utils/foodTypes.ts";
-import { ModalId } from "../utils/types.ts";
+import { ActionStatus, ModalId } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
   addRecipe,
   removeIngredient,
   selectCurrentRecipe,
   selectIngredients,
-  selectRecipesLoading,
+  selectRecipesStatus,
+  selectRecipeMutateStatus,
   updateRecipe,
+  resetMutateStatus,
 } from "../redux/slices/recipe.ts";
 import {
   getNutrientsByIngredient,
@@ -54,9 +56,21 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
   });
 
   const recipe = useAppSelector(selectCurrentRecipe);
-  const isLoading = useAppSelector(selectRecipesLoading);
+  const fetchStatus = useAppSelector(selectRecipesStatus);
+  const mutateStatus = useAppSelector(selectRecipeMutateStatus);
   const ingredients = useAppSelector(selectIngredients);
   const name = watch("name");
+
+  useEffect(() => {
+    dispatch(resetMutateStatus());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (mutateStatus === ActionStatus.Success) {
+      navigate("/recipes");
+      dispatch(resetMutateStatus());
+    }
+  }, [mutateStatus, dispatch]);
 
   useEffect(() => {
     setValue("ingredients", ingredients);
@@ -88,7 +102,7 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
 
   const recipeNutrients = getNutrientsByIngredients(ingredients);
 
-  if (isLoading) {
+  if (fetchStatus === ActionStatus.Loading) {
     return (
       <PageTransition direction="left">
         <div className="w-full h-[calc(100dvh-85px)]">
@@ -98,7 +112,7 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
     );
   }
 
-  if (type === "edit" && !recipe && !isLoading) {
+  if (type === "edit" && !recipe && fetchStatus === ActionStatus.Error) {
     return (
       <PageTransition direction="left">
         <div className="w-full h-[calc(100dvh-85px)] flex items-center justify-center">
@@ -107,8 +121,6 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
       </PageTransition>
     );
   }
-
-  console.log(errors);
 
   return (
     <PageTransition direction="left">

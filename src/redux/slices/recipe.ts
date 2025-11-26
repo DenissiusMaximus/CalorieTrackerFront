@@ -3,23 +3,25 @@ import type {
   IngredientFoodInput,
   Recipe,
   RecipeInput,
+  StatusState,
   UpdateRecipeInput,
 } from "../../utils/types";
+import { ActionStatus } from "../../utils/types";
 import type { RootState } from "../store";
 
-interface RecipeState {
+interface RecipeState extends StatusState {
   recipes: Recipe[];
   recipe?: Recipe | null;
   ingredients: IngredientFoodInput[];
-  loading: boolean;
   error: string | null;
 }
 
 const initialState: RecipeState = {
+  fetchStatus: ActionStatus.Idle,
+  mutateStatus: ActionStatus.Idle,
   recipes: [],
   recipe: null,
   ingredients: [],
-  loading: false,
   error: null,
 };
 
@@ -29,12 +31,12 @@ const recipeSlice = createSlice({
   reducers: {
     fetchRecipe(state, _action: PayloadAction<number>) {
       state.error = null;
-      state.loading = true;
+      state.fetchStatus = ActionStatus.Loading;
       state.recipe = null;
       state.ingredients = [];
     },
     fetchRecipeFulfilled(state, action: PayloadAction<Recipe>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Success;
       state.recipe = action.payload;
       state.ingredients = action.payload.ingredients.map((ingredient) => ({
         foodItemId: ingredient.foodItem.id,
@@ -44,29 +46,31 @@ const recipeSlice = createSlice({
       }));
     },
     fetchRecipeRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     fetchRecipes(state) {
+      state.fetchStatus = ActionStatus.Loading;
       state.error = null;
     },
     fetchRecipesFulfilled(state, action: PayloadAction<Recipe[]>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Success;
       state.recipes = action.payload;
     },
     fetchRecipesRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     searchRecipes(state, _action: PayloadAction<string>) {
+      state.fetchStatus = ActionStatus.Loading;
       state.error = null;
     },
     searchRecipesFulfilled(state, action: PayloadAction<Recipe[]>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Success;
       state.recipes = action.payload;
     },
     searchRecipesRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     addIngredient: (state, action: PayloadAction<IngredientFoodInput>) => {
@@ -79,39 +83,43 @@ const recipeSlice = createSlice({
     },
     addRecipe: (state, _action: PayloadAction<RecipeInput>) => {
       state.error = null;
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
     addRecipeFulfilled: (state) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
       state.ingredients = [];
     },
     addRecipeRejected: (state, action: PayloadAction<string>) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     updateRecipe: (state, _action: PayloadAction<UpdateRecipeInput>) => {
       state.error = null;
+      state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
     updateRecipeFulfilled: (state) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
     },
     updateRecipeRejected: (state, action: PayloadAction<string>) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     deleteRecipe: (state, _action: PayloadAction<number>) => {
       state.error = null;
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
     deleteRecipeFulfilled: (state) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
     },
     deleteRecipeRejected: (state, action: PayloadAction<string>) => {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
+    },
+    resetMutateStatus: (state) => {
+      state.mutateStatus = ActionStatus.Idle;
     },
   },
 });
@@ -137,10 +145,14 @@ export const {
   deleteRecipe,
   deleteRecipeFulfilled,
   deleteRecipeRejected,
+  resetMutateStatus,
 } = recipeSlice.actions;
 
 export const selectCurrentRecipe = (state: RootState) => state.recipe.recipe;
-export const selectRecipesLoading = (state: RootState) => state.recipe.loading;
+export const selectRecipesStatus = (state: RootState) =>
+  state.recipe.fetchStatus;
+export const selectRecipeMutateStatus = (state: RootState) =>
+  state.recipe.mutateStatus;
 export const selectRecipes = (state: RootState) => state.recipe.recipes;
 export const selectIngredients = (state: RootState) => state.recipe.ingredients;
 
