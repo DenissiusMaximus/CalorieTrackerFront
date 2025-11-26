@@ -45,6 +45,12 @@ export interface AddCalorieLimitGraphQLResponse {
     };
 }
 
+export interface GetCalorieLimitByDateGraphQLResponse {
+    calorieLimit: {
+        getByDate: CalorieLimit;
+    };
+}
+
 export interface User {
     id: string;
     login: string;

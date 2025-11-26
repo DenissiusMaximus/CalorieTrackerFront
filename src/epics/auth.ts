@@ -1,33 +1,34 @@
 import {combineEpics, ofType} from "redux-observable";
 import {
-  switchMap,
-  from,
-  map,
-  of,
-  catchError,
-  debounceTime,
-  timer,
+    switchMap,
+    from,
+    map,
+    of,
+    catchError,
+    debounceTime,
+    timer,
 } from "rxjs";
 import type {AppEpic} from "../redux/store";
 import {
-  login,
-  loginFulfilled,
-  loginRejected,
-  refreshToken,
-  refreshTokenFulfilled,
-  refreshTokenRejected,
-  register,
-  registerFulfilled,
-  registerRejected,
-  checkLoginExists,
-  checkLoginExistsFulfilled,
-  checkLoginExistsRejected,
-  logout,
-  logoutFulfilled,
-  getUserRejected,
-  getUser,
-  getUserFulfilled,
-  logoutRejected, addCalorie, addCalorieFulfilled, addCalorieRejected,
+    login,
+    loginFulfilled,
+    loginRejected,
+    refreshToken,
+    refreshTokenFulfilled,
+    refreshTokenRejected,
+    register,
+    registerFulfilled,
+    registerRejected,
+    checkLoginExists,
+    checkLoginExistsFulfilled,
+    checkLoginExistsRejected,
+    logout,
+    logoutFulfilled,
+    getUserRejected,
+    getUser,
+    getUserFulfilled,
+    logoutRejected, addCalorie, addCalorieFulfilled, addCalorieRejected, getCalorieLimit, getCalorieLimitFulfilled,
+    getCalorieLimitRejected,
 } from "../redux/slices/auth";
 import AuthRepository from "../repositories/auth/AuthRepository";
 import secureLocalStorage from "react-secure-storage";
@@ -39,9 +40,9 @@ export const loginEpic: AppEpic = (action$) =>
         switchMap((action) =>
             from(AuthRepository.login(action.payload)).pipe(
                 map((data) => {
-                  localStorage.setItem("_at", data.user.login.accessToken);
-                  secureLocalStorage.setItem("_rt", data.user.login.refreshToken);
-                  return loginFulfilled(data.user.login);
+                    localStorage.setItem("_at", data.user.login.accessToken);
+                    secureLocalStorage.setItem("_rt", data.user.login.refreshToken);
+                    return loginFulfilled(data.user.login);
                 }),
                 catchError((err) => of(loginRejected(err.message)))
             )
@@ -52,63 +53,63 @@ export const refreshTokenEpic: AppEpic = (action$) =>
     action$.pipe(
         ofType(refreshToken.type),
         switchMap(() => {
-          const refreshToken = secureLocalStorage.getItem("_rt") as string;
+            const refreshToken = secureLocalStorage.getItem("_rt") as string;
 
-          if (!refreshToken) {
-            return of(refreshTokenRejected(""));
-          }
+            if (!refreshToken) {
+                return of(refreshTokenRejected(""));
+            }
 
-          return from(AuthRepository.refreshToken(refreshToken)).pipe(
-              map((data) => {
-                localStorage.setItem("_at", data.user.refreshToken);
-                return refreshTokenFulfilled(data.user.refreshToken);
-              }),
-              catchError((err) => {
-                if (err instanceof NetworkError) {
-                  return of(refreshTokenRejected(err.message));
-                }
+            return from(AuthRepository.refreshToken(refreshToken)).pipe(
+                map((data) => {
+                    localStorage.setItem("_at", data.user.refreshToken);
+                    return refreshTokenFulfilled(data.user.refreshToken);
+                }),
+                catchError((err) => {
+                    if (err instanceof NetworkError) {
+                        return of(refreshTokenRejected(err.message));
+                    }
 
-                localStorage.removeItem("_at");
-                secureLocalStorage.removeItem("_rt");
-                return of(refreshTokenRejected(err.message));
-              })
-          );
+                    localStorage.removeItem("_at");
+                    secureLocalStorage.removeItem("_rt");
+                    return of(refreshTokenRejected(err.message));
+                })
+            );
         })
     );
 
 export const registerEpic: AppEpic = (action$) =>
-  action$.pipe(
-    ofType(register.type),
-    switchMap((action) =>
-      from(AuthRepository.register(action.payload)).pipe(
-        map((data) => {
-          localStorage.setItem("_at", data.user.registration.accessToken);
-          secureLocalStorage.setItem(
-            "_rt",
-            data.user.registration.refreshToken
-          );
-          return registerFulfilled(data.user.registration);
-        }),
-        catchError((err) => of(registerRejected(err.message)))
-      )
-    )
-  );
+    action$.pipe(
+        ofType(register.type),
+        switchMap((action) =>
+            from(AuthRepository.register(action.payload)).pipe(
+                map((data) => {
+                    localStorage.setItem("_at", data.user.registration.accessToken);
+                    secureLocalStorage.setItem(
+                        "_rt",
+                        data.user.registration.refreshToken
+                    );
+                    return registerFulfilled(data.user.registration);
+                }),
+                catchError((err) => of(registerRejected(err.message)))
+            )
+        )
+    );
 
 export const logoutEpic: AppEpic = (action$) =>
     action$.pipe(
         ofType(logout.type),
         switchMap(() => {
-          const accessToken = localStorage.getItem("_at") as string;
-          const refreshToken = secureLocalStorage.getItem("_rt") as string;
+            const accessToken = localStorage.getItem("_at") as string;
+            const refreshToken = secureLocalStorage.getItem("_rt") as string;
 
-          return from(AuthRepository.logout({accessToken, refreshToken})).pipe(
-              map(() => {
-                localStorage.removeItem("_at");
-                secureLocalStorage.removeItem("_rt");
-                return logoutFulfilled();
-              }),
-              catchError((err) => of(logoutRejected(err.message)))
-          );
+            return from(AuthRepository.logout({accessToken, refreshToken})).pipe(
+                map(() => {
+                    localStorage.removeItem("_at");
+                    secureLocalStorage.removeItem("_rt");
+                    return logoutFulfilled();
+                }),
+                catchError((err) => of(logoutRejected(err.message)))
+            );
         })
     );
 
@@ -167,6 +168,19 @@ export const addCalorieEpic: AppEpic = (action$) =>
         )
     );
 
+export const getCalorieLimitEpic: AppEpic = (action$) =>
+    action$.pipe(
+        ofType(
+            getCalorieLimit.type
+        ),
+        switchMap((action) =>
+            from(AuthRepository.getCalorieLimitByDate(action.payload)).pipe(
+                map((data) => getCalorieLimitFulfilled(data)),
+                catchError((err) => of(getCalorieLimitRejected(err.message)))
+            )
+        )
+    );
+
 export default combineEpics(
     loginEpic,
     refreshTokenEpic,
@@ -175,5 +189,6 @@ export default combineEpics(
     logoutEpic,
     getUserInfoEpic,
     refreshTokenSchedulerEpic,
-    addCalorieEpic
+    addCalorieEpic,
+    getCalorieLimitEpic
 );

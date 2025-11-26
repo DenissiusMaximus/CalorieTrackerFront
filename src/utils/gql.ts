@@ -74,6 +74,18 @@ export const ADD_CALORIE_LIMIT_MUTATION = `
     }
 `;
 
+export const GET_CALORIE_LIMIT_BY_DATE_QUERY = `
+    query GetCalorieLimitByDate($date: DateTime!){
+        calorieLimit{
+            getByDate(date: $date){
+            id,
+            calorie,
+            createdAt,
+        }
+    }
+}
+`;
+
 export const LOGOUT_MUTATION = `
     mutation Logout($accessToken: String!, $refreshToken: String!){
         user {
