@@ -24,6 +24,7 @@ import {
 } from "../redux/slices/recipe";
 import { closeLastModal } from "../redux/slices/modal";
 import RecipeRepository from "../repositories/recipe/RecipeRepository";
+import { showNotification } from "../redux/slices/notifications";
 
 export const fetchRecipeEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -64,7 +65,7 @@ export const addRecipeEpic: AppEpic = (action$) =>
     ofType(addRecipe.type),
     switchMap((action) =>
       from(RecipeRepository.addRecipe(action.payload)).pipe(
-        map(() => addRecipeFulfilled()),
+        map((data) => addRecipeFulfilled(data.recipe.addRecipe)),
         catchError((error) => of(addRecipeRejected(error.message)))
       )
     )
@@ -75,7 +76,7 @@ export const updateRecipeEpic: AppEpic = (action$) =>
     ofType(updateRecipe.type),
     switchMap((action) =>
       from(RecipeRepository.updateRecipe(action.payload)).pipe(
-        map(() => updateRecipeFulfilled()),
+        map((data) => updateRecipeFulfilled(data.recipe.updateRecipe)),
         catchError((error) => of(updateRecipeRejected(error.message)))
       )
     )
@@ -86,7 +87,7 @@ export const deleteRecipeEpic: AppEpic = (action$) =>
     ofType(deleteRecipe.type),
     switchMap((action) =>
       from(RecipeRepository.deleteRecipe(action.payload)).pipe(
-        map(() => deleteRecipeFulfilled()),
+        map((data) => deleteRecipeFulfilled(data.recipe.deleteRecipe)),
         catchError((error) => of(deleteRecipeRejected(error.message)))
       )
     )
@@ -98,6 +99,52 @@ export const closeRecipeModalsEpic: AppEpic = (action$) =>
     map(() => closeLastModal())
   );
 
+export const recipeNotificationEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(
+      addRecipeFulfilled.type,
+      addRecipeRejected.type,
+      updateRecipeFulfilled.type,
+      updateRecipeRejected.type,
+      deleteRecipeFulfilled.type,
+      deleteRecipeRejected.type
+    ),
+    map((action) => {
+      switch (action.type) {
+        case addRecipeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Recipe '${action.payload.name}' added successfully`,
+          });
+        case addRecipeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to add recipe, try again later`,
+          });
+        case updateRecipeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Recipe '${action.payload.name}' updated successfully`,
+          });
+        case updateRecipeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to update recipe, try again later`,
+          });
+        case deleteRecipeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Recipe '${action.payload.name}' deleted successfully`,
+          });
+        case deleteRecipeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to delete recipe, try again later`,
+          });
+      }
+    })
+  );
+
 export default combineEpics(
   fetchRecipeEpic,
   fetchRecipesEpic,
@@ -105,5 +152,6 @@ export default combineEpics(
   addRecipeEpic,
   updateRecipeEpic,
   deleteRecipeEpic,
-  closeRecipeModalsEpic
+  closeRecipeModalsEpic,
+  recipeNotificationEpic
 );

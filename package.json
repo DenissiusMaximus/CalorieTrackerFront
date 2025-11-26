@@ -33,6 +33,7 @@
     "redux": "^5.0.1",
     "redux-observable": "^3.0.0-rc.2",
     "tailwind-scrollbar-hide": "^4.0.0",
+    "uuid": "^13.0.0",
     "zod": "^4.1.12"
   },
   "devDependencies": {
