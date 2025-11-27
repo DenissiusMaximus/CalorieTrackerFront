@@ -18,9 +18,10 @@ import useDate from "../hooks/date.tsx";
 import SelectSearch from "./SelectSearch.tsx";
 import { selectMealTypes } from "../redux/slices/meal-type.ts";
 import useModal from "../hooks/modal.tsx";
+import { MealEntryType } from "../utils/types.ts";
 
 interface AddFoodModalProps {
-  type?: "food" | "recipe" | "ingredient";
+  type?: "food" | "ingredient";
 }
 
 const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
@@ -55,7 +56,7 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
       setValue("mealTypeId", mealTypeId);
     }
     if (modalData) {
-      setValue("foodItemId", modalData.foodItem.id);
+      setValue("itemId", modalData.foodItem.id);
     }
   }, [mealTypeId, modalData, setValue]);
 
@@ -68,14 +69,20 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
   const weightGrams = watch("weightGrams");
 
   const onSubmit = (data: MealEntryFormData) => {
-    if (type === "food") {
-      dispatch(addMealEntry(data));
-    } else if (type === "ingredient") {
-      if (!modalData) return;
+    if (!modalData) return;
 
+    if (type === "food") {
+      dispatch(
+        addMealEntry({
+          ...data,
+          itemId: data.itemId,
+          type: MealEntryType.Food,
+        })
+      );
+    } else {
       dispatch(
         addIngredient({
-          foodItemId: data.foodItemId,
+          foodItemId: data.itemId,
           weightGrams: data.weightGrams,
           foodItem: modalData.foodItem,
           nutrients: {
@@ -88,8 +95,6 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
           },
         })
       );
-    } else if (type === "recipe") {
-      // NOTE: handle recipe addition here
     }
   };
 

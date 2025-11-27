@@ -108,8 +108,6 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
     );
   }
 
-  console.log(errors);
-
   return (
     <PageTransition direction="left">
       <form

@@ -266,7 +266,21 @@ export const GET_MEAL_ENTRIES_BY_DATE_QUERY = `
                             id
                             name,
                             createdAt
-                        }
+                        },
+                        weightGrams
+                    },
+                    recipes {
+                        recipe {
+                            name
+                        },
+                        recipeEntryId,
+                        nutritions {
+                            fat,
+                            protein,
+                            carbohydrates,
+                            calorieAmount,
+                        },
+                        weightGrams
                     }
                     consumedAt,
                 }
@@ -279,6 +293,14 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
     mutation DeleteFoodMealEntry($id: Int!) {
         mealEntry {
             deleteFoodEntry(id: $id)
+        }
+    }
+`;
+
+export const DELETE_RECIPE_MEAL_ENTRY_MUTATION = `
+    mutation DeleteRecipeMealEntry($id: Int!) {
+        mealEntry {
+            deleteRecipeEntry(id: $id)
         }
     }
 `;

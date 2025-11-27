@@ -1,36 +1,57 @@
-import {axiosGraph} from "../../utils/axios";
+import { axiosGraph } from "../../utils/axios";
 import {
-    ADD_MEAL_ENTRY_MUTATION,
-    DELETE_FOOD_MEAL_ENTRY_MUTATION,
-    GET_MEAL_ENTRIES_BY_DATE_QUERY, GET_LAST_MEAL_ENTRIES_QUERY,
+  ADD_MEAL_ENTRY_MUTATION,
+  DELETE_FOOD_MEAL_ENTRY_MUTATION,
+  GET_MEAL_ENTRIES_BY_DATE_QUERY,
+  GET_LAST_MEAL_ENTRIES_QUERY,
+  DELETE_RECIPE_MEAL_ENTRY_MUTATION,
 } from "../../utils/gql";
 import type {
-    MealEntryInput,
-    AddMealEntryGraphQLResponse,
-    GetMealEntriesGraphQLResponse, GetAllMealEntryGraphQLResponse,
+  MealEntryInput,
+  AddMealEntryGraphQLResponse,
+  GetMealEntriesGraphQLResponse,
+  GetAllMealEntryGraphQLResponse,
+  DeleteMealEntryInput,
 } from "../../utils/types";
-import type {IMealEntryRepository} from "./IMealEntryRepository";
+import { MealEntryType } from "../../utils/types";
+import type { IMealEntryRepository } from "./IMealEntryRepository";
 
 export class MealEntryRepository implements IMealEntryRepository {
-    async getMealEntries(date: string): Promise<GetMealEntriesGraphQLResponse> {
-        return await axiosGraph(GET_MEAL_ENTRIES_BY_DATE_QUERY, {date});
-    }
+  async getMealEntries(date: string): Promise<GetMealEntriesGraphQLResponse> {
+    return await axiosGraph(GET_MEAL_ENTRIES_BY_DATE_QUERY, { date });
+  }
 
-    async addMealEntry(
-        mealEntry: MealEntryInput
-    ): Promise<AddMealEntryGraphQLResponse> {
-        return await axiosGraph(ADD_MEAL_ENTRY_MUTATION, {mealEntry});
-    }
+  async addMealEntry(
+    mealEntry: MealEntryInput
+  ): Promise<AddMealEntryGraphQLResponse> {
+    return await axiosGraph(ADD_MEAL_ENTRY_MUTATION, {
+      mealEntry: {
+        mealTypeId: mealEntry.mealTypeId,
+        weightGrams: mealEntry.weightGrams,
+        consumedAt: mealEntry.consumedAt,
+        foodItemId:
+          mealEntry.type === MealEntryType.Food ? mealEntry.itemId : undefined,
+        recipeId:
+          mealEntry.type === MealEntryType.Recipe
+            ? mealEntry.itemId
+            : undefined,
+      },
+    });
+  }
 
-    async deleteMealEntry(mealEntryId: number): Promise<void> {
-        await axiosGraph(DELETE_FOOD_MEAL_ENTRY_MUTATION, {id: mealEntryId});
-    }
+  async deleteMealEntry(mealEntry: DeleteMealEntryInput): Promise<void> {
+    const mutation =
+      mealEntry.type === MealEntryType.Food
+        ? DELETE_FOOD_MEAL_ENTRY_MUTATION
+        : DELETE_RECIPE_MEAL_ENTRY_MUTATION;
+    await axiosGraph(mutation, { id: mealEntry.id });
+  }
 
-    async getAllFood(): Promise<GetAllMealEntryGraphQLResponse> {
-        return await axiosGraph<GetAllMealEntryGraphQLResponse>(
-            GET_LAST_MEAL_ENTRIES_QUERY
-        );
-    }
+  async getAllFood(): Promise<GetAllMealEntryGraphQLResponse> {
+    return await axiosGraph<GetAllMealEntryGraphQLResponse>(
+      GET_LAST_MEAL_ENTRIES_QUERY
+    );
+  }
 }
 
 export default new MealEntryRepository();

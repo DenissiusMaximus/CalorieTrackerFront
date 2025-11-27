@@ -59,6 +59,7 @@ const recipeSlice = createSlice({
       state.error = action.payload;
     },
     searchRecipes(state, _action: PayloadAction<string>) {
+      state.loading = true;
       state.error = null;
     },
     searchRecipesFulfilled(state, action: PayloadAction<Recipe[]>) {
