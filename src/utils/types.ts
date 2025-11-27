@@ -15,7 +15,8 @@ export enum ModalId {
   AddFood,
   AddRecipe,
   DeleteRecipe,
-  DeleteMealEntry,
+  DeleteFoodEntry,
+  DeleteRecipeEntry,
   Calendar,
   DeleteAccount,
   AddIngredient,
@@ -65,6 +66,12 @@ export interface AddCalorieLimitGraphQLResponse {
   calorieLimit: {
     add: CalorieLimit;
   };
+}
+
+export interface GetCalorieLimitByDateGraphQLResponse {
+    calorieLimit: {
+        getByDate: CalorieLimit;
+    };
 }
 
 export interface User {
@@ -182,12 +189,21 @@ export interface FoodEntry {
   nutritions: Nutrients;
   foodEntryId: number;
   foodItem: FoodItem;
+  weightGrams: number;
+}
+
+export interface RecipeEntry {
+  nutritions: Nutrients;
+  recipeEntryId: number;
+  recipe: Recipe;
+  weightGrams: number;
 }
 
 export interface MealEntry {
   mealType: MealType;
   nutritions: Nutrients;
   foodItems: FoodEntry[];
+  recipes: RecipeEntry[];
   consumedAt: string;
 }
 
@@ -196,11 +212,22 @@ export interface MealEntryFull {
   mealEntries: MealEntry[];
 }
 
+export enum MealEntryType {
+  Food = 0,
+  Recipe = 1,
+}
+
 export interface MealEntryInput {
-  foodItemId: number;
+  itemId: number;
+  type: MealEntryType;
   mealTypeId: number;
   weightGrams: number;
   consumedAt: string;
+}
+
+export interface DeleteMealEntryInput {
+  id: number;
+  type: MealEntryType;
 }
 
 export interface AddMealEntryGraphQLResponse {

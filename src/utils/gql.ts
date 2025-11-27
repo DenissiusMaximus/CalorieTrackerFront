@@ -74,6 +74,18 @@ export const ADD_CALORIE_LIMIT_MUTATION = `
     }
 `;
 
+export const GET_CALORIE_LIMIT_BY_DATE_QUERY = `
+    query GetCalorieLimitByDate($date: DateTime!){
+        calorieLimit{
+            getByDate(date: $date){
+            id,
+            calorie,
+            createdAt,
+        }
+    }
+}
+`;
+
 export const LOGOUT_MUTATION = `
     mutation Logout($accessToken: String!, $refreshToken: String!){
         user {
@@ -136,6 +148,28 @@ export const SEARCH_FOOD_BY_NAME_QUERY = `
             }
         }
     }
+`;
+
+export const DELETE_FOOD_MUTATION = `
+mutation DeleteFoodItemFull($foodItemId: Int!){
+    foodItemFull{
+        deleteFoodItemFull(foodItemId: $foodItemId){
+            foodItem {
+                id
+                name
+                createdAt
+            }
+            calorie {
+                calorieAmount
+            }
+            nutrient {
+                fat
+                protein
+                carbohydrates
+            }
+        }
+    }
+}
 `;
 
 export const GET_LAST_MEAL_ENTRIES_QUERY = `
@@ -266,7 +300,21 @@ export const GET_MEAL_ENTRIES_BY_DATE_QUERY = `
                             id
                             name,
                             createdAt
-                        }
+                        },
+                        weightGrams
+                    },
+                    recipes {
+                        recipe {
+                            name
+                        },
+                        recipeEntryId,
+                        nutritions {
+                            fat,
+                            protein,
+                            carbohydrates,
+                            calorieAmount,
+                        },
+                        weightGrams
                     }
                     consumedAt,
                 }
@@ -279,6 +327,14 @@ export const DELETE_FOOD_MEAL_ENTRY_MUTATION = `
     mutation DeleteFoodMealEntry($id: Int!) {
         mealEntry {
             deleteFoodEntry(id: $id)
+        }
+    }
+`;
+
+export const DELETE_RECIPE_MEAL_ENTRY_MUTATION = `
+    mutation DeleteRecipeMealEntry($id: Int!) {
+        mealEntry {
+            deleteRecipeEntry(id: $id)
         }
     }
 `;
