@@ -1,19 +1,37 @@
 import Header from "../components/header.tsx";
 import Input from "../components/input.tsx";
 import FoodPlus from "../assets/food_plus.svg?react";
-import Search from "../assets/search.svg?react";
 import Plus from "../assets/plus.svg?react";
+import SearchIllustration from "../assets/search_Illustration.svg?react";
 import Button from "../components/Button";
 import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
-import SushiImage from "../assets/sushi.png";
 import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
-import { ModalId } from "../utils/types.ts";
+import { ModalId, type Recipe } from "../utils/types.ts";
+import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
+import {
+  fetchRecipe,
+  searchRecipes,
+  selectRecipes,
+} from "../redux/slices/recipe.ts";
+import NotFound from "../components/NotFound.tsx";
 
 const RecipesPage = () => {
-  const { openModal } = useModal();
+  const dispatch = useAppDispatch();
+  const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
+  const recipes = useAppSelector(selectRecipes);
+
+  const handleEditRecipe = (id: number) => {
+    dispatch(fetchRecipe(id));
+    navigate("edit");
+  };
+
+  const handleSearchChange = (query: string) => {
+    if (query.trim() === "") return;
+    dispatch(searchRecipes(query));
+  };
 
   return (
     <div className="w-full">
@@ -25,46 +43,42 @@ const RecipesPage = () => {
             placeholder="Search for recipes"
             name="search"
             className="w-full"
+            onChange={(e) => handleSearchChange(e.target.value)}
           />
-          <button className="w-11 h-11 flex items-center justify-center bg-brand-50 rounded-full shrink-0">
-            <Search className="w-6 h-6 text-white" />
-          </button>
         </div>
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
       <div className="mt-[15px]">
-        {/* <NotFound
-            title="Your don`t have your own recipes"
-            description="Use the search  to find recipes"
+        {recipes.length === 0 ? (
+          <NotFound
+            title="No recipes found"
+            description="Use the search to find recipes"
             illustration={<SearchIllustration />}
-          /> */}
-        <div className="space-y-4">
-          <SearchResults title="Results found" count={3} />
-          <div className="w-full flex flex-col gap-3">
-            <MealCard
-              image={SushiImage}
-              name="Sushi"
-              calories="224 cal"
-              protein="22g"
-              carbs="22g"
-              fats="22g"
-              time="100g"
-              ActionButtonIcon={Plus}
-              onActionButtonClick={() => openModal(ModalId.AddFood)}
-            />
-            <MealCard
-              image={SushiImage}
-              name="Sushi"
-              calories="224 cal"
-              protein="22g"
-              carbs="22g"
-              fats="22g"
-              time="100g"
-              ActionButtonIcon={Plus}
-              onActionButtonClick={() => openModal(ModalId.AddFood)}
-            />
+          />
+        ) : (
+          <div className="space-y-4">
+            <SearchResults title="Results found" count={recipes.length} />
+            <div className="w-full flex flex-col gap-3">
+              {recipes.map((recipe) => (
+                <MealCard
+                  key={recipe.id}
+                  name={recipe.name}
+                  calories={`${recipe.nutritions?.calorieAmount ?? 0} kcal`}
+                  protein={`${recipe.nutritions?.protein ?? 0}g`}
+                  carbs={`${recipe.nutritions?.carbohydrates ?? 0}g`}
+                  fats={`${recipe.nutritions?.fat ?? 0}g`}
+                  time={`${recipe.weightGrams ?? 0} g`}
+                  ActionButtonIcon={Plus}
+                  onActionButtonClick={() => openModal(ModalId.AddRecipe)}
+                  onEditButtonClick={() => handleEditRecipe(recipe.id)}
+                  onDeleteButtonClick={() =>
+                    openModal(ModalId.DeleteRecipe, recipe)
+                  }
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

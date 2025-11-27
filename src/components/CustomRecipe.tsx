@@ -13,18 +13,27 @@ import { useEffect, useState } from "react";
 import { SearchFoodModal } from "./SearchFoodModal.tsx";
 import useModal from "../hooks/modal.tsx";
 import type { FoodFormData } from "../utils/foodTypes.ts";
-import { ModalId } from "../utils/types.ts";
+import { ActionStatus, ModalId } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
   addRecipe,
   removeIngredient,
+  selectCurrentRecipe,
   selectIngredients,
+  selectRecipesStatus,
+  selectRecipeMutateStatus,
+  updateRecipe,
+  resetMutateStatus,
 } from "../redux/slices/recipe.ts";
-import { getNutrientsByIngredients } from "../utils/func.ts";
+import {
+  getNutrientsByIngredient,
+  getNutrientsByIngredients,
+} from "../utils/func.ts";
 import NotFound from "./NotFound.tsx";
 import { useForm } from "react-hook-form";
 import { type RecipeFormData, recipeSchema } from "../utils/validations.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Loader from "./Loader.tsx";
 
 interface RecipeProps {
   headerTitle: string;
@@ -40,15 +49,39 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
     register,
     handleSubmit,
     formState: { errors },
+    watch,
     setValue,
   } = useForm<RecipeFormData>({
     resolver: zodResolver(recipeSchema),
   });
+
+  const recipe = useAppSelector(selectCurrentRecipe);
+  const fetchStatus = useAppSelector(selectRecipesStatus);
+  const mutateStatus = useAppSelector(selectRecipeMutateStatus);
   const ingredients = useAppSelector(selectIngredients);
+  const name = watch("name");
+
+  useEffect(() => {
+    dispatch(resetMutateStatus());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (mutateStatus === ActionStatus.Success) {
+      navigate("/recipes");
+      dispatch(resetMutateStatus());
+    }
+  }, [mutateStatus, dispatch]);
 
   useEffect(() => {
     setValue("ingredients", ingredients);
-  }, [ingredients]);
+  }, [ingredients, setValue]);
+
+  useEffect(() => {
+    if (type === "edit" && recipe) {
+      setValue("name", recipe.name);
+      setValue("description", recipe.description || "");
+    }
+  }, [type, recipe, setValue]);
 
   const handleFoodClick = (food: FoodFormData) => {
     openModal(ModalId.AddIngredient, food);
@@ -57,10 +90,37 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
   const onSubmit = (data: RecipeFormData) => {
     if (type === "create") {
       dispatch(addRecipe(data));
+    } else if (type === "edit" && recipe) {
+      dispatch(
+        updateRecipe({
+          ...data,
+          id: recipe.id,
+        })
+      );
     }
   };
 
   const recipeNutrients = getNutrientsByIngredients(ingredients);
+
+  if (fetchStatus === ActionStatus.Loading) {
+    return (
+      <PageTransition direction="left">
+        <div className="w-full h-[calc(100dvh-85px)]">
+          <Loader />
+        </div>
+      </PageTransition>
+    );
+  }
+
+  if (type === "edit" && !recipe && fetchStatus === ActionStatus.Error) {
+    return (
+      <PageTransition direction="left">
+        <div className="w-full h-[calc(100dvh-85px)] flex items-center justify-center">
+          <NotFound title="Recipe not found" />
+        </div>
+      </PageTransition>
+    );
+  }
 
   return (
     <PageTransition direction="left">
@@ -75,6 +135,7 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
         />
         <Input
           icon={<FoodPlus className="text-gray-500" />}
+          value={name}
           {...register("name")}
           label="Recipe name"
           error={errors.name?.message}
@@ -115,14 +176,16 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
           {ingredients.map((ingredient) => {
             const foodItem = ingredient.foodItem;
 
+            const nutrients = getNutrientsByIngredient(ingredient);
+
             return (
               <MealCard
                 key={ingredient.foodItemId}
                 name={foodItem.name}
-                calories={`${ingredient.nutrients.calorieAmount} cal`}
-                carbs={`${ingredient.nutrients.carbohydrates} g`}
-                fats={`${ingredient.nutrients.fat} g`}
-                protein={`${ingredient.nutrients.protein} g`}
+                calories={`${Math.round(nutrients.calorieAmount)} cal`}
+                carbs={`${nutrients.carbohydrates.toFixed(1)} g`}
+                fats={`${nutrients.fat.toFixed(1)} g`}
+                protein={`${nutrients.protein.toFixed(1)} g`}
                 time={`${ingredient.weightGrams} g`}
                 ActionButtonIcon={Trash}
                 onActionButtonClick={() =>
