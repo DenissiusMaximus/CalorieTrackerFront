@@ -86,7 +86,7 @@ const recipeSlice = createSlice({
       state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
-    addRecipeFulfilled: (state) => {
+    addRecipeFulfilled: (state, _action: PayloadAction<Recipe>) => {
       state.mutateStatus = ActionStatus.Success;
       state.ingredients = [];
     },
@@ -99,7 +99,7 @@ const recipeSlice = createSlice({
       state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
-    updateRecipeFulfilled: (state) => {
+    updateRecipeFulfilled: (state, _action: PayloadAction<Recipe>) => {
       state.mutateStatus = ActionStatus.Success;
     },
     updateRecipeRejected: (state, action: PayloadAction<string>) => {
@@ -111,7 +111,7 @@ const recipeSlice = createSlice({
       state.mutateStatus = ActionStatus.Loading;
       state.recipes = [];
     },
-    deleteRecipeFulfilled: (state) => {
+    deleteRecipeFulfilled: (state, _action: PayloadAction<Recipe>) => {
       state.mutateStatus = ActionStatus.Success;
     },
     deleteRecipeRejected: (state, action: PayloadAction<string>) => {

@@ -42,6 +42,15 @@ export interface StatusState {
   mutateStatus: ActionStatus;
 }
 
+export type NotificationType = "success" | "warning" | "error" | "info";
+
+export interface Notification {
+  id: string;
+  type: NotificationType;
+  message: string;
+  duration?: number;
+}
+
 export interface GraphQLResponse<T> {
   data: T;
   errors?: any[];
@@ -279,6 +288,12 @@ export interface UpdateRecipeInput extends RecipeInput {
 export interface AddRecipeGraphQLResponse {
   recipe: {
     addRecipe: Recipe;
+  };
+}
+
+export interface UpdateRecipeGraphQLResponse {
+  recipe: {
+    updateRecipe: Recipe;
   };
 }
 

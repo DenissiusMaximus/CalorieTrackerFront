@@ -14,6 +14,7 @@ import type {
   DeleteRecipeGraphQLResponse,
   GetRecipeGraphQLResponse,
   UpdateRecipeInput,
+  UpdateRecipeGraphQLResponse,
 } from "../../utils/types";
 import type { IRecipeRepository } from "./IRecipeRepository";
 
@@ -36,7 +37,7 @@ export class RecipeRepository implements IRecipeRepository {
 
   async updateRecipe(
     recipe: UpdateRecipeInput
-  ): Promise<AddRecipeGraphQLResponse> {
+  ): Promise<UpdateRecipeGraphQLResponse> {
     return await axiosGraph(UPDATE_RECIPE_MUTATION, { recipe });
   }
 
