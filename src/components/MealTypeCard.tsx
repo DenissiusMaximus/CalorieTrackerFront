@@ -16,6 +16,7 @@ import {
   type FoodEntry,
   type MealType,
   type Nutrients,
+  type RecipeEntry,
 } from "../utils/types";
 import { MealCard } from "./MealCard";
 import { useAppDispatch } from "../hooks/redux";
@@ -25,16 +26,18 @@ interface MealTypeCardProps {
   mealType: MealType;
   nutrients: Nutrients;
   foodEntryItems: FoodEntry[];
+  recipeEntryItems: RecipeEntry[];
 }
 
 const MealTypeCard = ({
   mealType,
   nutrients,
   foodEntryItems,
+  recipeEntryItems,
 }: MealTypeCardProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { openModal } = useModal<MealType | FoodEntry>();
+  const { openModal } = useModal<MealType | FoodEntry | RecipeEntry>();
 
   const [offsetX, setOffsetX] = useState(0);
   const maxOffset = 90;
@@ -133,12 +136,28 @@ const MealTypeCard = ({
           carbs={`${foodEntryItem.nutritions.carbohydrates}g`}
           fats={`${foodEntryItem.nutritions.fat}g`}
           protein={`${foodEntryItem.nutritions.protein}g`}
-          time={"10:00"}
+          time={`${foodEntryItem.weightGrams} g`}
           onActionButtonClick={() =>
-            openModal(ModalId.DeleteMealEntry, foodEntryItem)
+            openModal(ModalId.DeleteFoodEntry, foodEntryItem)
           }
         />
       ))}
+      {recipeEntryItems &&
+        recipeEntryItems.map((recipeEntryItem) => (
+          <MealCard
+            key={recipeEntryItem.recipeEntryId}
+            // image={MealImage}
+            name={recipeEntryItem.recipe.name}
+            calories={`${recipeEntryItem.nutritions.calorieAmount} kcal`}
+            carbs={`${recipeEntryItem.nutritions.carbohydrates}g`}
+            fats={`${recipeEntryItem.nutritions.fat}g`}
+            protein={`${recipeEntryItem.nutritions.protein}g`}
+            time={`${recipeEntryItem.weightGrams} g`}
+            onActionButtonClick={() =>
+              openModal(ModalId.DeleteRecipeEntry, recipeEntryItem)
+            }
+          />
+        ))}
     </div>
   );
 };

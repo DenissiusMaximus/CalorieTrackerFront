@@ -1,16 +1,21 @@
 import useModal from "../hooks/modal";
 import { useAppDispatch } from "../hooks/redux";
 import { deleteMealEntry } from "../redux/slices/meal-entry";
-import type { FoodEntry } from "../utils/types";
+import { MealEntryType, type FoodEntry } from "../utils/types";
 import ActionSheet from "./ActionSheet";
 
-const DeleteMealEntryAction = () => {
+const DeleteFoodEntryAction = () => {
   const dispatch = useAppDispatch();
   const { data: currentFoodEntry } = useModal<FoodEntry>();
 
   const handleDelete = () => {
     if (!currentFoodEntry) return;
-    dispatch(deleteMealEntry(currentFoodEntry.foodEntryId));
+    dispatch(
+      deleteMealEntry({
+        id: currentFoodEntry.foodEntryId,
+        type: MealEntryType.Food,
+      })
+    );
   };
 
   return (
@@ -28,4 +33,4 @@ const DeleteMealEntryAction = () => {
   );
 };
 
-export default DeleteMealEntryAction;
+export default DeleteFoodEntryAction;

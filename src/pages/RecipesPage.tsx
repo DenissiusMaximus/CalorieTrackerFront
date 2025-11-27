@@ -14,14 +14,23 @@ import {
   fetchRecipe,
   searchRecipes,
   selectRecipes,
+  selectRecipesLoading,
 } from "../redux/slices/recipe.ts";
 import NotFound from "../components/NotFound.tsx";
+import { useEffect, useState } from "react";
+import LoaderPulse from "../components/LoaderPulse.tsx";
 
 const RecipesPage = () => {
   const dispatch = useAppDispatch();
   const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
   const recipes = useAppSelector(selectRecipes);
+  const isLoading = useAppSelector(selectRecipesLoading);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    dispatch(searchRecipes(searchQuery));
+  }, [searchQuery, dispatch]);
 
   const handleEditRecipe = (id: number) => {
     dispatch(fetchRecipe(id));
@@ -29,12 +38,11 @@ const RecipesPage = () => {
   };
 
   const handleSearchChange = (query: string) => {
-    if (query.trim() === "") return;
-    dispatch(searchRecipes(query));
+    setSearchQuery(query);
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full h-full flex flex-col">
       <Header title="Recipes" />
       <div className="mt-5 space-y-[15px]">
         <div className="flex items-center gap-3 w-full">
@@ -48,16 +56,34 @@ const RecipesPage = () => {
         </div>
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
-      <div className="mt-[15px]">
-        {recipes.length === 0 ? (
+      <div className="mt-[15px] h-full">
+        {recipes.length === 0 && searchQuery !== "" && isLoading && (
+          <LoaderPulse />
+        )}
+        {recipes.length === 0 && searchQuery !== "" && !isLoading && (
           <NotFound
             title="No recipes found"
             description="Use the search to find recipes"
             illustration={<SearchIllustration />}
           />
-        ) : (
+        )}
+        {recipes.length === 0 && searchQuery === "" && !isLoading && (
+          <NotFound
+            title="No recipes"
+            description="Add your first custom recipe"
+            illustration={<SearchIllustration />}
+          />
+        )}
+        {recipes.length > 0 && (
           <div className="space-y-4">
-            <SearchResults title="Results found" count={recipes.length} />
+            <SearchResults
+              title={
+                searchQuery !== "" && !isLoading
+                  ? "Results found"
+                  : "Own recipes"
+              }
+              count={recipes.length}
+            />
             <div className="w-full flex flex-col gap-3">
               {recipes.map((recipe) => (
                 <MealCard
@@ -69,7 +95,9 @@ const RecipesPage = () => {
                   fats={`${recipe.nutritions?.fat ?? 0}g`}
                   time={`${recipe.weightGrams ?? 0} g`}
                   ActionButtonIcon={Plus}
-                  onActionButtonClick={() => openModal(ModalId.AddRecipe)}
+                  onActionButtonClick={() =>
+                    openModal(ModalId.AddRecipe, recipe)
+                  }
                   onEditButtonClick={() => handleEditRecipe(recipe.id)}
                   onDeleteButtonClick={() =>
                     openModal(ModalId.DeleteRecipe, recipe)
