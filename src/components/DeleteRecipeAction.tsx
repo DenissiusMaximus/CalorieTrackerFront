@@ -1,17 +1,33 @@
+import { useEffect } from "react";
 import useModal from "../hooks/modal";
-import { useAppDispatch } from "../hooks/redux";
-import { deleteRecipe } from "../redux/slices/recipe";
-import type { Recipe } from "../utils/types";
+import { useAppDispatch, useAppSelector } from "../hooks/redux";
+import {
+  deleteRecipe,
+  resetMutateStatus,
+  selectRecipeMutateStatus,
+} from "../redux/slices/recipe";
+import { ActionStatus, type Recipe } from "../utils/types";
 import ActionSheet from "./ActionSheet";
 
 const DeleteRecipeAction = () => {
   const dispatch = useAppDispatch();
+  const mutateStatus = useAppSelector(selectRecipeMutateStatus);
   const { data: currentRecipe } = useModal<Recipe>();
 
   const handleDelete = () => {
     if (!currentRecipe) return;
     dispatch(deleteRecipe(currentRecipe.id));
   };
+
+  useEffect(() => {
+    dispatch(resetMutateStatus());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (mutateStatus === ActionStatus.Success) {
+      dispatch(resetMutateStatus());
+    }
+  }, [mutateStatus, dispatch]);
 
   return (
     <ActionSheet

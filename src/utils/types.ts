@@ -30,6 +30,18 @@ export enum DateRanges {
   ThisMonth = "This Month",
 }
 
+export enum ActionStatus {
+  Idle = "idle",
+  Loading = "loading",
+  Success = "success",
+  Error = "error",
+}
+
+export interface StatusState {
+  fetchStatus: ActionStatus;
+  mutateStatus: ActionStatus;
+}
+
 export interface GraphQLResponse<T> {
   data: T;
   errors?: any[];
@@ -45,6 +57,12 @@ export interface AddCalorieLimitGraphQLResponse {
   calorieLimit: {
     add: CalorieLimit;
   };
+}
+
+export interface GetCalorieLimitByDateGraphQLResponse {
+    calorieLimit: {
+        getByDate: CalorieLimit;
+    };
 }
 
 export interface User {
