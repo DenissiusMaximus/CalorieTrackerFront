@@ -1,16 +1,20 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { MealType, MealTypeInput } from "../../utils/types";
+import {
+  ActionStatus,
+  type MealType,
+  type MealTypeInput,
+  type StatusState,
+} from "../../utils/types";
 import type { RootState } from "../store";
 
-interface MealTypeState {
+interface MealTypeState extends StatusState {
   mealTypes: MealType[];
-  loading: boolean;
-  error: string | null;
 }
 
 const initialState: MealTypeState = {
   mealTypes: [],
-  loading: false,
+  fetchStatus: ActionStatus.Idle,
+  mutateStatus: ActionStatus.Idle,
   error: null,
 };
 
@@ -19,33 +23,33 @@ const mealTypeSlice = createSlice({
   initialState,
   reducers: {
     fetchMealTypes(state) {
-      state.loading = true;
+      state.fetchStatus = ActionStatus.Loading;
       state.error = null;
     },
     fetchMealTypesFulfilled(state, action: PayloadAction<MealType[]>) {
+      state.fetchStatus = ActionStatus.Success;
       state.mealTypes = action.payload;
-      state.loading = false;
       state.error = null;
     },
     fetchMealTypesRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     addMealType(state, _action: PayloadAction<MealTypeInput>) {
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.error = null;
     },
     addMealTypeFulfilled(state, action: PayloadAction<MealType>) {
+      state.mutateStatus = ActionStatus.Success;
       state.mealTypes.push(action.payload);
-      state.loading = false;
       state.error = null;
     },
     addMealTypeRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     updateMealType(state, _action: PayloadAction<MealTypeInput>) {
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.error = null;
     },
     updateMealTypeFulfilled(state, action: PayloadAction<MealType>) {
@@ -57,27 +61,33 @@ const mealTypeSlice = createSlice({
         state.mealTypes[index] = action.payload;
       }
 
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
       state.error = null;
     },
     updateMealTypeRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     deleteMealType(state, _action: PayloadAction<number>) {
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.error = null;
     },
     deleteMealTypeFulfilled(state, action: PayloadAction<MealType>) {
       state.mealTypes = state.mealTypes.filter(
         (mt) => mt.id !== action.payload.id
       );
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
       state.error = null;
     },
     deleteMealTypeRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
+    },
+    resetFetchStatus: (state) => {
+      state.fetchStatus = ActionStatus.Idle;
+    },
+    resetMutateStatus: (state) => {
+      state.mutateStatus = ActionStatus.Idle;
     },
   },
 });
@@ -95,6 +105,8 @@ export const {
   deleteMealType,
   deleteMealTypeFulfilled,
   deleteMealTypeRejected,
+  resetFetchStatus,
+  resetMutateStatus,
 } = mealTypeSlice.actions;
 
 export type MealTypeAction = ReturnType<
@@ -102,5 +114,9 @@ export type MealTypeAction = ReturnType<
 >;
 
 export const selectMealTypes = (state: RootState) => state.mealType.mealTypes;
+export const selectMealTypeFetchStatus = (state: RootState) =>
+  state.mealType.fetchStatus;
+export const selectMealTypeMutateStatus = (state: RootState) =>
+  state.mealType.mutateStatus;
 
 export default mealTypeSlice.reducer;
