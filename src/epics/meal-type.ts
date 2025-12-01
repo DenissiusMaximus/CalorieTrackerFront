@@ -17,6 +17,7 @@ import {
 import type { AppEpic } from "../redux/store";
 import MealTypeRepository from "../repositories/meal-type/MealTypeRepository";
 import { closeLastModal } from "../redux/slices/modal";
+import { showNotification } from "../redux/slices/notifications";
 
 export const fetchMealTypesEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -72,10 +73,57 @@ export const closeMealTypeModalEpic: AppEpic = (action$) =>
     map(() => closeLastModal())
   );
 
+export const mealTypeNotificationEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(
+      addMealTypeFulfilled.type,
+      addMealTypeRejected.type,
+      updateMealTypeFulfilled.type,
+      updateMealTypeRejected.type,
+      deleteMealTypeFulfilled.type,
+      deleteMealTypeRejected.type
+    ),
+    map((action) => {
+      switch (action.type) {
+        case addMealTypeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Meal type '${action.payload.name}' added successfully`,
+          });
+        case addMealTypeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to add meal type, try again later`,
+          });
+        case updateMealTypeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Meal type '${action.payload.name}' updated successfully`,
+          });
+        case updateMealTypeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to update meal type, try again later`,
+          });
+        case deleteMealTypeFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: `Meal type '${action.payload.name}' deleted successfully`,
+          });
+        case deleteMealTypeRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Failed to delete meal type, try again later`,
+          });
+      }
+    })
+  );
+
 export default combineEpics(
   fetchMealTypesEpic,
   addMealTypeEpic,
   updateMealTypeEpic,
   deleteMealTypeEpic,
-  closeMealTypeModalEpic
+  closeMealTypeModalEpic,
+  mealTypeNotificationEpic
 );
