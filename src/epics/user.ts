@@ -24,6 +24,7 @@ import {
   getCalorieLimitRejected,
 } from "../redux/slices/user";
 import UserRepository from "../repositories/user/UserRepository";
+import { showNotification } from "../redux/slices/notifications";
 
 export const setUserEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -87,10 +88,31 @@ export const getCalorieLimitEpic: AppEpic = (action$) =>
     )
   );
 
+export const userNotificationEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(addCalorieFulfilled.type, addCalorieRejected.type),
+    map((action) => {
+      switch (action.type) {
+        case addCalorieFulfilled.type:
+          return showNotification({
+            type: "success",
+            message: "Daily calorie intake updated successfully",
+          });
+        case addCalorieRejected.type:
+          return showNotification({
+            type: "error",
+            message: "Failed to update daily calorie intake, try again later",
+          });
+      }
+    })
+  );
+
 export default combineEpics(
   setUserEpic,
+  resetUserEpic,
   checkLoginExistsEpic,
   getUserInfoEpic,
   addCalorieEpic,
-  getCalorieLimitEpic
+  getCalorieLimitEpic,
+  userNotificationEpic
 );
