@@ -17,11 +17,11 @@ interface RecipeState extends StatusState {
 }
 
 const initialState: RecipeState = {
-  fetchStatus: ActionStatus.Idle,
-  mutateStatus: ActionStatus.Idle,
   recipes: [],
   recipe: null,
   ingredients: [],
+  mutateStatus: ActionStatus.Idle,
+  fetchStatus: ActionStatus.Idle,
   error: null,
 };
 
@@ -118,6 +118,9 @@ const recipeSlice = createSlice({
       state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
+    resetFetchStatus: (state) => {
+      state.fetchStatus = ActionStatus.Idle;
+    },
     resetMutateStatus: (state) => {
       state.mutateStatus = ActionStatus.Idle;
     },
@@ -146,10 +149,11 @@ export const {
   deleteRecipeFulfilled,
   deleteRecipeRejected,
   resetMutateStatus,
+  resetFetchStatus,
 } = recipeSlice.actions;
 
 export const selectCurrentRecipe = (state: RootState) => state.recipe.recipe;
-export const selectRecipesStatus = (state: RootState) =>
+export const selectRecipesFetchStatus = (state: RootState) =>
   state.recipe.fetchStatus;
 export const selectRecipeMutateStatus = (state: RootState) =>
   state.recipe.mutateStatus;

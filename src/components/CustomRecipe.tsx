@@ -20,7 +20,7 @@ import {
   removeIngredient,
   selectCurrentRecipe,
   selectIngredients,
-  selectRecipesStatus,
+  selectRecipesFetchStatus,
   selectRecipeMutateStatus,
   updateRecipe,
   resetMutateStatus,
@@ -57,14 +57,14 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
   });
 
   const recipe = useAppSelector(selectCurrentRecipe);
-  const fetchStatus = useAppSelector(selectRecipesStatus);
+  const fetchStatus = useAppSelector(selectRecipesFetchStatus);
   const ingredients = useAppSelector(selectIngredients);
   const name = watch("name");
 
   useStatusEffect({
     selectStatus: selectRecipeMutateStatus,
     resetAction: resetMutateStatus,
-    onSuccess: () => navigate("/settings"),
+    onSuccess: () => navigate("/recipes"),
   });
 
   useEffect(() => {

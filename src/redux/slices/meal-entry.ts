@@ -67,22 +67,6 @@ const mealEntrySlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
-    loadAllFood: (state) => {
-      state.loading = true;
-      state.error = null;
-    },
-    loadAllFoodSuccess: (state, action: PayloadAction<MealEntryFull>) => {
-      state.loading = false;
-      state.mealEntry = action.payload;
-    },
-    loadAllFoodFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false;
-      state.error = action.payload;
-    },
-    clearFoods: (state) => {
-      state.mealEntry = null;
-      state.loading = false;
-    },
   },
 });
 
@@ -98,10 +82,6 @@ export const {
   deleteMealEntry,
   deleteMealEntryFulfilled,
   deleteMealEntryRejected,
-  loadAllFood,
-  loadAllFoodSuccess,
-  loadAllFoodFailure,
-  clearFoods,
 } = mealEntrySlice.actions;
 
 export const selectCurrentDate = (state: RootState) =>

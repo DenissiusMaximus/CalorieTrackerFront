@@ -10,7 +10,6 @@ import { fetchMealTypes } from "../redux/slices/meal-type.ts";
 import MealTypeCard from "../components/MealTypeCard.tsx";
 import DailyMealsHeader from "../components/DailyMealsHeader.tsx";
 import {
-  clearFoods,
   fetchMealEntries,
   selectMealEntry,
 } from "../redux/slices/meal-entry.ts";
@@ -24,7 +23,6 @@ export const MainPage = () => {
   const mealEntry = useAppSelector(selectMealEntry);
 
   useEffect(() => {
-    dispatch(clearFoods());
     dispatch(fetchMealTypes());
     dispatch(fetchMealEntries());
   }, [dispatch]);

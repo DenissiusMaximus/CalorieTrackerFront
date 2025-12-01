@@ -1,5 +1,13 @@
 import { combineEpics, ofType } from "redux-observable";
-import { switchMap, from, map, of, catchError, debounceTime } from "rxjs";
+import {
+  switchMap,
+  from,
+  map,
+  of,
+  catchError,
+  debounceTime,
+  takeUntil,
+} from "rxjs";
 import type { AppEpic } from "../redux/store";
 import {
   addIngredient,
@@ -42,6 +50,7 @@ export const fetchRecipesEpic: AppEpic = (action$) =>
     ofType(fetchRecipes.type, deleteRecipeFulfilled.type),
     switchMap(() =>
       from(RecipeRepository.getRecipes()).pipe(
+        takeUntil(action$.pipe(ofType(searchRecipes.type))),
         map((data) => fetchRecipesFulfilled(data.recipe.recipes)),
         catchError((error) => of(fetchRecipesRejected(error.message)))
       )
@@ -54,6 +63,9 @@ export const searchRecipesEpic: AppEpic = (action$) =>
     debounceTime(500),
     switchMap((action) =>
       from(RecipeRepository.searchRecipes(action.payload)).pipe(
+        takeUntil(
+          action$.pipe(ofType(fetchRecipes.type, deleteRecipeFulfilled.type))
+        ),
         map((data) => searchRecipesFulfilled(data.recipe.recipes)),
         catchError((error) => of(searchRecipesRejected(error.message)))
       )

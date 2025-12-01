@@ -1,14 +1,23 @@
 import type {
-    CreateFoodGraphQLResponse, DeleteFoodGraphQlResponse,
-    FoodFormDataInput,
-    SearchFoodGraphQLResponse
+  CreateFoodGraphQLResponse,
+  DeleteFoodGraphQlResponse,
+  FoodFormDataInput,
+  SearchFoodGraphQLResponse,
 } from "../../utils/foodTypes.ts";
-import type {DeleteState} from "../../redux/slices/food.ts";
+import type {
+  DeleteFoodInput,
+  GetAllMealEntryGraphQLResponse,
+} from "../../utils/types.ts";
 
 export interface IFoodRepository {
-    createFood(foodFormData: FoodFormDataInput): Promise<CreateFoodGraphQLResponse>;
+  getUsedFood(): Promise<GetAllMealEntryGraphQLResponse>;
+  createFood(
+    foodFormData: FoodFormDataInput
+  ): Promise<CreateFoodGraphQLResponse>;
 
-    searchFood(searchFormDate: { name: string }): Promise<SearchFoodGraphQLResponse>;
+  searchFood(searchFormDate: {
+    name: string;
+  }): Promise<SearchFoodGraphQLResponse>;
 
-    deleteFood(deleteFoodDate: DeleteState): Promise<DeleteFoodGraphQlResponse>;
+  deleteFood(deleteFood: DeleteFoodInput): Promise<DeleteFoodGraphQlResponse>;
 }

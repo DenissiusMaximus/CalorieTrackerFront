@@ -13,6 +13,7 @@ export enum ModalId {
   EditMealType,
   DeleteMealType,
   AddFood,
+  DeleteFood,
   AddRecipe,
   DeleteRecipe,
   DeleteFoodEntry,
@@ -171,19 +172,23 @@ export interface GetMealTypesGraphQLResponse {
   };
 }
 
-export interface Nutrients {
-  fat: number;
-  protein: number;
-  carbohydrates: number;
-  calorieAmount: number;
-}
-
 export interface FoodItem {
   id: number;
   name: string;
   createdAt: string | Date;
   externalId?: string | null;
   nutritions: Nutrients;
+}
+
+export interface DeleteFoodInput {
+  foodItemId: number;
+}
+
+export interface Nutrients {
+  fat: number;
+  protein: number;
+  carbohydrates: number;
+  calorieAmount: number;
 }
 
 export interface FoodEntry {
