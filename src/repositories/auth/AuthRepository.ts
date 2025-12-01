@@ -3,11 +3,7 @@ import {
   LOGIN_MUTATION,
   REGISTER_MUTATION,
   REFRESH_TOKEN_MUTATION,
-  LOGIN_EXISTS_QUERY,
-  GET_USER_INFO_QUERY,
   LOGOUT_MUTATION,
-  ADD_CALORIE_LIMIT_MUTATION,
-  GET_CALORIE_LIMIT_BY_DATE_QUERY,
 } from "../../utils/gql";
 import type {
   LoginGraphQLResponse,
@@ -15,11 +11,7 @@ import type {
   RegisterGraphQLResponse,
   LoginInput,
   RegisterInput,
-  LoginExistsGraphQLResponse,
-  UserInfoGraphQLResponse,
   LogoutInput,
-  AddCalorieLimitGraphQLResponse,
-  GetCalorieLimitByDateGraphQLResponse,
 } from "../../utils/types";
 import type { IAuthRepository } from "./IAuthRepository";
 

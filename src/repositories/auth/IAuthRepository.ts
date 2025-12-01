@@ -2,12 +2,9 @@ import type {
   LoginGraphQLResponse,
   RefreshTokenGraphQLResponse,
   RegisterGraphQLResponse,
-  LoginExistsGraphQLResponse,
   LoginInput,
   RegisterInput,
-  UserInfoGraphQLResponse,
   LogoutInput,
-  GetCalorieLimitByDateGraphQLResponse,
 } from "../../utils/types";
 
 export interface IAuthRepository {
