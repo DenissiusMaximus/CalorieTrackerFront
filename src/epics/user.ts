@@ -1,0 +1,96 @@
+import { combineEpics, ofType } from "redux-observable";
+import { switchMap, from, map, of, catchError, debounceTime } from "rxjs";
+import type { AppEpic } from "../redux/store";
+import {
+  loginFulfilled,
+  logoutFulfilled,
+  refreshTokenFulfilled,
+  registerFulfilled,
+} from "../redux/slices/auth";
+import {
+  setUser,
+  resetUser,
+  checkLoginExists,
+  checkLoginExistsFulfilled,
+  checkLoginExistsRejected,
+  getUser,
+  getUserFulfilled,
+  getUserRejected,
+  addCalorie,
+  addCalorieFulfilled,
+  addCalorieRejected,
+  getCalorieLimit,
+  getCalorieLimitFulfilled,
+  getCalorieLimitRejected,
+} from "../redux/slices/user";
+import UserRepository from "../repositories/user/UserRepository";
+
+export const setUserEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(loginFulfilled.type, registerFulfilled.type),
+    map((action) => setUser(action.payload.user))
+  );
+
+export const resetUserEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(logoutFulfilled.type),
+    map(() => resetUser())
+  );
+
+export const checkLoginExistsEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(checkLoginExists.type),
+    debounceTime(500),
+    switchMap((action) =>
+      from(UserRepository.checkLoginExists(action.payload)).pipe(
+        map((data) => checkLoginExistsFulfilled(data.user.loginExists)),
+        catchError((err) => of(checkLoginExistsRejected(err.message)))
+      )
+    )
+  );
+
+export const getUserInfoEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(
+      getUser.type,
+      refreshTokenFulfilled.type,
+      loginFulfilled.type,
+      registerFulfilled.type
+    ),
+    switchMap(() =>
+      from(UserRepository.getUserInfo()).pipe(
+        map((data) => getUserFulfilled(data)),
+        catchError((err) => of(getUserRejected(err.message)))
+      )
+    )
+  );
+
+export const addCalorieEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(addCalorie.type),
+    switchMap((action) =>
+      from(UserRepository.addCalories(action.payload)).pipe(
+        map((data) => addCalorieFulfilled(data)),
+        catchError((err) => of(addCalorieRejected(err.message)))
+      )
+    )
+  );
+
+export const getCalorieLimitEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(getCalorieLimit.type),
+    switchMap((action) =>
+      from(UserRepository.getCalorieLimitByDate(action.payload)).pipe(
+        map((data) => getCalorieLimitFulfilled(data)),
+        catchError((err) => of(getCalorieLimitRejected(err.message)))
+      )
+    )
+  );
+
+export default combineEpics(
+  setUserEpic,
+  checkLoginExistsEpic,
+  getUserInfoEpic,
+  addCalorieEpic,
+  getCalorieLimitEpic
+);

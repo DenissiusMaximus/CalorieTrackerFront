@@ -1,6 +1,7 @@
 import { combineReducers } from "redux";
 import modalReducer, { type ModalAction } from "./slices/modal.ts";
 import authReducer, { type AuthAction } from "./slices/auth.ts";
+import userReducer, { type UserAction } from "./slices/user.ts";
 import mealTypeReducer, { type MealTypeAction } from "./slices/meal-type.ts";
 import foodReducer, { type FoodAction } from "./slices/food";
 import mealEntryReducer, { type MealEntryAction } from "./slices/meal-entry";
@@ -13,6 +14,7 @@ import notificationsReducer, {
 export default combineReducers({
   modal: modalReducer,
   auth: authReducer,
+  user: userReducer,
   mealType: mealTypeReducer,
   food: foodReducer,
   mealEntry: mealEntryReducer,
@@ -22,6 +24,7 @@ export default combineReducers({
 
 export type RootAction =
   | AuthAction
+  | UserAction
   | MealTypeAction
   | ModalAction
   | FoodAction

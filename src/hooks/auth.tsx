@@ -4,10 +4,10 @@ import {
   selectAuthInitialized,
   selectAuthMutateStatus,
   selectIsAuthenticated,
-  selectUser,
 } from "../redux/slices/auth";
 import { useAppDispatch, useAppSelector } from "./redux";
 import { ActionStatus } from "../utils/types";
+import { selectUser } from "../redux/slices/user";
 
 const useAuth = () => {
   const isAuthenticated = useAppSelector(selectIsAuthenticated);

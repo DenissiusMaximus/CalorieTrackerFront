@@ -34,6 +34,7 @@ import { useForm } from "react-hook-form";
 import { type RecipeFormData, recipeSchema } from "../utils/validations.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Loader from "./Loader.tsx";
+import useStatusEffect from "../hooks/status-effect.tsx";
 
 interface RecipeProps {
   headerTitle: string;
@@ -57,20 +58,14 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
 
   const recipe = useAppSelector(selectCurrentRecipe);
   const fetchStatus = useAppSelector(selectRecipesStatus);
-  const mutateStatus = useAppSelector(selectRecipeMutateStatus);
   const ingredients = useAppSelector(selectIngredients);
   const name = watch("name");
 
-  useEffect(() => {
-    dispatch(resetMutateStatus());
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (mutateStatus === ActionStatus.Success) {
-      navigate("/recipes");
-      dispatch(resetMutateStatus());
-    }
-  }, [mutateStatus, dispatch]);
+  useStatusEffect({
+    selectStatus: selectRecipeMutateStatus,
+    resetAction: resetMutateStatus,
+    onSuccess: () => navigate("/settings"),
+  });
 
   useEffect(() => {
     setValue("ingredients", ingredients);

@@ -11,7 +11,13 @@ import {
   caloriesLimitSchema,
 } from "../utils/validations.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
-import { addCalorie, selectUser } from "../redux/slices/auth.ts";
+import {
+  selectUser,
+  selectUserMutateStatus,
+  resetMutateStatus,
+  addCalorie,
+} from "../redux/slices/user.ts";
+import useStatusEffect from "../hooks/status-effect.tsx";
 
 const CalorieLimitPage = () => {
   const navigate = useNavigate();
@@ -30,10 +36,16 @@ const CalorieLimitPage = () => {
     },
   });
 
+  useStatusEffect({
+    selectStatus: selectUserMutateStatus,
+    resetAction: resetMutateStatus,
+    onSuccess: () => navigate("/settings"),
+  });
+
   const onSubmit = (data: CaloriesLimitFormData) => {
     dispatch(addCalorie(data.limit));
-    navigate("/");
   };
+
   const calorieLimit = watch("limit");
 
   return (

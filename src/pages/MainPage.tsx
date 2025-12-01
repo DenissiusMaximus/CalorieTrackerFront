@@ -14,8 +14,8 @@ import {
   fetchMealEntries,
   selectMealEntry,
 } from "../redux/slices/meal-entry.ts";
-import { selectCurrentCalorieLimit } from "../redux/slices/auth.ts";
 import Loader from "../components/Loader.tsx";
+import { selectCurrentCalorieLimit } from "../redux/slices/user.ts";
 
 export const MainPage = () => {
   const dispatch = useAppDispatch();

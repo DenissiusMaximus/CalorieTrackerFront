@@ -40,6 +40,7 @@ export enum ActionStatus {
 export interface StatusState {
   fetchStatus: ActionStatus;
   mutateStatus: ActionStatus;
+  error: string | null;
 }
 
 export type NotificationType = "success" | "warning" | "error" | "info";
@@ -69,9 +70,9 @@ export interface AddCalorieLimitGraphQLResponse {
 }
 
 export interface GetCalorieLimitByDateGraphQLResponse {
-    calorieLimit: {
-        getByDate: CalorieLimit;
-    };
+  calorieLimit: {
+    getByDate: CalorieLimit;
+  };
 }
 
 export interface User {
