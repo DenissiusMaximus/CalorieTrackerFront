@@ -57,7 +57,7 @@ const AddRecipeModal = () => {
     }
   }, [data]);
 
-  const weightGrams = watch("weightGrams");
+  const weightGrams = watch("weightGrams") ?? "";
 
   const onSubmit = (data: MealEntryFormData) => {
     if (!modalData) return;
@@ -102,8 +102,8 @@ const AddRecipeModal = () => {
             type="text"
             icon={<FoodPlus />}
             label="Grams"
-            value={weightGrams}
-            {...register("weightGrams", { valueAsNumber: true })}
+            value={weightGrams ?? ""}
+            {...register("weightGrams")}
             error={errors.weightGrams?.message}
           />
           {!mealTypeId && (

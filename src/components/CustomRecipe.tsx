@@ -130,7 +130,7 @@ const CustomRecipe = ({ headerTitle, type }: RecipeProps) => {
         />
         <Input
           icon={<FoodPlus className="text-gray-500" />}
-          value={name}
+          value={name ?? ""}
           {...register("name")}
           label="Recipe name"
           error={errors.name?.message}
