@@ -39,7 +39,7 @@ export const fetchRecipeEpic: AppEpic = (action$) =>
 
 export const fetchRecipesEpic: AppEpic = (action$) =>
   action$.pipe(
-    ofType(fetchRecipes.type),
+    ofType(fetchRecipes.type, deleteRecipeFulfilled.type),
     switchMap(() =>
       from(RecipeRepository.getRecipes()).pipe(
         map((data) => fetchRecipesFulfilled(data.recipe.recipes)),

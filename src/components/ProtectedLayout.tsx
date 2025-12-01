@@ -1,5 +1,5 @@
 import useAuth from "../hooks/auth";
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import Loader from "./Loader";
 
 interface ProtectedLayoutProps {
@@ -8,17 +8,21 @@ interface ProtectedLayoutProps {
 
 const ProtectedLayout = ({ needAuth = true }: ProtectedLayoutProps) => {
   const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
 
   if (isLoading && needAuth) {
     return <Loader />;
   }
 
-  if (!isAuthenticated && needAuth) {
-    return <Navigate to="/login" replace />;
+  if (!isLoading && !isAuthenticated && needAuth) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (isAuthenticated && !needAuth) {
-    return <Navigate to="/" replace />;
+  if (!needAuth && isAuthenticated) {
+    const state = location.state as { from?: Location } | undefined;
+    const from = state?.from?.pathname || "/";
+
+    return <Navigate to={from} replace />;
   }
 
   return <Outlet />;

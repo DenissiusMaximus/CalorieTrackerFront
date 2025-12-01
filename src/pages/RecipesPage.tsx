@@ -8,13 +8,13 @@ import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
-import { ModalId, type Recipe } from "../utils/types.ts";
+import { ActionStatus, ModalId, type Recipe } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
   fetchRecipe,
   searchRecipes,
   selectRecipes,
-  selectRecipesLoading,
+  selectRecipesStatus,
 } from "../redux/slices/recipe.ts";
 import NotFound from "../components/NotFound.tsx";
 import { useEffect, useState } from "react";
@@ -25,7 +25,7 @@ const RecipesPage = () => {
   const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
   const recipes = useAppSelector(selectRecipes);
-  const isLoading = useAppSelector(selectRecipesLoading);
+  const fetchStatus = useAppSelector(selectRecipesStatus);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -57,28 +57,32 @@ const RecipesPage = () => {
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
       <div className="mt-[15px] h-full">
-        {recipes.length === 0 && searchQuery !== "" && isLoading && (
-          <LoaderPulse />
-        )}
-        {recipes.length === 0 && searchQuery !== "" && !isLoading && (
-          <NotFound
-            title="No recipes found"
-            description="Use the search to find recipes"
-            illustration={<SearchIllustration />}
-          />
-        )}
-        {recipes.length === 0 && searchQuery === "" && !isLoading && (
-          <NotFound
-            title="No recipes"
-            description="Add your first custom recipe"
-            illustration={<SearchIllustration />}
-          />
-        )}
+        {recipes.length === 0 &&
+          searchQuery !== "" &&
+          fetchStatus == ActionStatus.Loading && <LoaderPulse />}
+        {recipes.length === 0 &&
+          searchQuery !== "" &&
+          fetchStatus == ActionStatus.Idle && (
+            <NotFound
+              title="No recipes found"
+              description="Use the search to find recipes"
+              illustration={<SearchIllustration />}
+            />
+          )}
+        {recipes.length === 0 &&
+          searchQuery === "" &&
+          fetchStatus == ActionStatus.Idle && (
+            <NotFound
+              title="No recipes"
+              description="Add your first custom recipe"
+              illustration={<SearchIllustration />}
+            />
+          )}
         {recipes.length > 0 && (
           <div className="space-y-4">
             <SearchResults
               title={
-                searchQuery !== "" && !isLoading
+                searchQuery !== "" && fetchStatus == ActionStatus.Idle
                   ? "Results found"
                   : "Own recipes"
               }
