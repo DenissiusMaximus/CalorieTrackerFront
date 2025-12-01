@@ -10,11 +10,8 @@ import { useForm } from "react-hook-form";
 import { registerSchema, type RegisterFormData } from "../utils/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAppDispatch, useAppSelector } from "../hooks/redux";
-import {
-  checkLoginExists,
-  register as registerAction,
-  selectLoginExists,
-} from "../redux/slices/auth";
+import { register as registerAction } from "../redux/slices/auth";
+import { selectLoginExists, checkLoginExists } from "../redux/slices/user.ts";
 
 const RegisterPage = () => {
   const {

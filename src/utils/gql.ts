@@ -362,6 +362,7 @@ export const GET_RECIPES_QUERY = `
             recipes {
                 id
                 name,
+                weightGrams,
             }
         }
     }

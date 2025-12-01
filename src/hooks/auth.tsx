@@ -1,25 +1,34 @@
 import { useEffect } from "react";
 import {
   refreshToken,
-  selectAuthLoading,
+  selectAuthInitialized,
+  selectAuthMutateStatus,
   selectIsAuthenticated,
-  selectUser,
 } from "../redux/slices/auth";
 import { useAppDispatch, useAppSelector } from "./redux";
+import { ActionStatus } from "../utils/types";
+import { selectUser } from "../redux/slices/user";
 
 const useAuth = () => {
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const isInitialized = useAppSelector(selectAuthInitialized);
   const user = useAppSelector(selectUser);
-  const isLoading = useAppSelector(selectAuthLoading);
+  const mutateStatus = useAppSelector(selectAuthMutateStatus);
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isInitialized) {
       dispatch(refreshToken());
     }
-  }, [dispatch]);
+  }, [dispatch, isInitialized]);
 
-  return { isAuthenticated, user, isLoading };
+  const isLoading = !isInitialized || mutateStatus === ActionStatus.Loading;
+
+  return {
+    isAuthenticated,
+    isLoading,
+    user,
+  };
 };
 
 export default useAuth;

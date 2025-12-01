@@ -15,6 +15,7 @@ import DeleteFoodEntryAction from "./components/DeleteFoodEntryAction.tsx";
 import DeleteRecipeAction from "./components/DeleteRecipeAction.tsx";
 import AddRecipeModal from "./components/AddRecipeModal.tsx";
 import DeleteRecipeEntryAction from "./components/DeleteRecipeEntryAction.tsx";
+import DeleteFoodAction from "./components/DeleteFoodAction.tsx";
 
 const mountElement = document.getElementById("overlays");
 
@@ -67,6 +68,8 @@ const OverlayById = ({ id }: { id: ModalId | undefined }) => {
       return <DeleteRecipeAction />;
     case ModalId.AddFood:
       return <AddFoodModal />;
+    case ModalId.DeleteFood:
+      return <DeleteFoodAction />;
     case ModalId.AddRecipe:
       return <AddRecipeModal />;
     case ModalId.DeleteFoodEntry:

@@ -1,24 +1,25 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
-import type {
-  DeleteMealEntryInput,
-  MealEntryFull,
-  MealEntryInput,
+import {
+  ActionStatus,
+  type DeleteMealEntryInput,
+  type MealEntryFull,
+  type MealEntryInput,
+  type StatusState,
 } from "../../utils/types";
 
-interface MealEntryState {
+interface MealEntryState extends StatusState {
   currentDate: string;
   selectedMealTypeId: number | null;
   mealEntry: MealEntryFull | null;
-  loading: boolean;
-  error: string | null;
 }
 
 const initialState: MealEntryState = {
   currentDate: new Date().toISOString().split("T")[0],
   selectedMealTypeId: null,
   mealEntry: null,
-  loading: false,
+  fetchStatus: ActionStatus.Idle,
+  mutateStatus: ActionStatus.Idle,
   error: null,
 };
 
@@ -27,16 +28,16 @@ const mealEntrySlice = createSlice({
   initialState,
   reducers: {
     fetchMealEntries(state) {
-      state.loading = true;
+      state.fetchStatus = ActionStatus.Loading;
       state.error = null;
     },
     fetchMealEntriesFulfilled(state, action: PayloadAction<MealEntryFull>) {
+      state.fetchStatus = ActionStatus.Success;
       state.mealEntry = action.payload;
-      state.loading = false;
       state.error = null;
     },
     fetchMealEntriesRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.fetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     setCurrentDate(state, action: PayloadAction<string>) {
@@ -46,42 +47,32 @@ const mealEntrySlice = createSlice({
       state.selectedMealTypeId = action.payload;
     },
     addMealEntry(state, _: PayloadAction<MealEntryInput>) {
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.error = null;
     },
     addMealEntryFulfilled(state) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
     },
     addMealEntryRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     deleteMealEntry(state, _action: PayloadAction<DeleteMealEntryInput>) {
-      state.loading = true;
+      state.mutateStatus = ActionStatus.Loading;
       state.error = null;
     },
     deleteMealEntryFulfilled(state) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Success;
     },
     deleteMealEntryRejected(state, action: PayloadAction<string>) {
-      state.loading = false;
+      state.mutateStatus = ActionStatus.Error;
       state.error = action.payload;
     },
-    loadAllFood: (state) => {
-      state.loading = true;
-      state.error = null;
+    resetFetchStatus: (state) => {
+      state.fetchStatus = ActionStatus.Idle;
     },
-    loadAllFoodSuccess: (state, action: PayloadAction<MealEntryFull>) => {
-      state.loading = false;
-      state.mealEntry = action.payload;
-    },
-    loadAllFoodFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false;
-      state.error = action.payload;
-    },
-    clearFoods: (state) => {
-      state.mealEntry = null;
-      state.loading = false;
+    resetMutateStatus: (state) => {
+      state.mutateStatus = ActionStatus.Idle;
     },
   },
 });
@@ -98,10 +89,8 @@ export const {
   deleteMealEntry,
   deleteMealEntryFulfilled,
   deleteMealEntryRejected,
-  loadAllFood,
-  loadAllFoodSuccess,
-  loadAllFoodFailure,
-  clearFoods,
+  resetFetchStatus,
+  resetMutateStatus,
 } = mealEntrySlice.actions;
 
 export const selectCurrentDate = (state: RootState) =>
@@ -109,6 +98,10 @@ export const selectCurrentDate = (state: RootState) =>
 export const selectMealTypeId = (state: RootState) =>
   state.mealEntry.selectedMealTypeId;
 export const selectMealEntry = (state: RootState) => state.mealEntry.mealEntry;
+export const selectMealEntryFetchStatus = (state: RootState) =>
+  state.mealEntry.fetchStatus;
+export const selectMealEntryMutateStatus = (state: RootState) =>
+  state.mealEntry.mutateStatus;
 
 export type MealEntryAction = ReturnType<
   (typeof mealEntrySlice.actions)[keyof typeof mealEntrySlice.actions]

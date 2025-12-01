@@ -129,8 +129,8 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
             type="text"
             icon={<FoodPlus />}
             label="Grams"
-            value={weightGrams}
-            {...register("weightGrams", { valueAsNumber: true })}
+            value={weightGrams ?? ""}
+            {...register("weightGrams")}
             error={errors.weightGrams?.message}
           />
           {!mealTypeId && type !== "ingredient" && (

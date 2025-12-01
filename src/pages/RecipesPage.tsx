@@ -8,13 +8,14 @@ import { MealCard } from "../components/MealCard";
 import SearchResults from "../components/SearchResults";
 import { useNavigate } from "react-router";
 import useModal from "../hooks/modal.tsx";
-import { ModalId, type Recipe } from "../utils/types.ts";
+import { ActionStatus, ModalId, type Recipe } from "../utils/types.ts";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
   fetchRecipe,
+  fetchRecipes,
   searchRecipes,
   selectRecipes,
-  selectRecipesLoading,
+  selectRecipesFetchStatus,
 } from "../redux/slices/recipe.ts";
 import NotFound from "../components/NotFound.tsx";
 import { useEffect, useState } from "react";
@@ -25,11 +26,15 @@ const RecipesPage = () => {
   const { openModal } = useModal<Recipe>();
   const navigate = useNavigate();
   const recipes = useAppSelector(selectRecipes);
-  const isLoading = useAppSelector(selectRecipesLoading);
+  const fetchStatus = useAppSelector(selectRecipesFetchStatus);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    dispatch(searchRecipes(searchQuery));
+    if (searchQuery.length === 0) {
+      dispatch(fetchRecipes());
+    } else {
+      dispatch(searchRecipes(searchQuery));
+    }
   }, [searchQuery, dispatch]);
 
   const handleEditRecipe = (id: number) => {
@@ -37,9 +42,8 @@ const RecipesPage = () => {
     navigate("edit");
   };
 
-  const handleSearchChange = (query: string) => {
-    setSearchQuery(query);
-  };
+  const isLoading = fetchStatus === ActionStatus.Loading;
+  const noRecipes = recipes.length === 0;
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -51,36 +55,39 @@ const RecipesPage = () => {
             placeholder="Search for recipes"
             name="search"
             className="w-full"
-            onChange={(e) => handleSearchChange(e.target.value)}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <Button onClick={() => navigate("add")}>Add a custom recipe</Button>
       </div>
+
       <div className="mt-[15px] h-full">
-        {recipes.length === 0 && searchQuery !== "" && isLoading && (
-          <LoaderPulse />
-        )}
-        {recipes.length === 0 && searchQuery !== "" && !isLoading && (
-          <NotFound
-            title="No recipes found"
-            description="Use the search to find recipes"
-            illustration={<SearchIllustration />}
-          />
-        )}
-        {recipes.length === 0 && searchQuery === "" && !isLoading && (
+        {/* 1. Лоадер під час будь-якого запиту */}
+        {isLoading && <LoaderPulse />}
+
+        {/* 2. Нема рецептів і запит відпрацював успішно */}
+        {!isLoading && noRecipes && searchQuery.trim() === "" && (
           <NotFound
             title="No recipes"
             description="Add your first custom recipe"
             illustration={<SearchIllustration />}
           />
         )}
-        {recipes.length > 0 && (
+
+        {!isLoading && noRecipes && searchQuery.trim() !== "" && (
+          <NotFound
+            title="No recipes found"
+            description="Use the search to find recipes"
+            illustration={<SearchIllustration />}
+          />
+        )}
+
+        {/* 3. Є рецепти */}
+        {!isLoading && !noRecipes && (
           <div className="space-y-4">
             <SearchResults
               title={
-                searchQuery !== "" && !isLoading
-                  ? "Results found"
-                  : "Own recipes"
+                searchQuery.trim() !== "" ? "Results found" : "Own recipes"
               }
               count={recipes.length}
             />

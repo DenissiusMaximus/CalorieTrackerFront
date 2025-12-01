@@ -13,6 +13,7 @@ export enum ModalId {
   EditMealType,
   DeleteMealType,
   AddFood,
+  DeleteFood,
   AddRecipe,
   DeleteRecipe,
   DeleteFoodEntry,
@@ -40,6 +41,7 @@ export enum ActionStatus {
 export interface StatusState {
   fetchStatus: ActionStatus;
   mutateStatus: ActionStatus;
+  error: string | null;
 }
 
 export type NotificationType = "success" | "warning" | "error" | "info";
@@ -69,9 +71,9 @@ export interface AddCalorieLimitGraphQLResponse {
 }
 
 export interface GetCalorieLimitByDateGraphQLResponse {
-    calorieLimit: {
-        getByDate: CalorieLimit;
-    };
+  calorieLimit: {
+    getByDate: CalorieLimit;
+  };
 }
 
 export interface User {
@@ -170,19 +172,23 @@ export interface GetMealTypesGraphQLResponse {
   };
 }
 
-export interface Nutrients {
-  fat: number;
-  protein: number;
-  carbohydrates: number;
-  calorieAmount: number;
-}
-
 export interface FoodItem {
   id: number;
   name: string;
   createdAt: string | Date;
   externalId?: string | null;
   nutritions: Nutrients;
+}
+
+export interface DeleteFoodInput {
+  foodItemId: number;
+}
+
+export interface Nutrients {
+  fat: number;
+  protein: number;
+  carbohydrates: number;
+  calorieAmount: number;
 }
 
 export interface FoodEntry {

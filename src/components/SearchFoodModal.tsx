@@ -5,7 +5,7 @@ import Input from "./input";
 import { useAppDispatch, useAppSelector } from "../hooks/redux";
 import {
   searchFood,
-  selectFoodLoading,
+  selectFoodFetchStatus,
   selectFoods,
 } from "../redux/slices/food";
 import { MealCard } from "./MealCard";
@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import CookIllustration from "../assets/cook_illustration.svg?react";
 import NotFound from "./NotFound";
 import type { FoodFormData } from "../utils/foodTypes";
+import { ActionStatus } from "../utils/types";
 
 export interface SearchFoodModalProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ export const SearchFoodModal = ({
   onFoodClick,
 }: SearchFoodModalProps) => {
   const foods = useAppSelector(selectFoods);
-  const isLoadingFoods = useAppSelector(selectFoodLoading);
+  const fetchStatus = useAppSelector(selectFoodFetchStatus);
   const [searchTerm, setSearchTerm] = useState("");
   const dispatch = useAppDispatch();
 
@@ -102,7 +103,7 @@ export const SearchFoodModal = ({
               )}
               {searchTerm.trim() !== "" &&
                 foods.length === 0 &&
-                !isLoadingFoods && (
+                fetchStatus !== ActionStatus.Loading && (
                   <div className="flex items-center justify-center h-65">
                     <NotFound
                       title="No food found"

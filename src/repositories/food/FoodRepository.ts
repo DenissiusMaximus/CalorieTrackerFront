@@ -1,36 +1,43 @@
-import {axiosGraph} from "../../utils/axios";
+import { axiosGraph } from "../../utils/axios";
 import type {
-    FoodFormDataInput,
-    CreateFoodGraphQLResponse, SearchFoodGraphQLResponse, DeleteFoodGraphQlResponse,
+  FoodFormDataInput,
+  CreateFoodGraphQLResponse,
+  SearchFoodGraphQLResponse,
+  DeleteFoodGraphQlResponse,
 } from "../../utils/foodTypes";
-import type {IFoodRepository} from "./IFoodRepository";
+import type { IFoodRepository } from "./IFoodRepository";
 import {
-    CREATE_FOOD_MUTATION, DELETE_FOOD_MUTATION,
-    SEARCH_FOOD_BY_NAME_QUERY
+  CREATE_FOOD_MUTATION,
+  DELETE_FOOD_MUTATION,
+  GET_LAST_MEAL_ENTRIES_QUERY,
+  SEARCH_FOOD_BY_NAME_QUERY,
 } from "../../utils/gql";
-import type {DeleteState} from "../../redux/slices/food.ts";
+import type {
+  DeleteFoodInput,
+  GetAllMealEntryGraphQLResponse,
+} from "../../utils/types";
 
 export class FoodRepository implements IFoodRepository {
-    async createFood(foodFormData: FoodFormDataInput): Promise<CreateFoodGraphQLResponse> {
-        return await axiosGraph<CreateFoodGraphQLResponse>(
-            CREATE_FOOD_MUTATION,
-            foodFormData,
-        );
-    }
+  async getUsedFood(): Promise<GetAllMealEntryGraphQLResponse> {
+    return await axiosGraph(GET_LAST_MEAL_ENTRIES_QUERY);
+  }
+  async createFood(
+    foodFormData: FoodFormDataInput
+  ): Promise<CreateFoodGraphQLResponse> {
+    return await axiosGraph(CREATE_FOOD_MUTATION, foodFormData);
+  }
 
-    async searchFood(searchFormDate: { name: string }): Promise<SearchFoodGraphQLResponse> {
-        return await axiosGraph<SearchFoodGraphQLResponse>(
-            SEARCH_FOOD_BY_NAME_QUERY,
-            searchFormDate,
-        );
-    }
+  async searchFood(searchFormDate: {
+    name: string;
+  }): Promise<SearchFoodGraphQLResponse> {
+    return await axiosGraph(SEARCH_FOOD_BY_NAME_QUERY, searchFormDate);
+  }
 
-    async deleteFood(deleteFoodDate: DeleteState): Promise<DeleteFoodGraphQlResponse> {
-        return await axiosGraph<DeleteFoodGraphQlResponse>(
-            DELETE_FOOD_MUTATION,
-            deleteFoodDate,
-        );
-    }
+  async deleteFood(
+    deleteFood: DeleteFoodInput
+  ): Promise<DeleteFoodGraphQlResponse> {
+    return await axiosGraph(DELETE_FOOD_MUTATION, deleteFood);
+  }
 }
 
 export default new FoodRepository();
