@@ -41,36 +41,8 @@ export class AuthRepository implements IAuthRepository {
     );
   }
 
-  async checkLoginExists(login: string): Promise<LoginExistsGraphQLResponse> {
-    return await axiosGraph<LoginExistsGraphQLResponse>(LOGIN_EXISTS_QUERY, {
-      login,
-    });
-  }
-
-  async getUserInfo(): Promise<UserInfoGraphQLResponse> {
-    return await axiosGraph<UserInfoGraphQLResponse>(GET_USER_INFO_QUERY);
-  }
-
   async logout(input: LogoutInput): Promise<void> {
     await axiosGraph<void>(LOGOUT_MUTATION, input);
-  }
-
-  async addCalories(limit: number): Promise<AddCalorieLimitGraphQLResponse> {
-    const res = await axiosGraph<AddCalorieLimitGraphQLResponse>(
-      ADD_CALORIE_LIMIT_MUTATION,
-      { limit }
-    );
-    return res;
-  }
-
-  async getCalorieLimitByDate(
-    date: string
-  ): Promise<GetCalorieLimitByDateGraphQLResponse> {
-    const res = await axiosGraph<GetCalorieLimitByDateGraphQLResponse>(
-      GET_CALORIE_LIMIT_BY_DATE_QUERY,
-      { date }
-    );
-    return res;
   }
 }
 
