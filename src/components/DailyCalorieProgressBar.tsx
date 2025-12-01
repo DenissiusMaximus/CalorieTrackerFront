@@ -10,7 +10,7 @@ export const DailyCalorieProgressBar = ({caloriesEntered = 0, caloriesTotal = 0}
 
             <div className={"flex flex-col justify-between"}>
                 <div className="text-4xl font-semibold">
-                    {(caloriesTotal - caloriesEntered).toFixed(1)}
+                    {Math.round(caloriesTotal - caloriesEntered)}
                 </div>
                 <div className="text-sm font-medium text-gray-600 text-right">
                     / {caloriesTotal} kcal

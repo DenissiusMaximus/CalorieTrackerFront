@@ -101,19 +101,19 @@ const MealTypeCard = ({
             <div className="flex flex-row gap-4 mt-1">
               <MealInfo
                 icon={<Fire className="text-[var(--color-fire)]" />}
-                count={`${nutrients.calorieAmount} kcal`}
+                count={`${Math.round(nutrients.calorieAmount)} kcal`}
               />
               <MealInfo
                 icon={<Protein className="text-[var(--color-protein)]" />}
-                count={`${nutrients.protein}g`}
+                count={`${Math.round(nutrients.protein)}g`}
               />
               <MealInfo
                 icon={<Carbs className="text-[var(--color-carbs)]" />}
-                count={`${nutrients.carbohydrates}g`}
+                count={`${Math.round(nutrients.carbohydrates)}g`}
               />
               <MealInfo
                 icon={<Fats className="text-[#347FC4]" />}
-                count={`${nutrients.fat}g`}
+                count={`${Math.round(nutrients.fat)}g`}
               />
             </div>
           </div>
