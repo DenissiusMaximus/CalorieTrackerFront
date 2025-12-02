@@ -74,6 +74,17 @@ export const ADD_CALORIE_LIMIT_MUTATION = `
     }
 `;
 
+export const CHANGE_USER_LOGIN_MUTATION = `
+    mutation ChangeUserLogin($login: String!, $password: String!) {
+      user{
+        changeLogin(login: $login, password: $password) {
+          id
+          login
+        }
+      }
+    }
+`;
+
 export const GET_CALORIE_LIMIT_BY_DATE_QUERY = `
     query GetCalorieLimitByDate($date: DateTime!){
         calorieLimit{

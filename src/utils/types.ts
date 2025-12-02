@@ -75,10 +75,12 @@ export interface GetCalorieLimitByDateGraphQLResponse {
     getByDate: CalorieLimit;
   };
 }
+export interface ShortUserInfo {
+    id: string;
+    login: string;
+}
 
-export interface User {
-  id: string;
-  login: string;
+export interface User extends  ShortUserInfo{
   dailyCalorie: CalorieLimit;
 }
 
@@ -104,6 +106,12 @@ export interface LoginGraphQLResponse {
   user: {
     login: AuthResponse;
   };
+}
+
+export interface ChangeLoginGraphQLResponse {
+    user:{
+        changeLogin: ShortUserInfo;
+    }
 }
 
 export interface RefreshTokenGraphQLResponse {
