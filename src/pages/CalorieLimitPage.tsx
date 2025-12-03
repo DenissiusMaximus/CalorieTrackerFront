@@ -32,7 +32,7 @@ const CalorieLimitPage = () => {
   } = useForm<CaloriesLimitFormData>({
     resolver: zodResolver(caloriesLimitSchema),
     defaultValues: {
-      limit: user?.dailyCalorie.calorie,
+      limit: user?.dailyCalorie?.calorie ?? 2000,
     },
   });
 

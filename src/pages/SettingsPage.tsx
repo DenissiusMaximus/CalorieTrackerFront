@@ -17,7 +17,7 @@ const SettingsPage = () => {
 
   const user = useAppSelector(selectUser);
 
-  const userCalorie = user?.dailyCalorie?.calorie;
+  const userCalorie = user?.dailyCalorie?.calorie ?? 2000;
   const userLogin = user?.login;
 
   return (

@@ -341,3 +341,36 @@ export type FoodWithNutrition = {
     fat: number;
   };
 };
+
+export const StatisticsType = {
+  TODAY: "Today",
+  YESTERDAY: "Yesterday",
+  WEEK: "Week",
+  MONTH: "Month",
+  YEAR: "Year",
+} as const;
+
+export type StatisticsType =
+  (typeof StatisticsType)[keyof typeof StatisticsType];
+
+export interface Statistics {
+  nutritions: Nutrients;
+  date: string;
+}
+
+export interface StatisticsInput {
+  to: Date;
+  type: StatisticsType;
+}
+
+export interface GetStatisticsByDatesGraphQLResponse {
+  statistics: {
+    daily: Statistics[];
+  };
+}
+
+export interface GetLastYearStatisticsGraphQLResponse {
+  statistics: {
+    lastYear: Statistics[];
+  };
+}

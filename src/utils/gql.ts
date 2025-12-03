@@ -434,3 +434,35 @@ export const DELETE_RECIPE_MUTATION = `
         }
     }
 `;
+
+export const GET_STATISTICS_BY_DATES_QUERY = `
+    query GetStatisticByDates($from: Date!, $to: Date!) {
+        statistics {
+            daily(from: $from, to: $to) {
+                nutritions {
+                    calorieAmount,
+                    fat,
+                    protein,
+                    carbohydrates,
+                },
+                date
+            }
+        }
+    }
+`;
+
+export const GET_LAST_YEAR_STATISTICS_QUERY = `
+    query GetLastYearStatistics {
+        statistics {
+            lastYear {
+                nutritions {
+                    calorieAmount,
+                    fat,
+                    protein,
+                    carbohydrates,
+                },
+                date
+            }
+        }
+    }
+`;
