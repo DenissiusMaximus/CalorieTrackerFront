@@ -126,11 +126,11 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
         </div>
         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <Input
-            type="text"
+            type="number"
             icon={<FoodPlus />}
             label="Grams"
             value={weightGrams ?? ""}
-            {...register("weightGrams")}
+            {...register("weightGrams", { valueAsNumber: true })}
             error={errors.weightGrams?.message}
           />
           {!mealTypeId && type !== "ingredient" && (
