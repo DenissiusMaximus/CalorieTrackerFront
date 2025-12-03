@@ -1,6 +1,7 @@
 import Protein from "../assets/protein.svg?react";
 import Carbs from "../assets/carbs.svg?react";
 import Fats from "../assets/fats.svg?react";
+import AddIllustration from "../assets/add_Illustration.svg?react";
 import { NutritionCard } from "../components/NutritionCard";
 import HeaderCalendar from "../components/HeaderCalendar.tsx";
 import { DailyCalorieProgressBar } from "../components/DailyCalorieProgressBar";
@@ -15,6 +16,7 @@ import {
 } from "../redux/slices/meal-entry.ts";
 import Loader from "../components/Loader.tsx";
 import { selectCurrentCalorieLimit } from "../redux/slices/user.ts";
+import NotFound from "../components/NotFound.tsx";
 
 export const MainPage = () => {
   const dispatch = useAppDispatch();
@@ -42,7 +44,9 @@ export const MainPage = () => {
           <HeaderCalendar />
 
           <DailyCalorieProgressBar
-            caloriesEntered={mealEntry?.nutritions.calorieAmount ?? 0}
+            caloriesEntered={
+              Math.round(mealEntry?.nutritions.calorieAmount) ?? 0
+            }
             caloriesTotal={currentCalorieLimit}
           />
 
@@ -54,31 +58,44 @@ export const MainPage = () => {
               <NutritionCard
                 name={"Protein"}
                 icon={<Protein className="text-[var(--color-protein)]" />}
-                count={`${mealEntry?.nutritions.protein ?? 0}g`}
+                count={`${Math.round(mealEntry?.nutritions.protein) ?? 0}g`}
               />
               <NutritionCard
                 name={"Carbs"}
                 icon={<Carbs className="text-[var(--color-carbs)]" />}
-                count={`${mealEntry?.nutritions.carbohydrates ?? 0}g`}
+                count={`${
+                  Math.round(mealEntry?.nutritions.carbohydrates) ?? 0
+                }g`}
               />
               <NutritionCard
                 name={"Fats"}
                 icon={<Fats className="text-[#347FC4]" />}
-                count={`${mealEntry?.nutritions.fat ?? 0}g`}
+                count={`${Math.round(mealEntry?.nutritions.fat) ?? 0}g`}
               />
             </div>
             <DailyMealsHeader />
-            <div className="space-y-4 mb-10">
-              {mealEntry?.mealEntries.map((mEntry) => (
-                <MealTypeCard
-                  key={mEntry.mealType.id}
-                  mealType={mEntry.mealType}
-                  nutrients={mEntry.nutritions}
-                  foodEntryItems={mEntry.foodItems}
-                  recipeEntryItems={mEntry.recipes}
+            {mealEntry?.mealEntries.length > 0 && (
+              <div className="space-y-4 mb-10">
+                {mealEntry?.mealEntries.map((mEntry) => (
+                  <MealTypeCard
+                    key={mEntry.mealType.id}
+                    mealType={mEntry.mealType}
+                    nutrients={mEntry.nutritions}
+                    foodEntryItems={mEntry.foodItems}
+                    recipeEntryItems={mEntry.recipes}
+                  />
+                ))}
+              </div>
+            )}
+            {!mealEntry ||
+              (mealEntry?.mealEntries.length === 0 && (
+                <NotFound
+                  title="No meals added yet"
+                  description="Start adding meals to track your daily nutrition"
+                  illustration={<AddIllustration />}
+                  className="max-w-3xs mx-auto mt-10"
                 />
               ))}
-            </div>
           </div>
         </div>
       </div>
