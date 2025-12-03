@@ -1,9 +1,14 @@
 import Apple from "../assets/apple.svg?react";
 import { motion } from "framer-motion";
+import { cn } from "../utils/func";
 
-const Loader = () => {
+interface LoaderProps {
+  className?: string;
+}
+
+const Loader = ({ className }: LoaderProps) => {
   return (
-    <div className="flex justify-center items-center h-full">
+    <div className={cn("flex justify-center items-center h-full", className)}>
       <motion.div
         animate={{ scale: [1, 1.2, 1] }}
         transition={{

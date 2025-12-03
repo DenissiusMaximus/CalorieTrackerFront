@@ -23,12 +23,9 @@ export enum ModalId {
   AddIngredient,
 }
 
-export enum DateRanges {
-  Today = "Today",
-  Yesterday = "Yesterday",
-  ThisWeek = "This Week",
-  LastWeek = "Last Week",
-  ThisMonth = "This Month",
+export interface ChartPoint {
+  x: string;
+  y: number;
 }
 
 export enum ActionStatus {
