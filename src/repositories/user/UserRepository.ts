@@ -3,13 +3,13 @@ import {
     LOGIN_EXISTS_QUERY,
     GET_USER_INFO_QUERY,
     ADD_CALORIE_LIMIT_MUTATION,
-    GET_CALORIE_LIMIT_BY_DATE_QUERY, CHANGE_USER_LOGIN_MUTATION,
+    GET_CALORIE_LIMIT_BY_DATE_QUERY, CHANGE_USER_LOGIN_MUTATION, DELETE_USER_MUTATION,
 } from "../../utils/gql";
 import type {
     LoginExistsGraphQLResponse,
     UserInfoGraphQLResponse,
     AddCalorieLimitGraphQLResponse,
-    GetCalorieLimitByDateGraphQLResponse, LoginInput, ChangeLoginGraphQLResponse,
+    GetCalorieLimitByDateGraphQLResponse, ChangeLoginGraphQLResponse,
 } from "../../utils/types";
 import type {IUserRepository} from "./IUserRepository";
 
@@ -42,8 +42,12 @@ export class UserRepository implements IUserRepository {
         return res;
     }
 
-    async changeLogin(input: LoginInput): Promise<ChangeLoginGraphQLResponse> {
-        return await axiosGraph<ChangeLoginGraphQLResponse>(CHANGE_USER_LOGIN_MUTATION, input);
+    async changeLogin(login: string): Promise<ChangeLoginGraphQLResponse> {
+        return await axiosGraph<ChangeLoginGraphQLResponse>(CHANGE_USER_LOGIN_MUTATION, {login});
+    }
+
+    async deleteUser(): Promise<boolean> {
+        return await axiosGraph<boolean>(DELETE_USER_MUTATION);
     }
 }
 

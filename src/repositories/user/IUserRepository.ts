@@ -2,7 +2,7 @@ import type {
     LoginExistsGraphQLResponse,
     UserInfoGraphQLResponse,
     GetCalorieLimitByDateGraphQLResponse,
-    AddCalorieLimitGraphQLResponse, LoginInput, ChangeLoginGraphQLResponse,
+    AddCalorieLimitGraphQLResponse, ChangeLoginGraphQLResponse,
 } from "../../utils/types";
 
 export interface IUserRepository {
@@ -16,5 +16,7 @@ export interface IUserRepository {
         date: string
     ): Promise<GetCalorieLimitByDateGraphQLResponse>;
 
-    changeLogin(input: LoginInput): Promise<ChangeLoginGraphQLResponse>;
+    changeLogin(login: string): Promise<ChangeLoginGraphQLResponse>;
+
+    deleteUser(): Promise<boolean>;
 }

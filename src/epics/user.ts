@@ -21,7 +21,8 @@ import {
     addCalorieRejected,
     getCalorieLimit,
     getCalorieLimitFulfilled,
-    getCalorieLimitRejected, changeLogin, changeLoginFulfilled, changeLoginRejected,
+    getCalorieLimitRejected, changeLogin, changeLoginFulfilled, changeLoginRejected, deleteUser, deleteUserFulfilled,
+    deleteUserRejected,
 } from "../redux/slices/user";
 import UserRepository from "../repositories/user/UserRepository";
 import {showNotification} from "../redux/slices/notifications";
@@ -90,7 +91,8 @@ export const getCalorieLimitEpic: AppEpic = (action$) =>
 
 export const userNotificationEpic: AppEpic = (action$) =>
     action$.pipe(
-        ofType(addCalorieFulfilled.type, addCalorieRejected.type, changeLoginFulfilled.type, changeLoginRejected.type),
+        ofType(addCalorieFulfilled.type, addCalorieRejected.type, changeLoginFulfilled.type, changeLoginRejected.type,
+            deleteUserFulfilled.type, deleteUserRejected.type),
         map((action) => {
             switch (action.type) {
                 case addCalorieFulfilled.type:
@@ -104,7 +106,7 @@ export const userNotificationEpic: AppEpic = (action$) =>
                         message: "Failed to update daily calorie intake, try again later",
                     });
                 case changeLoginFulfilled.type:
-                    if(action.payload.user.changeLogin!=null) {
+                    if (action.payload.user.changeLogin != null) {
                         return showNotification({
                             type: "success",
                             message: `Login '${action.payload.user.changeLogin.login}' was updated successfully`,
@@ -118,6 +120,16 @@ export const userNotificationEpic: AppEpic = (action$) =>
                     return showNotification({
                         type: "error",
                         message: `Failed to update login`,
+                    });
+                case deleteUserFulfilled.type:
+                    return showNotification({
+                        type: "success",
+                        message: `Account was deleted successfully`,
+                    });
+                case deleteUserRejected.type:
+                    return showNotification({
+                        type: "error",
+                        message: `Failed to delete account`,
                     });
 
             }
@@ -135,6 +147,18 @@ export const changeLoginEpic: AppEpic = (action$) =>
         )
     );
 
+export const deleteUserEpic: AppEpic = (action$) =>
+    action$.pipe(
+        ofType(deleteUser.type),
+        switchMap(() =>
+            from(UserRepository.deleteUser()).pipe(
+                map((data) => deleteUserFulfilled(data)),
+                catchError((err) => of(deleteUserRejected(err.message)))
+            )
+        )
+    );
+
+
 export default combineEpics(
     setUserEpic,
     resetUserEpic,
@@ -144,4 +168,5 @@ export default combineEpics(
     getCalorieLimitEpic,
     userNotificationEpic,
     changeLoginEpic,
+    deleteUserEpic
 );

@@ -2,7 +2,7 @@ import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import {
     ActionStatus,
     type AddCalorieLimitGraphQLResponse, type ChangeLoginGraphQLResponse,
-    type GetCalorieLimitByDateGraphQLResponse, type LoginInput,
+    type GetCalorieLimitByDateGraphQLResponse,
     type StatusState,
     type User,
     type UserInfoGraphQLResponse,
@@ -108,22 +108,38 @@ const userSlice = createSlice({
             state.mutateStatus = ActionStatus.Idle;
         },
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        changeLogin(state, _action: PayloadAction<LoginInput>) {
-            state.fetchStatus = ActionStatus.Loading;
+        changeLogin(state, _action: PayloadAction<string>) {
+            state.mutateStatus = ActionStatus.Loading;
             state.error = null;
         },
         changeLoginFulfilled(
             state,
             action: PayloadAction<ChangeLoginGraphQLResponse>
         ) {
-            if (state.user !== null && action.payload.user.changeLogin!=null) {
+            if (state.user !== null && action.payload.user.changeLogin != null) {
                 state.user.login = action.payload.user.changeLogin.login;
-                state.fetchStatus = ActionStatus.Success;
+                state.mutateStatus = ActionStatus.Success;
             }
             state.error = null;
         },
         changeLoginRejected(state, action: PayloadAction<string>) {
-            state.fetchStatus = ActionStatus.Error;
+            state.mutateStatus = ActionStatus.Error;
+            state.error = action.payload;
+        },
+
+        deleteUser(state) {
+            //state.mutateStatus = ActionStatus.Loading;
+            state.error = null;
+        },
+        deleteUserFulfilled(state, action: PayloadAction<boolean>) {
+            if (state.user !== null && action) {
+                state.user = null;
+                //state.mutateStatus = ActionStatus.Success;
+            }
+            state.error = null;
+        },
+        deleteUserRejected(state, action: PayloadAction<string>) {
+           //state.mutateStatus = ActionStatus.Error;
             state.error = action.payload;
         },
     },
@@ -149,6 +165,9 @@ export const {
     changeLogin,
     changeLoginFulfilled,
     changeLoginRejected,
+    deleteUserRejected,
+    deleteUserFulfilled,
+    deleteUser
 } = userSlice.actions;
 
 export const selectUser = (state: RootState) => state.user.user;

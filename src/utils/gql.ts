@@ -75,14 +75,22 @@ export const ADD_CALORIE_LIMIT_MUTATION = `
 `;
 
 export const CHANGE_USER_LOGIN_MUTATION = `
-    mutation ChangeUserLogin($login: String!, $password: String!) {
+    mutation ChangeUserLogin($login: String!) {
       user{
-        changeLogin(login: $login, password: $password) {
+        changeLogin(login: $login) {
           id
           login
         }
       }
     }
+`;
+
+export const DELETE_USER_MUTATION = `
+    mutation DeleteUser {
+      user{
+        delete
+      }
+}
 `;
 
 export const GET_CALORIE_LIMIT_BY_DATE_QUERY = `
