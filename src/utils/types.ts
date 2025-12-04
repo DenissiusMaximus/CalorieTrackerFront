@@ -23,12 +23,9 @@ export enum ModalId {
   AddIngredient,
 }
 
-export enum DateRanges {
-  Today = "Today",
-  Yesterday = "Yesterday",
-  ThisWeek = "This Week",
-  LastWeek = "Last Week",
-  ThisMonth = "This Month",
+export interface ChartPoint {
+  x: string;
+  y: number;
 }
 
 export enum ActionStatus {
@@ -349,3 +346,36 @@ export type FoodWithNutrition = {
     fat: number;
   };
 };
+
+export const StatisticsType = {
+  TODAY: "Today",
+  YESTERDAY: "Yesterday",
+  WEEK: "Week",
+  MONTH: "Month",
+  YEAR: "Year",
+} as const;
+
+export type StatisticsType =
+  (typeof StatisticsType)[keyof typeof StatisticsType];
+
+export interface Statistics {
+  nutritions: Nutrients;
+  date: string;
+}
+
+export interface StatisticsInput {
+  to: Date;
+  type: StatisticsType;
+}
+
+export interface GetStatisticsByDatesGraphQLResponse {
+  statistics: {
+    daily: Statistics[];
+  };
+}
+
+export interface GetLastYearStatisticsGraphQLResponse {
+  statistics: {
+    lastYear: Statistics[];
+  };
+}

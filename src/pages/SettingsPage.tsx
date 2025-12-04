@@ -17,8 +17,8 @@ const SettingsPage = () => {
 
     const user = useAppSelector(selectUser);
 
-    const userCalorie = user?.dailyCalorie?.calorie;
-    const userLogin = user?.login;
+  const userCalorie = user?.dailyCalorie?.calorie ?? 2000;
+  const userLogin = user?.login;
 
    /* const status = useAppSelector(state => state.user.mutateStatus);
     useEffect(() => {

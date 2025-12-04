@@ -17,6 +17,7 @@ import {
 } from "../redux/slices/auth";
 import AuthRepository from "../repositories/auth/AuthRepository";
 import { NetworkError } from "../utils/errors";
+import { showNotification } from "../redux/slices/notifications";
 
 export const loginEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -24,6 +25,10 @@ export const loginEpic: AppEpic = (action$) =>
     switchMap((action) =>
       from(AuthRepository.login(action.payload)).pipe(
         map((data) => {
+          if (!data.user.login) {
+            return loginRejected("");
+          }
+
           localStorage.setItem("_at", data.user.login.accessToken);
           localStorage.setItem("_rt", data.user.login.refreshToken);
           return loginFulfilled(data.user.login);
@@ -108,10 +113,30 @@ export const refreshTokenSchedulerEpic: AppEpic = (action$) =>
     )
   );
 
+export const authNotificationEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(loginRejected.type, registerRejected.type),
+    map((action) => {
+      switch (action.type) {
+        case loginRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Incorrect login or password`,
+          });
+        case registerRejected.type:
+          return showNotification({
+            type: "error",
+            message: `Registration failed, try again later`,
+          });
+      }
+    })
+  );
+
 export default combineEpics(
   loginEpic,
   registerEpic,
   logoutEpic,
   refreshTokenEpic,
-  refreshTokenSchedulerEpic
+  refreshTokenSchedulerEpic,
+  authNotificationEpic
 );

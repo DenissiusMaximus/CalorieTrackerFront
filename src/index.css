@@ -14,6 +14,10 @@
     --color-fire: #f45d01;
     --color-carbs: #dcbf85;
     --color-fats: #347fc4;
+    --color-success: #00c950;
+    --color-warning: #ffb900;
+    --color-error: #fb2c36;
+    --color-info: #0084d1;
     --shadow-brand-50: 0px 2px 4px rgba(0, 0, 0, 0.25);
     --shadow-tab-nav: 0px -10px 10px rgba(0, 0, 0, 0.14);
 }
@@ -27,11 +31,11 @@
     display: none; /* Chrome, Safari, Opera */
 }
 
-.Toastify__progress-bar{
+.Toastify__progress-bar {
     background: var(--color-brand-50) !important;
 }
 
-.Toastify__toast-icon svg{
+.Toastify__toast-icon svg {
     fill: var(--color-brand-50) !important;
 }
 
@@ -40,13 +44,25 @@
 }
 
 .radio-shadow {
-    box-shadow: inset 2px 0px white, inset 0px 2px white, inset 0px -2px white, inset -2px 0px white
+    box-shadow:
+        inset 2px 0px white,
+        inset 0px 2px white,
+        inset 0px -2px white,
+        inset -2px 0px white;
 }
 
-.recharts-wrapper, .recharts-surface, .recharts-bar-rectangle {
+.recharts-wrapper,
+.recharts-surface,
+.recharts-bar-rectangle {
     outline: none;
 }
 
-.recharts-wrapper:focus, .recharts-surface:focus, .recharts-bar-rectangle:focus {
+.recharts-wrapper:focus,
+.recharts-surface:focus,
+.recharts-bar-rectangle:focus {
     outline: none;
+}
+
+.notification.success {
+    color:;
 }

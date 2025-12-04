@@ -1,130 +1,115 @@
 import Header from "../components/header.tsx";
-import {cn} from "../utils/func.ts";
-import {useEffect, useState} from "react";
-import {DateRanges} from "../utils/types.ts";
-import {AnimatePresence, motion} from "framer-motion";
-import {useDelay} from "../hooks/delay.tsx";
+import { getSeparatedStatistics, getStatisticsTypes } from "../utils/func.ts";
+import { useEffect, useState } from "react";
+import { ActionStatus, StatisticsType } from "../utils/types.ts";
+import { AnimatePresence } from "framer-motion";
+import PeriodSelectorButton from "../components/PeriodSelectorButton.tsx";
+import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
 import {
-  Bar,
-  BarChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  XAxis,
-  YAxis
-} from "recharts";
+  fetchStatistics,
+  selectStatistics,
+  selectStatisticsFetchStatus,
+} from "../redux/slices/statistics.ts";
+import StatisticsChart from "../components/StatisticsChart.tsx";
+import GrowingIllustration from "../assets/growing_Illustration.svg?react";
+import NotFound from "../components/NotFound.tsx";
+import Loader from "../components/Loader.tsx";
 
-export const AnalyticPage = () => {
-  return (
-      <div className="w-full">
-        <Header title="Analytics"/>
-        <ChartBlock title={"Calories"}/>
-      </div>
+export const AnalyticsPage = () => {
+  const dispatch = useAppDispatch();
+  const [selectedType, setSelectedType] = useState<StatisticsType>(
+    (sessionStorage
+      .getItem("selectedStatisticsType")
+      ?.toString() as StatisticsType) || StatisticsType.TODAY
   );
-}
-
-
-const ChartBlock = ({title}) => {
-  const [selectedRange, setSelectedRange] = useState<DateRanges>(() => {
-    const saved = sessionStorage.getItem("selectedRange");
-    return saved != undefined ? (saved as DateRanges) : DateRanges.ThisWeek;
-  });
+  const statistics = useAppSelector(selectStatistics);
+  const fetchStatus = useAppSelector(selectStatisticsFetchStatus);
 
   useEffect(() => {
-    sessionStorage.setItem("selectedRange", selectedRange);
-  }, [selectedRange]);
+    sessionStorage.setItem("selectedStatisticsType", selectedType);
+  }, [selectedType]);
 
-  const data = [
-    {x: '6:00', calories: 400},
-    {x: '7:00', calories: 350},
-    {x: '8:00', calories: 2500},
-  ]
+  useEffect(() => {
+    dispatch(fetchStatistics(selectedType));
+  }, [selectedType, dispatch]);
 
-  const calendarRanges = [
-    DateRanges.Today,
-    DateRanges.Yesterday,
-    DateRanges.ThisWeek,
-    DateRanges.LastWeek,
-    DateRanges.ThisMonth,
-  ]
+  const isLoading = fetchStatus === ActionStatus.Loading;
 
+  const statisticsTypes = getStatisticsTypes();
 
-  if (!useDelay()) return null
+  const {
+    caloriesStatistics,
+    fatsStatistics,
+    proteinsStatistics,
+    carbohydratesStatistics,
+  } = getSeparatedStatistics(statistics, selectedType);
 
   return (
-      <div>
-        <h2 className="font-semibold text-[20px] text-main-color items-center justify-center flex">{title}</h2>
+    <div className="w-full h-full">
+      <Header title="Analytics" />
+      <AnimatePresence initial={false}>
         <div
-            className="bg-[#f8f8ff] h-[44px] rounded-md flex flex-row items-center justify-between px-2 gap-2 overflow-x-auto scrollbar-hide whitespace-nowrap scroll-smooth touch-pan-x"
-            id="scroll-container">
-          <AnimatePresence initial={false}>
-            {calendarRanges.map((value, index) => {
-              return (<PeriodSelectorButton key={index}
-                                            title={value}
-                                            selectedRange={selectedRange}
-                                            setSelectedRange={setSelectedRange}
-              />);
-            })}
-          </AnimatePresence>
+          className="bg-[#f8f8ff] h-[44px] rounded-md flex flex-row items-center justify-between px-2 gap-2 overflow-x-auto scrollbar-hide whitespace-nowrap scroll-smooth touch-pan-x"
+          id="scroll-container"
+        >
+          {statisticsTypes.map((st, index) => {
+            return (
+              <PeriodSelectorButton
+                key={index}
+                title={st.label}
+                value={st.value}
+                selected={selectedType === st.value}
+                onClick={(type) => setSelectedType(type)}
+              />
+            );
+          })}
         </div>
-        <Charts data={data} showLimit={false}/>
-      </div>
-  )
-      ;
-};
-
-const PeriodSelectorButton = ({title, selectedRange, setSelectedRange}) => {
-  const selected = selectedRange === title;
-
-  return (
-      <div className="relative">
-        {selected && (
-            <motion.div
-                initial={false}
-                layoutId="activeBackground"
-                className="absolute inset-0 bg-brand-50 rounded-md"
-                transition={{type: "spring", stiffness: 500, damping: 30}}
-            />
-        )}
-
-        <button
-            className={cn(
-                "relative z-10 font-semibold text-[18px] flex items-center justify-center cursor-pointer rounded-md py-1 px-2 w-auto",
-                selected ? "text-white" : "text-main-color"
-            )}
-            onClick={() => setSelectedRange(title)}
-        >
-          {title}
-        </button>
-      </div>
+      </AnimatePresence>
+      {isLoading && statistics.length === 0 && (
+        <Loader className="max-h-[calc(100dvh-230px)]" />
+      )}
+      {statistics.length === 0 && !isLoading && (
+        <div className="max-h-[calc(100dvh-230px)] h-full flex items-center justify-center">
+          <NotFound
+            title={`You have no consumption history ${
+              selectedType === StatisticsType.TODAY ||
+              selectedType === StatisticsType.YESTERDAY
+                ? "on"
+                : "for"
+            } ${selectedType.toLowerCase()}`}
+            description="Start adding your meals to see detailed statistics about your food consumption over time"
+            illustration={<GrowingIllustration />}
+          />
+        </div>
+      )}
+      {statistics.length > 0 && (
+        <div className="mt-2 space-y-4 overflow-y-auto scrollbar-hide scrollbar-smooth h-[calc(100dvh-230px)]">
+          <StatisticsChart
+            title="Calories"
+            type={selectedType}
+            data={caloriesStatistics}
+            color="#f45d01"
+          />
+          <StatisticsChart
+            title="Fats"
+            type={selectedType}
+            data={fatsStatistics}
+            color="#347fc4"
+          />
+          <StatisticsChart
+            title="Proteins"
+            type={selectedType}
+            data={proteinsStatistics}
+            color="#a31621"
+          />
+          <StatisticsChart
+            title="Carbohydrates"
+            type={selectedType}
+            data={carbohydratesStatistics}
+            color="#dcbf85"
+          />
+        </div>
+      )}
+    </div>
   );
-}
-
-interface ChartPoint {
-  x: string;
-  calories: number;
-}
-
-const Charts = ({data, showLimit = true, color = "#7fb800"}: {
-  data: ChartPoint,
-  showLimit: boolean,
-  color: string
-}) => {
-  const limit = 2000;
-
-  return (
-      <ResponsiveContainer width="100%" aspect={1.618}>
-        <BarChart
-            className="select-none"
-            data={data}
-            margin={{top: 5, right: 20, bottom: 5, left: 0}}
-        >
-          <XAxis dataKey="x"/>
-          <YAxis/>
-          <Bar dataKey="calories" fill={color} radius={[6, 6, 0, 0]} barSize={20}/>
-
-          {showLimit && <ReferenceLine y={limit} stroke="red" strokeDasharray="3 3"/>}
-
-        </BarChart>
-      </ResponsiveContainer>
-  )
-}
+};

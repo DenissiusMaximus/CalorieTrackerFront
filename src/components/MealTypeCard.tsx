@@ -119,7 +119,7 @@ const MealTypeCard = ({
           </div>
 
           <button
-            className="bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center mr-2"
+            className="bg-brand-50 rounded-md w-[36px] h-[36px] flex items-center justify-center"
             onClick={handleAddMealEntry}
           >
             <Plus className="w-[30px] h-[30px] text-white" />

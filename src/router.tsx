@@ -14,7 +14,7 @@ import AddFoodPage from "./pages/AddFoodPage.tsx";
 import AddRecipePage from "./pages/AddRecipePage.tsx";
 import EditRecipePage from "./pages/EditRecipePage.tsx";
 import ProtectedLayout from "./components/ProtectedLayout.tsx";
-import {AnalyticPage} from "./pages/AnalyticPage.tsx";
+import { AnalyticsPage } from "./pages/AnalyticPage.tsx";
 
 const routes: AppRouteObject[] = [
   {
@@ -41,7 +41,7 @@ const routes: AppRouteObject[] = [
               },
               {
                 path: "analytics",
-                element: <AnalyticPage />,
+                element: <AnalyticsPage />,
               },
             ],
           },
