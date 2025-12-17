@@ -8,22 +8,28 @@ import type { RootState } from "../store.ts";
 import {
   ActionStatus,
   type DeleteFoodInput,
+  type FoodWithNutrition,
   type MealEntryFull,
+  type Recipe,
   type StatusState,
 } from "../../utils/types.ts";
 
 interface FoodState extends StatusState {
-  foods: FoodFormData[];
+  foods: FoodWithNutrition[];
+  recipes: Recipe[];
   mealEntry: MealEntryFull | null;
   searchAttempted: boolean;
+  apiFetchStatus: ActionStatus;
 }
 
 const initialState: FoodState = {
   foods: [],
+  recipes: [],
   mealEntry: null,
   searchAttempted: false,
   fetchStatus: ActionStatus.Idle,
   mutateStatus: ActionStatus.Idle,
+  apiFetchStatus: ActionStatus.Idle,
   error: null,
 };
 
@@ -33,6 +39,7 @@ const foodSlice = createSlice({
   reducers: {
     fetchUsedFood(state) {
       state.foods = [];
+      state.recipes = [];
       state.fetchStatus = ActionStatus.Loading;
       state.error = null;
       state.searchAttempted = false;
@@ -61,16 +68,36 @@ const foodSlice = createSlice({
     },
     searchFood(state, _action: PayloadAction<string>) {
       state.fetchStatus = ActionStatus.Loading;
+      state.apiFetchStatus = ActionStatus.Loading;
       state.error = null;
       state.searchAttempted = true;
       state.foods = [];
+      state.recipes = [];
     },
-    searchFoodFulfilled(state, action: PayloadAction<FoodFormData[] | null>) {
+    searchFoodFulfilled(
+      state,
+      action: PayloadAction<FoodWithNutrition[] | null>
+    ) {
       state.fetchStatus = ActionStatus.Success;
-      state.foods = action.payload || [];
+      state.foods.push(...(action.payload ?? []));
+    },
+    searchRecipesFulfilled(state, action: PayloadAction<Recipe[] | null>) {
+      state.fetchStatus = ActionStatus.Success;
+      state.recipes.push(...(action.payload ?? []));
     },
     searchFoodRejected(state, action: PayloadAction<string>) {
       state.fetchStatus = ActionStatus.Error;
+      state.error = action.payload;
+    },
+    searchRecipesRejected(state, action: PayloadAction<string>) {
+      state.fetchStatus = ActionStatus.Error;
+      state.error = action.payload;
+    },
+    searchApiFulfilled(state) {
+      state.apiFetchStatus = ActionStatus.Success;
+    },
+    searchApiRejected(state, action: PayloadAction<string>) {
+      state.apiFetchStatus = ActionStatus.Error;
       state.error = action.payload;
     },
     deleteFood: (state, _action: PayloadAction<DeleteFoodInput>) => {
@@ -111,8 +138,12 @@ export const {
   createFoodRejected,
   searchFood,
   searchFoodFulfilled,
+  searchRecipesFulfilled,
   searchFoodRejected,
   deleteFoodFulfilled,
+  searchRecipesRejected,
+  searchApiFulfilled,
+  searchApiRejected,
   deleteFood,
   deleteFoodRejected,
   resetFetchStatus,
@@ -123,11 +154,14 @@ export type FoodAction = ReturnType<
   (typeof foodSlice.actions)[keyof typeof foodSlice.actions]
 >;
 export const selectFoods = (state: RootState) => state.food.foods;
+export const selectRecipes = (state: RootState) => state.food.recipes;
 export const selectMealEntry = (state: RootState) => state.food.mealEntry;
 export const selectFoodFetchStatus = (state: RootState) =>
   state.food.fetchStatus;
 export const selectFoodMutateStatus = (state: RootState) =>
   state.food.mutateStatus;
+export const selectApiFetchStatus = (state: RootState) =>
+  state.food.apiFetchStatus;
 export const selectSearchAttempted = (state: RootState) =>
   state.food.searchAttempted;
 export const selectFoodError = (state: RootState) => state.food.error;

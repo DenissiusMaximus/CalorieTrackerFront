@@ -1,5 +1,13 @@
 import { combineEpics, ofType } from "redux-observable";
-import { switchMap, from, map, of, catchError, debounceTime } from "rxjs";
+import {
+  switchMap,
+  from,
+  map,
+  of,
+  catchError,
+  debounceTime,
+  mergeMap,
+} from "rxjs";
 import type { AppEpic } from "../redux/store";
 import FoodRepository from "../repositories/food/FoodRepository.ts";
 import {
@@ -15,8 +23,14 @@ import {
   fetchUsedFoodFulfilled,
   searchFoodFulfilled,
   searchFoodRejected,
+  searchRecipesFulfilled,
+  searchRecipesRejected,
+  searchApiFulfilled,
+  searchApiRejected,
 } from "../redux/slices/food";
 import { showNotification } from "../redux/slices/notifications.ts";
+import RecipeRepository from "../repositories/recipe/RecipeRepository.ts";
+import FatSecretRepository from "../repositories/fat-secret/FatSecretRepository.ts";
 
 export const fetchUsedFoodEpic: AppEpic = (action$) =>
   action$.pipe(
@@ -54,6 +68,36 @@ export const searchFoodEpic: AppEpic = (action$) =>
           searchFoodFulfilled(data.foodItemFull.searchFoodItemFullByName)
         ),
         catchError((err) => of(searchFoodRejected(err.message)))
+      )
+    )
+  );
+
+export const searchRecipesEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(searchFood.type),
+    debounceTime(500),
+    switchMap((action) =>
+      from(RecipeRepository.searchRecipes(action.payload)).pipe(
+        map((data) => searchRecipesFulfilled(data.recipe.recipes)),
+        catchError((err) => of(searchRecipesRejected(err.message)))
+      )
+    )
+  );
+
+export const searchFoodAndRecipesApiEpic: AppEpic = (action$) =>
+  action$.pipe(
+    ofType(searchFood.type),
+    debounceTime(500),
+    switchMap((action) =>
+      from(FatSecretRepository.search(action.payload)).pipe(
+        mergeMap((data) =>
+          of(
+            searchFoodFulfilled(data.fatSecret.searchFood),
+            searchRecipesFulfilled(data.fatSecret.searchRecipes),
+            searchApiFulfilled()
+          )
+        ),
+        catchError((err) => of(searchApiRejected(err.message)))
       )
     )
   );
@@ -108,6 +152,8 @@ export default combineEpics(
   fetchUsedFoodEpic,
   createFoodEpic,
   searchFoodEpic,
+  searchRecipesEpic,
+  searchFoodAndRecipesApiEpic,
   deleteFoodEpic,
   foodNotificationEpic
 );

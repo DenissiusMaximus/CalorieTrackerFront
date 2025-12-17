@@ -62,10 +62,7 @@ const RecipesPage = () => {
       </div>
 
       <div className="mt-[15px] h-full">
-        {/* 1. Лоадер під час будь-якого запиту */}
         {isLoading && <LoaderPulse />}
-
-        {/* 2. Нема рецептів і запит відпрацював успішно */}
         {!isLoading && noRecipes && searchQuery.trim() === "" && (
           <NotFound
             title="No recipes"
@@ -73,7 +70,6 @@ const RecipesPage = () => {
             illustration={<SearchIllustration />}
           />
         )}
-
         {!isLoading && noRecipes && searchQuery.trim() !== "" && (
           <NotFound
             title="No recipes found"
@@ -82,9 +78,8 @@ const RecipesPage = () => {
           />
         )}
 
-        {/* 3. Є рецепти */}
         {!isLoading && !noRecipes && (
-          <div className="space-y-4">
+          <div className="space-y-4 overflow-y-auto h-[calc(95dvh-260px)] scrollbar-hide scroll-smooth">
             <SearchResults
               title={
                 searchQuery.trim() !== "" ? "Results found" : "Own recipes"

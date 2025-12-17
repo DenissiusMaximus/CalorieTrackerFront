@@ -206,26 +206,27 @@ query GetLastMealEntries{
           id,
           name
         }
-          nutritions{
-             fat,
+        nutritions{
+            fat,
             protein,
             carbohydrates,
             calorieAmount,
-          }
+        }
         foodItems{
-         nutritions{
-             fat,
-            protein,
-            carbohydrates,
-            calorieAmount,
-          }
-          foodEntryId
-          foodItem{
-            id,
-            name,
-            createdAt,
-            externalId,
-          }
+            nutritions{
+                fat,
+                protein,
+                carbohydrates,
+                calorieAmount,
+            }
+            foodEntryId
+            foodItem{
+                id,
+                name,
+                createdAt,
+                externalId,
+            }
+            weightGrams
         }
         consumedAt
       }
@@ -282,6 +283,14 @@ export const ADD_MEAL_ENTRY_MUTATION = `
     mutation AddMealEntry($mealEntry: MealEntryInput!) {
         mealEntry {
             addMealEntry(mealEntryInput: $mealEntry)
+        }
+    }
+`;
+
+export const ADD_MEAL_ENTRY_API_MUTATION = `
+    mutation AddMealEntryApi($mealTypeId: Int!, $fatSecretId: Int!, $foodType: MealEntryItemType!, $weightGrams: Decimal!, $consumedAt: Date!) {
+        mealEntry {
+            addMealEntryByFatSecretId(mealTypeId: $mealTypeId, fatSecretId: $fatSecretId, type: $foodType, weightGrams: $weightGrams, consumedAt: $consumedAt)
         }
     }
 `;
@@ -382,6 +391,12 @@ export const GET_RECIPES_QUERY = `
                 id
                 name,
                 weightGrams,
+                nutritions {
+                    calorieAmount,
+                    fat,
+                    protein,
+                    carbohydrates
+                }
             }
         }
     }
@@ -481,6 +496,40 @@ export const GET_LAST_YEAR_STATISTICS_QUERY = `
                     carbohydrates,
                 },
                 date
+            }
+        }
+    }
+`;
+
+export const SEARCH_FOOD_AND_RECIPES_API_QUERY = `
+    query SearchFoodAndRecipesApi($search: String!) {
+        fatSecret {
+            searchFood(search: $search) {
+                foodItem {
+                    id,
+                    name,
+                    externalId,
+                    createdAt
+                }
+                calorie {
+                    calorieAmount
+                }
+                nutrient {
+                    fat,
+                    protein,
+                    carbohydrates
+                }
+            }
+            searchRecipes(search: $search) {
+                id,
+                name,
+                fatSecretId,
+                nutritions {
+                    calorieAmount,
+                    fat,
+                    protein,
+                    carbohydrates
+                }
             }
         }
     }
