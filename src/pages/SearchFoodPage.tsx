@@ -63,7 +63,7 @@ const SearchFoodPage = () => {
     }
 
     setTexts((prev) => ({ ...prev, found: "Foods found" }));
-    dispatch(searchFood(searchTerm));
+    dispatch(searchFood(searchTerm.trim()));
   }, [searchTerm, dispatch]);
 
   const handleBack = () => {
@@ -234,7 +234,7 @@ const SearchFoodPage = () => {
             className="w-full"
             name="searchFood"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value.trim())}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
 
