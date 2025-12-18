@@ -5,6 +5,7 @@ import {
   GET_MEAL_ENTRIES_BY_DATE_QUERY,
   GET_LAST_MEAL_ENTRIES_QUERY,
   DELETE_RECIPE_MEAL_ENTRY_MUTATION,
+  ADD_MEAL_ENTRY_API_MUTATION,
 } from "../../utils/gql";
 import type {
   MealEntryInput,
@@ -24,6 +25,20 @@ export class MealEntryRepository implements IMealEntryRepository {
   async addMealEntry(
     mealEntry: MealEntryInput
   ): Promise<AddMealEntryGraphQLResponse> {
+    if (
+      mealEntry.type === MealEntryType.FoodApi ||
+      mealEntry.type === MealEntryType.RecipeApi
+    ) {
+      return await axiosGraph(ADD_MEAL_ENTRY_API_MUTATION, {
+        mealTypeId: mealEntry.mealTypeId,
+        fatSecretId: mealEntry.itemId,
+        foodType:
+          mealEntry.type === MealEntryType.FoodApi ? "FOOD_ITEM" : "RECIPE",
+        weightGrams: mealEntry.weightGrams,
+        consumedAt: mealEntry.consumedAt.split("T")[0],
+      });
+    }
+
     return await axiosGraph(ADD_MEAL_ENTRY_MUTATION, {
       mealEntry: {
         mealTypeId: mealEntry.mealTypeId,

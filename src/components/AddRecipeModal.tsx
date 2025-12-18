@@ -14,7 +14,7 @@ import { addMealEntry, selectMealTypeId } from "../redux/slices/meal-entry.ts";
 import { useEffect, useState } from "react";
 import useDate from "../hooks/date.tsx";
 import SelectSearch from "./SelectSearch.tsx";
-import { selectMealTypes } from "../redux/slices/meal-type.ts";
+import { fetchMealTypes, selectMealTypes } from "../redux/slices/meal-type.ts";
 import useModal from "../hooks/modal.tsx";
 import { MealEntryType, type Recipe } from "../utils/types.ts";
 
@@ -37,17 +37,20 @@ const AddRecipeModal = () => {
   } = useForm<MealEntryFormData>({
     resolver: zodResolver(mealEntrySchema),
     defaultValues: {
-      weightGrams: 100,
+      weightGrams: data?.weightGrams || 100,
       consumedAt: new Date(currentDate).toISOString(),
     },
   });
+
+  const isExternal = Boolean(modalData?.fatSecretId);
 
   useEffect(() => {
     if (mealTypeId) {
       setValue("mealTypeId", mealTypeId);
     }
     if (modalData) {
-      setValue("itemId", modalData.id);
+      const itemId = isExternal ? modalData.fatSecretId! : modalData.id;
+      setValue("itemId", itemId);
     }
   }, [mealTypeId, modalData, setValue]);
 
@@ -56,6 +59,12 @@ const AddRecipeModal = () => {
       setModalData(data);
     }
   }, [data]);
+
+  useEffect(() => {
+    if (mealTypes.length == 0 && !mealTypeId) {
+      dispatch(fetchMealTypes());
+    }
+  }, [mealTypes, dispatch]);
 
   const weightGrams = watch("weightGrams") ?? "";
 
@@ -66,7 +75,7 @@ const AddRecipeModal = () => {
       addMealEntry({
         ...data,
         itemId: data.itemId,
-        type: MealEntryType.Recipe,
+        type: isExternal ? MealEntryType.RecipeApi : MealEntryType.Recipe,
       })
     );
   };
@@ -82,19 +91,21 @@ const AddRecipeModal = () => {
         <div className="flex items-center justify-around">
           <NutritionInfo
             name="Calories"
-            value={modalData?.nutritions?.calorieAmount || 0}
+            value={Number(modalData?.nutritions?.calorieAmount || 0).toFixed(2)}
           />
           <NutritionInfo
             name="Proteins"
-            value={`${modalData?.nutritions?.protein || 0}g`}
+            value={`${Number(modalData?.nutritions?.protein || 0).toFixed(2)}g`}
           />
           <NutritionInfo
             name="Carbs"
-            value={`${modalData?.nutritions?.carbohydrates || 0}g`}
+            value={`${Number(modalData?.nutritions?.carbohydrates || 0).toFixed(
+              2
+            )}g`}
           />
           <NutritionInfo
             name="Fats"
-            value={`${modalData?.nutritions?.fat || 0}g`}
+            value={`${Number(modalData?.nutritions?.fat || 0).toFixed(2)}g`}
           />
         </div>
         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
@@ -103,7 +114,7 @@ const AddRecipeModal = () => {
             icon={<FoodPlus />}
             label="Grams"
             value={weightGrams ?? ""}
-            {...register("weightGrams")}
+            {...register("weightGrams", { valueAsNumber: true })}
             error={errors.weightGrams?.message}
           />
           {!mealTypeId && (

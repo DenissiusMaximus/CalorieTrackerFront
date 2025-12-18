@@ -73,11 +73,11 @@ export interface GetCalorieLimitByDateGraphQLResponse {
   };
 }
 export interface ShortUserInfo {
-    id: string;
-    login: string;
+  id: string;
+  login: string;
 }
 
-export interface User extends  ShortUserInfo{
+export interface User extends ShortUserInfo {
   dailyCalorie: CalorieLimit;
 }
 
@@ -106,9 +106,9 @@ export interface LoginGraphQLResponse {
 }
 
 export interface ChangeLoginGraphQLResponse {
-    user:{
-        changeLogin: ShortUserInfo;
-    }
+  user: {
+    changeLogin: ShortUserInfo;
+  };
 }
 
 export interface RefreshTokenGraphQLResponse {
@@ -181,7 +181,7 @@ export interface FoodItem {
   id: number;
   name: string;
   createdAt: string | Date;
-  externalId?: string | null;
+  externalId?: number | null;
   nutritions: Nutrients;
 }
 
@@ -224,8 +224,10 @@ export interface MealEntryFull {
 }
 
 export enum MealEntryType {
-  Food = 0,
   Recipe = 1,
+  RecipeApi = 2,
+  Food = 3,
+  FoodApi = 4,
 }
 
 export interface MealEntryInput {
@@ -270,6 +272,7 @@ export interface Ingredient {
 export interface Recipe {
   id: number;
   name: string;
+  fatSecretId?: number;
   description?: string;
   weightGrams?: number;
   ingredients: Ingredient[];
@@ -327,10 +330,7 @@ export interface DeleteRecipeGraphQLResponse {
 }
 
 export type FoodWithNutrition = {
-  foodItem: {
-    id: number;
-    name: string;
-  };
+  foodItem: FoodItem;
   calorie?: {
     calorieAmount: number;
   };
@@ -345,6 +345,7 @@ export type FoodWithNutrition = {
     carbohydrates: number;
     fat: number;
   };
+  weightGrams?: number;
 };
 
 export const StatisticsType = {
@@ -377,5 +378,12 @@ export interface GetStatisticsByDatesGraphQLResponse {
 export interface GetLastYearStatisticsGraphQLResponse {
   statistics: {
     lastYear: Statistics[];
+  };
+}
+
+export interface SearchFoodAnrRecipesApiGraphQLResponse {
+  fatSecret: {
+    searchFood: FoodWithNutrition[];
+    searchRecipes: Recipe[];
   };
 }

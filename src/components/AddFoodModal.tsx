@@ -4,7 +4,6 @@ import { ModalWindow } from "./ModalWindow";
 import FoodPlus from "../assets/food_plus.svg?react";
 import NutritionInfo from "./NutritionInfo";
 import { useAppDispatch, useAppSelector } from "../hooks/redux.tsx";
-import type { FoodWithNutrition } from "../utils/foodTypes.ts";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -16,9 +15,9 @@ import { useEffect, useState } from "react";
 import { addIngredient } from "../redux/slices/recipe.ts";
 import useDate from "../hooks/date.tsx";
 import SelectSearch from "./SelectSearch.tsx";
-import { selectMealTypes } from "../redux/slices/meal-type.ts";
+import { fetchMealTypes, selectMealTypes } from "../redux/slices/meal-type.ts";
 import useModal from "../hooks/modal.tsx";
-import { MealEntryType } from "../utils/types.ts";
+import { MealEntryType, type FoodWithNutrition } from "../utils/types.ts";
 
 interface AddFoodModalProps {
   type?: "food" | "ingredient";
@@ -51,20 +50,32 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
     },
   });
 
+  const isExternal = Boolean(modalData?.foodItem.externalId);
+
   useEffect(() => {
     if (mealTypeId) {
       setValue("mealTypeId", mealTypeId);
     }
     if (modalData) {
-      setValue("itemId", modalData.foodItem.id);
+      const itemId = isExternal
+        ? modalData.foodItem.externalId!
+        : modalData.foodItem.id;
+      setValue("itemId", itemId);
+      setValue("weightGrams", modalData.weightGrams || 100);
     }
-  }, [mealTypeId, modalData, setValue]);
+  }, [mealTypeId, modalData, setValue, isExternal]);
 
   useEffect(() => {
     if (data) {
       setModalData(data);
     }
   }, [data]);
+
+  useEffect(() => {
+    if (mealTypes.length == 0 && !mealTypeId && type !== "ingredient") {
+      dispatch(fetchMealTypes());
+    }
+  }, [mealTypes, dispatch]);
 
   const weightGrams = watch("weightGrams");
 
@@ -76,7 +87,7 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
         addMealEntry({
           ...data,
           itemId: data.itemId,
-          type: MealEntryType.Food,
+          type: isExternal ? MealEntryType.FoodApi : MealEntryType.Food,
         })
       );
     } else {
@@ -109,19 +120,33 @@ const AddFoodModal = ({ type = "food" }: AddFoodModalProps) => {
         <div className="flex items-center justify-around">
           <NutritionInfo
             name="Calories"
-            value={modalData?.calorie?.calorieAmount || 0}
+            value={Number(
+              modalData?.calorie?.calorieAmount ||
+                modalData?.nutritions?.calorieAmount ||
+                0
+            ).toFixed(2)}
           />
           <NutritionInfo
             name="Proteins"
-            value={`${modalData?.nutrient?.protein || 0}g`}
+            value={`${Number(
+              modalData?.nutrient?.protein ||
+                modalData?.nutritions?.protein ||
+                0
+            ).toFixed(2)}g`}
           />
           <NutritionInfo
             name="Carbs"
-            value={`${modalData?.nutrient?.carbohydrates || 0}g`}
+            value={`${Number(
+              modalData?.nutrient?.carbohydrates ||
+                modalData?.nutritions?.carbohydrates ||
+                0
+            ).toFixed(2)}g`}
           />
           <NutritionInfo
             name="Fats"
-            value={`${modalData?.nutrient?.fat || 0}g`}
+            value={`${Number(
+              modalData?.nutrient?.fat || modalData?.nutritions?.fat || 0
+            ).toFixed(2)}g`}
           />
         </div>
         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
