@@ -1,6 +1,6 @@
 # Calorie Tracker Frontend
 
-**Frontend для трекера калорій** з підключенням до GraphQL бек-енду.
+**Frontend для трекера калорій** з підключенням до GraphQL бек-енду. Командний проєкт.
 
 ## Посилання на бек-енд частину
 - https://github.com/DenissiusMaximus/CalorieTrackerBack/tree/main
